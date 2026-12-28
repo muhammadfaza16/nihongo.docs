@@ -1,0 +1,39 @@
+{
+  "packId": "example-skm-n3-template",
+  "name": "Template — SKM Grammar N3 Overlay",
+  "slotId": "skm-n3-grammar",
+  "version": "1.0.0",
+  "license": "personal-study",
+  "description": "Salin file ini tanpa awalan underscore (mis. skm-n3.overlay.json) untuk mengaktifkan merge otomatis.",
+  "syllabusChecklist": [
+    { "id": "skm-01", "title": "〜わけだ", "mappedToId": "wake-da" },
+    { "id": "skm-02", "title": "〜はずだ", "mappedToId": "hazu-da" },
+    { "id": "skm-03", "title": "〜べきだ", "mappedToId": "beki-da" }
+  ],
+  "patches": [
+    {
+      "targetId": "wake-da",
+      "targetType": "grammar",
+      "ref": "SKM N3 · Bab 1",
+      "note": "Contoh catatan tambahan dari buku fisik/catatan pribadi lo.",
+      "additionalExamples": [
+        {
+          "id": "tpl-wake-1",
+          "jp": "毎日[まいにち|N5]練習[れんしゅう|N4]したのだから、上手[じょうず|N5]なわけだ。",
+          "romaji": "Mainichi renshuu shita no dakara, jouzu na wake da.",
+          "idTranslation": "Karena latihan tiap hari, wajar saja jadi jago.",
+          "register": "plain",
+          "source": "overlay:template"
+        }
+      ]
+    }
+  ],
+  "kanjiPatches": [
+    {
+      "char": "言",
+      "klcOrder": "KLC #0064"
+    }
+  ],
+  "newGrammarEntries": [],
+  "newVocabClusters": []
+}

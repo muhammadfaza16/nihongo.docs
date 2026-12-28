@@ -1,0 +1,131 @@
+{
+  "packId": "dbjg-toc-verified-v2",
+  "name": "DBJG — Full A–Z Page Index & Appendixes",
+  "slotId": "dbjg",
+  "version": "2.0.0",
+  "license": "personal-study",
+  "description": "Referensi bab Characteristics, Appendixes, serta nomor halaman entri A–Z yang diverifikasi silang dari DBJG dan Japanese Index terpadu DIJG (Makino & Tsutsui).",
+  "syllabusChecklist": [
+    { "id": "dbjg-c1", "title": "Word Order (p. 16)", "mappedToId": "mental-model" },
+    { "id": "dbjg-c2", "title": "Topic (p. 21)", "mappedToId": "wa-vs-ga" },
+    { "id": "dbjg-c3", "title": "Ellipsis (p. 23)", "mappedToId": "mental-model" },
+    { "id": "dbjg-c4", "title": "Personal Pronouns (p. 28)", "mappedToId": "mental-model" },
+    { "id": "dbjg-c5", "title": "Passive (p. 33)", "mappedToId": "passive-voice" },
+    { "id": "dbjg-c6", "title": "Politeness and Formality (p. 36)", "mappedToId": "keigo-core" },
+    { "id": "dbjg-c7", "title": "Sentence-final Particles (p. 45)" },
+    { "id": "dbjg-c8", "title": "Sound Symbolisms — giseigo/gitaigo (p. 50)" },
+    { "id": "dbjg-c9", "title": "Viewpoint (p. 57)", "mappedToId": "giving-receiving" },
+    { "id": "dbjg-a1", "title": "Appendix 1 · Basic Conjugations (p. 576)", "mappedToId": "conjugation-engine" },
+    { "id": "dbjg-a2", "title": "Appendix 2 · Semantic Classification of Verbs & Adjectives (p. 582)", "mappedToId": "te-iru" },
+    { "id": "dbjg-a3", "title": "Appendix 3 · Pairs of Intransitive and Transitive Verbs (p. 585)", "mappedToId": "transitive-intransitive" },
+    { "id": "dbjg-a4", "title": "Appendix 4 · Connection Forms of Important Expressions (p. 589)" },
+    { "id": "dbjg-a5", "title": "Appendix 5 · Ko-so-a-do (p. 600)", "mappedToId": "reading-strategy" },
+    { "id": "dbjg-a6", "title": "Appendix 6 · Numerals and Counters (p. 602)" },
+    { "id": "dbjg-a7", "title": "Appendix 7 · Compound Words (p. 608)" },
+    { "id": "dbjg-a8", "title": "Appendix 8 · Extended Sentential Unit / Reading Skill (p. 612)", "mappedToId": "reading-strategy" }
+  ],
+  "patches": [
+    {
+      "targetId": "mental-model",
+      "targetType": "guide",
+      "ref": "DBJG · Characteristics (p. 16–36)",
+      "note": "Rujukan bab: Word Order (p. 16), Ellipsis (p. 23), Personal Pronouns (p. 28), Politeness & Formality (p. 36)."
+    },
+    {
+      "targetId": "conjugation-engine",
+      "targetType": "guide",
+      "ref": "DBJG · App. 1 (p. 576)",
+      "note": "Tabel konjugasi lengkap verba & adjektiva di Appendix 1 (p. 576)."
+    },
+    {
+      "targetId": "reading-strategy",
+      "targetType": "guide",
+      "ref": "DBJG · App. 5 & 8 (p. 600, 612)",
+      "note": "Rujukan demonstratif Ko-so-a-do (p. 600) dan teknik Extended Sentential Unit (p. 612)."
+    },
+    {
+      "targetId": "wa-vs-ga",
+      "targetType": "pitfall",
+      "ref": "DBJG · p. 21, 118, 516, 525",
+      "note": "Topik makro di Characteristics §2 (p. 21), entri ga¹ (p. 118), wa¹ (p. 516), dan ~wa ~ga (p. 525)."
+    },
+    { "targetId": "ni-vs-de", "targetType": "pitfall", "ref": "DBJG · de¹ (p. 105), ni⁶ (p. 299)" },
+    { "targetId": "conditionals-matrix", "targetType": "pitfall", "ref": "DBJG · ba (p. 81), nara (p. 281), -tara (p. 452), to⁴ (p. 480)" },
+    {
+      "targetId": "transitive-intransitive",
+      "targetType": "pitfall",
+      "ref": "DBJG · App. 3 (p. 585)",
+      "note": "Daftar pasangan 自動詞 / 他動詞 lengkap ada di Appendix 3 (p. 585)."
+    },
+    { "targetId": "hearsay-appearance", "targetType": "pitfall", "ref": "DBJG · sō da (p. 407–410), yō da (p. 547), rashii (p. 373)" },
+    { "targetId": "deontic-traps", "targetType": "pitfall", "ref": "DBJG · p. 274, 276, 471, 528" },
+    { "targetId": "wa-particle", "targetType": "grammar", "ref": "DBJG · wa¹ (p. 516), wa² (p. 520)" },
+    { "targetId": "ga-particle", "targetType": "grammar", "ref": "DBJG · ga¹ (p. 118), ga² (p. 120)" },
+    { "targetId": "o-particle", "targetType": "grammar", "ref": "DBJG · o¹–o⁴ (p. 347–352)" },
+    { "targetId": "ni-particle", "targetType": "grammar", "ref": "DBJG · ni¹–ni⁷ (p. 289–302)" },
+    { "targetId": "de-particle", "targetType": "grammar", "ref": "DBJG · de¹–de⁴ (p. 105–109)" },
+    { "targetId": "no-particle", "targetType": "grammar", "ref": "DBJG · no¹–no⁴ (p. 312–322), koto² (p. 193)" },
+    { "targetId": "basic-particles-pack", "targetType": "grammar", "ref": "DBJG · mo (p. 247), to (p. 473), ya (p. 536), kara/made (p. 176, 225)" },
+    {
+      "targetId": "te-iru",
+      "targetType": "grammar",
+      "ref": "DBJG · te iru (p. 155), App. 2 (p. 582)",
+      "note": "Klasifikasi semantik kata kerja (duratif vs punctual) dibahas di Appendix 2 (p. 582)."
+    },
+    { "targetId": "te-aru-oku", "targetType": "grammar", "ref": "DBJG · te aru (p. 76), te oku (p. 357)" },
+    { "targetId": "te-shimau", "targetType": "grammar", "ref": "DBJG · shimau (p. 403)" },
+    { "targetId": "ta-koto-ga-aru", "targetType": "grammar", "ref": "DBJG · koto ga aru¹ (p. 196)" },
+    { "targetId": "nagara-time", "targetType": "grammar", "ref": "DBJG · nagara (p. 269), mae ni (p. 231), ato de (p. 78)" },
+    { "targetId": "te-kuru-iku", "targetType": "grammar", "ref": "DBJG · iku² (p. 151), kuru² (p. 221)" },
+    { "targetId": "tokoro-bakari", "targetType": "grammar", "ref": "DBJG · bakari (p. 84), tokoro da² (p. 496)" },
+    { "targetId": "you-ni-suru-naru", "targetType": "grammar", "ref": "DBJG · yōni naru (p. 559), yōni suru (p. 562)" },
+    { "targetId": "tai-tagaru", "targetType": "grammar", "ref": "DBJG · tai (p. 441), tagaru (p. 438)" },
+    { "targetId": "potential-koto", "targetType": "grammar", "ref": "DBJG · dekiru (p. 109), rareru² (p. 370)" },
+    { "targetId": "permission-prohibition", "targetType": "grammar", "ref": "DBJG · te mo ii (p. 471), te wa ikenai (p. 528)" },
+    { "targetId": "obligation-noneed", "targetType": "grammar", "ref": "DBJG · nakereba naranai (p. 274), nakute mo ii (p. 276)" },
+    { "targetId": "koto-ni-suru-naru", "targetType": "grammar", "ref": "DBJG · koto ni naru (p. 202), koto ni suru (p. 204)" },
+    { "targetId": "kara-vs-node", "targetType": "grammar", "ref": "DBJG · kara³ (p. 179), node (p. 328)" },
+    { "targetId": "noni-temo", "targetType": "grammar", "ref": "DBJG · noni¹ (p. 331), te mo (p. 468)" },
+    { "targetId": "tame-ni-you-ni", "targetType": "grammar", "ref": "DBJG · tame ni (p. 447), yōni¹ (p. 553)" },
+    { "targetId": "kawari-ni", "targetType": "grammar", "ref": "DBJG · kawari ni (p. 184)" },
+    { "targetId": "tara-cond", "targetType": "grammar", "ref": "DBJG · -tara (p. 452)" },
+    { "targetId": "ba-cond", "targetType": "grammar", "ref": "DBJG · ba (p. 81)" },
+    { "targetId": "nara-cond", "targetType": "grammar", "ref": "DBJG · nara (p. 281)" },
+    { "targetId": "to-cond", "targetType": "grammar", "ref": "DBJG · to⁴ (p. 480)" },
+    { "targetId": "quote-to-omou", "targetType": "grammar", "ref": "DBJG · to² (p. 478), ka (dō ka) (p. 168)" },
+    { "targetId": "kamoshirenai-deshou", "targetType": "grammar", "ref": "DBJG · kamoshirenai (p. 173), darō (p. 100)" },
+    { "targetId": "souda-youda-rashii", "targetType": "grammar", "ref": "DBJG · sō da (p. 407–410), yō da (p. 547), rashii (p. 373)" },
+    { "targetId": "hazu-da", "targetType": "grammar", "ref": "DBJG · hazu (p. 133)" },
+    { "targetId": "verb-suffix-pack", "targetType": "grammar", "ref": "DBJG · miru (p. 246), sugiru (p. 423), yasui (p. 541), nikui (p. 307)" },
+    {
+      "targetId": "giving-receiving",
+      "targetType": "grammar",
+      "ref": "DBJG · Viewpoint (p. 57), p. 65, 216, 263",
+      "note": "Sudut pandang empati di §9 (p. 57); entri ageru² (p. 65), kureru² (p. 216), morau² (p. 263)."
+    },
+    {
+      "targetId": "passive-voice",
+      "targetType": "grammar",
+      "ref": "DBJG · Passive (p. 33), rareru¹ (p. 364)",
+      "note": "Gambaran umum pasif Jepang di Characteristics §5 (p. 33) dan entri rareru¹ (p. 364)."
+    },
+    {
+      "targetId": "core-tables",
+      "targetType": "guide",
+      "ref": "DBJG · App. 5 & 6 (p. 600, 602)",
+      "note": "Tabel lengkap Ko-so-a-do di Appendix 5 (p. 600) dan Numerals & Counters di Appendix 6 (p. 602)."
+    },
+    { "targetId": "request-invite", "targetType": "grammar", "ref": "DBJG · kudasai (p. 209), mashō (p. 240)" },
+    { "targetId": "comparison-superlative", "targetType": "grammar", "ref": "DBJG · yori¹ (p. 564), hō ga (p. 140), ichiban (p. 148)" },
+    { "targetId": "naru-suru-change", "targetType": "grammar", "ref": "DBJG · naru (p. 285), suru (p. 434)" },
+    { "targetId": "sequence-tari", "targetType": "grammar", "ref": "DBJG · te kara (p. 177), tari ~ tari suru (p. 458), naide (p. 271)" },
+    { "targetId": "toki-clause", "targetType": "grammar", "ref": "DBJG · toki (p. 490)" },
+    { "targetId": "noda-nda", "targetType": "grammar", "ref": "DBJG · no da (p. 325)" },
+    { "targetId": "shika-dake", "targetType": "grammar", "ref": "DBJG · shika (p. 398), dake (p. 93)" },
+    { "targetId": "shi-reasons", "targetType": "grammar", "ref": "DBJG · shi (p. 395)" },
+    { "targetId": "plan-intention", "targetType": "grammar", "ref": "DBJG · tsumori (p. 503), yō to omou (p. 569)" },
+    { "targetId": "advice-imperative", "targetType": "grammar", "ref": "DBJG · hō ga ii (p. 138)" },
+    { "targetId": "baai-wa", "targetType": "grammar", "ref": "DBJG · baai (p. 80)" },
+    { "targetId": "causative-voice", "targetType": "grammar", "ref": "DBJG · saseru (p. 387), saserareru (p. 392)" }
+  ]
+}
