@@ -736,6 +736,7 @@ ruby.docs-ruby rt {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin: 0;
   padding: 4px 10px;
   border: 2px solid var(--border);
   border-bottom-width: 3px;
@@ -1327,51 +1328,6 @@ ruby.docs-ruby rt {
   background: var(--bg-subtle);
 }
 
-/* Mobile Polish */
-@media (max-width: 600px) {
-  .topbar-primary {
-    padding: 0 12px;
-  }
-
-  .topbar-mobile-strip {
-    padding: 6px 10px;
-    gap: 6px;
-  }
-
-  .topbar-mobile-strip .furigana-bar {
-    padding: 2px;
-    gap: 1px;
-    border-bottom-width: 3px;
-  }
-
-  .topbar-mobile-strip .seg-btn {
-    padding: 3px 6px;
-    font-size: 11px;
-    border-width: 1.5px;
-  }
-
-  .topbar-mobile-strip .mobile-strip-actions {
-    gap: 5px;
-  }
-
-  .topbar-mobile-strip .mobile-strip-toggle {
-    padding: 4px 8px;
-    font-size: 11px;
-  }
-
-  .index-list {
-    grid-template-columns: 1fr;
-  }
-
-  .example-block,
-  .reading-sentence,
-  .check-row,
-  .tunnel-row {
-    padding: 14px;
-  }
-}
-
-
 /* ==================== IMPROVED LAYOUT ARCHITECTURE ==================== */
 /* Align topbar width cleanly with 3-column docs shell */
 .topbar-primary {
@@ -1714,47 +1670,7 @@ ruby.docs-ruby rt {
   line-height: 1.8;
 }
 
-/* Responsive Breakpoints for New Layout */
-@media (max-width: 1060px) {
-  .overview-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .overview-tools {
-    position: static;
-  }
-
-  .quick-tool-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .docs-main {
-    padding: 20px 16px 72px;
-  }
-
-  .duo-hero {
-    padding: 18px 16px;
-  }
-
-  .quick-tool-list {
-    grid-template-columns: 1fr;
-  }
-
-  .trap-pair {
-    grid-template-columns: 1fr;
-  }
-
-  .duo-unit-card {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-}
-
-
-/* ==================== KANJI SCALE & GLOBAL RESPONSIVENESS POLISH ==================== */
+/* ==================== KANJI SCALE COMPONENTS ==================== */
 .kanji-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1829,7 +1745,11 @@ ruby.docs-ruby rt {
   display: none;
 }
 
-/* Tablet breakpoint: give reading column room by dropping right rail earlier */
+/* ==========================================================================
+   UNIFIED RESPONSIVE CASCADE (Strictly descending: 1180 -> 1060 -> 920 -> 640 -> 380)
+   ========================================================================== */
+
+/* 1. Tablet Landscape: drop Right Rail early so reading column stays generous */
 @media (max-width: 1180px) {
   .docs-body {
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
@@ -1840,12 +1760,108 @@ ruby.docs-ruby rt {
   }
 
   .docs-main {
-    padding: 26px 32px 80px;
+    padding: 26px 30px 76px;
   }
 }
 
-/* Tablet & Mobile Kanji Detail Sheet + Sidebar */
+/* 2. Collapse Overview 2-col workspace cleanly before tablet portrait */
+@media (max-width: 1060px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-tools {
+    position: static;
+  }
+
+  .quick-tool-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 3. Tablet Portrait & Mobile: 1-column full-width main + slide-in Sidebar Drawer */
 @media (max-width: 920px) {
+  :root {
+    --topbar-h: 104px;
+  }
+
+  .docs-body,
+  .docs-body.has-no-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar-primary {
+    height: 54px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+
+  .topbar-mobile-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 14px 8px;
+    border-top: 2px solid var(--border-subtle);
+    background: var(--bg-subtle);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .topbar-mobile-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-mobile-strip .furigana-bar {
+    padding: 2px;
+    gap: 2px;
+    border-bottom-width: 3px;
+    flex-shrink: 0;
+  }
+
+  .topbar-mobile-strip .seg-btn {
+    height: auto;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    border-width: 1.5px;
+    line-height: 1.25;
+  }
+
+  .topbar-mobile-strip .mobile-strip-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .topbar-mobile-strip .mobile-strip-toggle {
+    height: auto;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .sidebar {
+    padding: 0 14px 36px;
+    border-right: 2px solid var(--border-strong);
+  }
+
+  .sidebar-mobile-head {
+    height: 54px;
+    margin: 0 -14px 14px;
+    padding: 0 12px 0 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .docs-main {
+    padding: 20px 20px 72px;
+  }
+
+  /* Kanji mobile slide-up sheet */
   .kanji-layout {
     grid-template-columns: 1fr;
   }
@@ -1874,9 +1890,145 @@ ruby.docs-ruby rt {
   }
 }
 
-/* Phones & Compact Screens */
+/* 4. Phones (<= 640px): Airy full-width cards, zero cramped side-by-side splits */
 @media (max-width: 640px) {
-  /* Horizontal swipe strip for long filter bars instead of multi-row walls */
+  .topbar-primary {
+    padding: 0 12px;
+  }
+
+  .topbar-mobile-strip {
+    padding: 6px 10px 8px;
+    gap: 6px;
+  }
+
+  .topbar-mobile-strip .seg-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .topbar-mobile-strip .mobile-strip-toggle {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .docs-main {
+    padding: 16px 14px 68px;
+  }
+
+  /* Hero Banner */
+  .duo-hero {
+    padding: 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+  }
+
+  .duo-hero-title {
+    font-size: 23px;
+  }
+
+  .duo-hero-desc {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .duo-hero-actions .primary-btn,
+  .duo-hero-actions .secondary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Unit Cards: icon + text cleanly on row 1, level + step count on clean footer row */
+  .duo-unit-card {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 12px;
+    padding: 14px;
+  }
+
+  .duo-unit-num {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .duo-unit-card .tunnel-row-main {
+    flex: 1 1 calc(100% - 54px);
+    min-width: 0;
+  }
+
+  .duo-unit-card .tunnel-row-meta {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1.5px solid var(--border-subtle);
+  }
+
+  .tunnel-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .quick-tool-list {
+    grid-template-columns: 1fr;
+  }
+
+  .index-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grammar & Example Cards */
+  .signature-box {
+    padding: 14px;
+  }
+
+  .example-block {
+    padding: 14px;
+  }
+
+  .example-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .example-head-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .example-jp {
+    font-size: 17px;
+    line-height: 1.98;
+  }
+
+  .trap-row {
+    padding: 13px;
+  }
+
+  .trap-pair {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Reading Sentences: stack number badge on top so Japanese text gets full width */
+  .reading-header-block {
+    padding: 15px;
+  }
+
+  .reading-sentence {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .check-row {
+    padding: 14px;
+  }
+
+  /* Kanji horizontal radical strip + crisp 4-col grid */
   .kanji-rad-strip {
     width: 100%;
     min-width: 0;
@@ -1897,7 +2049,12 @@ ruby.docs-ruby rt {
     white-space: nowrap;
   }
 
-  /* Make PeekDrawer anchor cleanly as a bottom sheet on mobile */
+  .kanji-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  /* PeekDrawer as clean full-width bottom sheet */
   .peek-backdrop {
     align-items: flex-end;
     justify-content: stretch;
@@ -1913,7 +2070,7 @@ ruby.docs-ruby rt {
     border-radius: 22px 22px 0 0;
   }
 
-  /* 2-column compact tables wrap cleanly without horizontal scroll on phone */
+  /* Tables & Stacked Cards */
   .table-wrap:not(.table-wrap-stack) .docs-table {
     min-width: 0;
   }
@@ -1924,7 +2081,6 @@ ruby.docs-ruby rt {
     font-size: 13px;
   }
 
-  /* Restyle stacked mobile cards (Spoken / Vocab / Sources) with Duolingo 3D cards */
   .docs-table-stack tr {
     border: 2px solid var(--border);
     border-bottom-width: 4px;
@@ -1934,7 +2090,7 @@ ruby.docs-ruby rt {
     background: var(--surface);
   }
 
-  /* Conjugation workbench mobile ergonomics */
+  /* Conjugation Workbench */
   .lab-shell {
     padding: 14px;
   }
@@ -1962,14 +2118,13 @@ ruby.docs-ruby rt {
     white-space: nowrap;
   }
 
-  /* Reading pill bars stay neat */
   .kana-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
 
-  /* Search modal sits comfortably above mobile keyboard */
+  /* Search Modal above mobile keyboard */
   .modal-backdrop {
     align-items: flex-start;
     padding: 12px 10px;
@@ -1979,19 +2134,22 @@ ruby.docs-ruby rt {
     max-height: 78dvh;
     border-radius: 16px;
   }
-
-  .duo-hero-actions .primary-btn,
-  .duo-hero-actions .secondary-btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
-/* Ultra-narrow phones (320px–374px): ensure zero clipping on Row 2 controls */
-@media (max-width: 374px) {
+/* 5. Ultra-narrow phones (320px–380px): keep topbar crisp & uncrowded */
+@media (max-width: 380px) {
+  .brand-scope,
+  .mobile-strip-romaji {
+    display: none;
+  }
+
+  .docs-main {
+    padding: 14px 12px 64px;
+  }
+
   .topbar-mobile-strip {
-    padding: 6px 8px;
-    gap: 4px;
+    padding: 6px 8px 8px;
+    gap: 5px;
   }
 
   .topbar-mobile-strip .seg-btn {
@@ -2000,11 +2158,7 @@ ruby.docs-ruby rt {
   }
 
   .topbar-mobile-strip .mobile-strip-toggle {
-    padding: 4px 6px;
+    padding: 4px 7px;
     font-size: 10.5px;
-  }
-
-  .brand-scope {
-    display: none;
   }
 }
