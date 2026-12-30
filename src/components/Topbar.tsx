@@ -16,9 +16,6 @@ interface TopbarProps {
   onOpenSearch: () => void;
   onGoHome: () => void;
   onOpenMenu: () => void;
-  overlayCount: number;
-  isSourcesActive: boolean;
-  onOpenSources: () => void;
 }
 
 const MODES: FuriganaMode[] = ['all', 'above-n5', 'above-n4', 'hover', 'off'];
@@ -37,9 +34,6 @@ export function Topbar({
   onOpenSearch,
   onGoHome,
   onOpenMenu,
-  overlayCount,
-  isSourcesActive,
-  onOpenSources,
 }: TopbarProps) {
   return (
     <header className="topbar">
@@ -110,14 +104,6 @@ export function Topbar({
           </button>
 
           <span className="topbar-sep" />
-
-          <button
-            type="button"
-            className={`topbar-link${isSourcesActive ? ' is-active' : ''}`}
-            onClick={onOpenSources}
-          >
-            Sources{overlayCount > 0 ? ` (${overlayCount})` : ''}
-          </button>
 
           <button
             type="button"
@@ -192,14 +178,6 @@ export function Topbar({
             onClick={onToggleRomaji}
           >
             Romaji
-          </button>
-
-          <button
-            type="button"
-            className={`mobile-strip-toggle mobile-strip-sources${isSourcesActive ? ' is-active' : ''}`}
-            onClick={onOpenSources}
-          >
-            Sources{overlayCount > 0 ? ` (${overlayCount})` : ''}
           </button>
         </div>
       </div>

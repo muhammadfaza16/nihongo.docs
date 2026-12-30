@@ -1,0 +1,2010 @@
+/* ==========================================================================
+   nihongo.docs — Duolingo Tactile 3D Visual System (Light & Dark)
+   Preserves the 3-column docs/workbench IA with chunky 3D tactile craft,
+   rounded geometry, friendly typography, and vibrant accessible accents.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-jp: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Duolingo Light Surfaces */
+  --bg: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --bg-hover: #f0f0f0;
+  --bg-code: #f5fbff;
+  --bg-active: #ddf4ff;
+
+  --border-subtle: #eeeeee;
+  --border: #e5e5e5;
+  --border-strong: #cfcfcf;
+
+  --text: #3c3c3c;
+  --text-secondary: #525252;
+  --text-muted: #777777;
+
+  /* Signature Duolingo Palette */
+  --duo-green: #58cc02;
+  --duo-green-lip: #46a302;
+  --duo-green-soft: #d7ffb8;
+  --duo-green-border: #a5ed6e;
+  --duo-green-text: #3a8500;
+
+  --duo-blue: #1cb0f6;
+  --duo-blue-lip: #1899d6;
+  --duo-blue-soft: #ddf4ff;
+  --duo-blue-border: #84d8ff;
+  --duo-blue-text: #117bb0;
+
+  --duo-purple: #ce82ff;
+  --duo-purple-lip: #a568cc;
+  --duo-purple-soft: #f5e8ff;
+  --duo-purple-border: #dbb0ff;
+  --duo-purple-text: #7e3db8;
+
+  --duo-gold: #ff9600;
+  --duo-gold-lip: #e07b00;
+  --duo-gold-soft: #fff5d6;
+  --duo-gold-border: #ffd666;
+  --duo-gold-text: #b36200;
+
+  --duo-red: #ff4b4b;
+  --duo-red-lip: #ea2b2b;
+  --duo-red-soft: #ffdfe0;
+  --duo-red-border: #ff9d9d;
+  --duo-red-text: #cc2929;
+
+  /* Map existing semantic tokens to Duolingo palette */
+  --accent: var(--duo-red-text);
+  --accent-hover: var(--duo-red-lip);
+  --accent-soft: var(--duo-red-soft);
+  --accent-border: var(--duo-red-border);
+
+  --indigo: var(--duo-blue-text);
+  --indigo-soft: var(--duo-blue-soft);
+  --indigo-border: var(--duo-blue-border);
+
+  --pine: var(--duo-green-text);
+  --pine-soft: var(--duo-green-soft);
+
+  --n5-text: var(--duo-green-text);
+  --n5-bg: var(--duo-green-soft);
+  --n5-border: var(--duo-green-border);
+
+  --n4-text: var(--duo-blue-text);
+  --n4-bg: var(--duo-blue-soft);
+  --n4-border: var(--duo-blue-border);
+
+  --n3-text: var(--duo-purple-text);
+  --n3-bg: var(--duo-purple-soft);
+  --n3-border: var(--duo-purple-border);
+
+  --note-accent: var(--duo-gold-text);
+  --note-bg: var(--duo-gold-soft);
+  --note-border: var(--duo-gold-border);
+
+  --ok-text: var(--duo-green-text);
+  --ok-bg: var(--duo-green-soft);
+  --ok-border: var(--duo-green-border);
+
+  --warn-text: var(--duo-gold-text);
+  --warn-bg: var(--duo-gold-soft);
+  --warn-border: var(--duo-gold-border);
+
+  --topbar-h: 62px;
+  --sidebar-w: 266px;
+  --toc-w: 220px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* Authentic Duolingo Night Slate-Navy */
+  --bg: #131f24;
+  --bg-sidebar: #131f24;
+  --bg-subtle: #1a2a31;
+  --bg-elevated: #1b2c33;
+  --surface: #1b2c33;
+  --bg-hover: #21343d;
+  --bg-code: #18272e;
+  --bg-active: #1c3542;
+
+  --border-subtle: #243640;
+  --border: #37464f;
+  --border-strong: #4e6370;
+
+  --text: #f1f7fa;
+  --text-secondary: #c9d7df;
+  --text-muted: #8ea5b2;
+
+  --duo-green: #58cc02;
+  --duo-green-lip: #46a302;
+  --duo-green-soft: rgba(88, 204, 2, 0.16);
+  --duo-green-border: rgba(137, 226, 25, 0.45);
+  --duo-green-text: #89e219;
+
+  --duo-blue: #49c0f8;
+  --duo-blue-lip: #1899d6;
+  --duo-blue-soft: rgba(28, 176, 246, 0.16);
+  --duo-blue-border: rgba(73, 192, 248, 0.48);
+  --duo-blue-text: #62cdfc;
+
+  --duo-purple: #ce82ff;
+  --duo-purple-lip: #9d54cc;
+  --duo-purple-soft: rgba(206, 130, 255, 0.16);
+  --duo-purple-border: rgba(206, 130, 255, 0.45);
+  --duo-purple-text: #dca4ff;
+
+  --duo-gold: #ffc800;
+  --duo-gold-lip: #d49800;
+  --duo-gold-soft: rgba(255, 200, 0, 0.15);
+  --duo-gold-border: rgba(255, 200, 0, 0.42);
+  --duo-gold-text: #ffd646;
+
+  --duo-red: #ff5c5c;
+  --duo-red-lip: #d92b2b;
+  --duo-red-soft: rgba(255, 75, 75, 0.17);
+  --duo-red-border: rgba(255, 110, 110, 0.48);
+  --duo-red-text: #ff7a7a;
+
+  --accent: var(--duo-red-text);
+  --accent-hover: #ff9999;
+  --accent-soft: var(--duo-red-soft);
+  --accent-border: var(--duo-red-border);
+
+  --indigo: var(--duo-blue-text);
+  --indigo-soft: var(--duo-blue-soft);
+  --indigo-border: var(--duo-blue-border);
+
+  --pine: var(--duo-green-text);
+  --pine-soft: var(--duo-green-soft);
+
+  --n5-text: var(--duo-green-text);
+  --n5-bg: var(--duo-green-soft);
+  --n5-border: var(--duo-green-border);
+
+  --n4-text: var(--duo-blue-text);
+  --n4-bg: var(--duo-blue-soft);
+  --n4-border: var(--duo-blue-border);
+
+  --n3-text: var(--duo-purple-text);
+  --n3-bg: var(--duo-purple-soft);
+  --n3-border: var(--duo-purple-border);
+
+  --note-accent: var(--duo-gold-text);
+  --note-bg: var(--duo-gold-soft);
+  --note-border: var(--duo-gold-border);
+
+  --ok-text: var(--duo-green-text);
+  --ok-bg: var(--duo-green-soft);
+  --ok-border: var(--duo-green-border);
+
+  --warn-text: var(--duo-gold-text);
+  --warn-bg: var(--duo-gold-soft);
+  --warn-border: var(--duo-gold-border);
+}
+
+/* Base Typography */
+html,
+body {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+}
+
+code {
+  border-width: 2px;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+
+ruby.docs-ruby rt {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  color: var(--duo-blue-text);
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+}
+
+.topbar-primary {
+  padding: 0 22px;
+}
+
+.brand-btn {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  gap: 9px;
+}
+
+.brand-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--duo-green);
+  color: #ffffff;
+  border: 2px solid var(--duo-green-lip);
+  border-bottom-width: 4px;
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+.brand-scope {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-text);
+  border: 2px solid var(--duo-blue-border);
+  letter-spacing: 0.03em;
+}
+
+.search-trigger {
+  height: 38px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  padding: 0 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.search-trigger:hover {
+  border-color: var(--duo-blue-border);
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.search-trigger:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.kbd {
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  font-weight: 600;
+}
+
+/* Segmented Furigana Bar (Chunky Pill Container) */
+.furigana-bar {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  gap: 3px;
+}
+
+.furigana-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0 7px 0 8px;
+}
+
+.seg-btn {
+  border-radius: 9px;
+  border: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 9px;
+  color: var(--text-muted);
+}
+
+.seg-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.seg-btn.is-active {
+  background: var(--duo-blue);
+  color: #ffffff;
+  border-color: var(--duo-blue-lip);
+  box-shadow: 0 2px 0 var(--duo-blue-lip);
+}
+
+/* Topbar Action Pills */
+.topbar-link,
+.topbar-icon-btn,
+.mobile-menu-btn {
+  height: 36px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  padding: 0 11px;
+}
+
+.topbar-icon-btn,
+.mobile-menu-btn {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.topbar-link:hover,
+.topbar-icon-btn:hover,
+.mobile-menu-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.topbar-link:active,
+.topbar-icon-btn:active,
+.mobile-menu-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.topbar-link.is-active {
+  background: var(--duo-gold-soft);
+  border-color: var(--duo-gold);
+  border-bottom-color: var(--duo-gold-lip);
+  color: var(--duo-gold-text);
+}
+
+.topbar-link.is-accent {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-lip);
+  color: var(--duo-green-text);
+}
+
+.topbar-mobile-strip {
+  border-top: 2px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  padding: 8px 12px;
+}
+
+.mobile-strip-toggle {
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  font-weight: 800;
+  background: var(--surface);
+}
+
+.mobile-strip-toggle.is-active {
+  background: var(--duo-gold-soft);
+  border-color: var(--duo-gold);
+  color: var(--duo-gold-text);
+}
+
+/* ==================== SIDEBAR (Duolingo Left Nav Pills) ==================== */
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--bg-sidebar);
+  padding: 16px 14px 36px;
+}
+
+.sidebar-filter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.filter-pill {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 11px;
+  background: var(--surface);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 5px 0;
+  color: var(--text-muted);
+}
+
+.filter-pill:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.filter-pill:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.filter-pill.is-active {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue);
+  border-bottom-color: var(--duo-blue-lip);
+  color: var(--duo-blue-text);
+}
+
+.filter-pill.is-n5.is-active {
+  background: var(--duo-green);
+  border-color: var(--duo-green-lip);
+  color: #ffffff;
+}
+
+.filter-pill.is-n4.is-active {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-lip);
+  color: #ffffff;
+}
+
+.filter-pill.is-n3.is-active {
+  background: var(--duo-purple);
+  border-color: var(--duo-purple-lip);
+  color: #ffffff;
+}
+
+.nav-section-header {
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 6px 8px;
+}
+
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 8px 10px 4px;
+}
+
+.nav-item {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 8px 11px;
+  margin-bottom: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.nav-item.is-active {
+  border: 2px solid var(--duo-blue-border);
+  border-bottom-width: 3px;
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-text);
+  font-weight: 800;
+}
+
+/* Badges & Level Pills */
+.level-pill {
+  border-radius: 999px;
+  border-width: 2px;
+  padding: 2px 9px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.nav-level {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.status-tag {
+  border-radius: 999px;
+  border-width: 2px;
+  padding: 2px 10px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+/* ==================== HEADINGS & CONTENT ==================== */
+.breadcrumb {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--duo-blue-text);
+}
+
+.doc-header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 22px;
+}
+
+.doc-title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.doc-subtitle {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.section-heading {
+  font-weight: 900;
+  font-size: clamp(18px, 1.9vw, 20.5px);
+}
+
+.prose-p,
+.prose-list li {
+  font-weight: 600;
+}
+
+/* ==================== OVERVIEW: INDEX & MICRO-TUNNEL UNIT CARDS ==================== */
+.continue-strip {
+  border: 2px solid var(--duo-green-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--duo-green-soft);
+  padding: 14px 18px;
+}
+
+.continue-kicker {
+  color: var(--duo-green-text);
+  font-weight: 900;
+}
+
+.continue-primary {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.index-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  border: 0;
+}
+
+.index-item {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 15px 16px;
+  transition: transform 60ms ease;
+}
+
+.index-item:hover {
+  background: var(--bg-subtle);
+  border-color: var(--duo-blue-border);
+  border-bottom-color: var(--duo-blue);
+}
+
+.index-item:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.index-item-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.index-item-desc {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Micro-Tunnels as cheerful Duolingo Unit Cards */
+.tunnel-list {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tunnel-row {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 14px 18px;
+  transition: transform 60ms ease;
+}
+
+.tunnel-row:hover {
+  background: var(--bg-subtle);
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-lip);
+}
+
+.tunnel-row:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.tunnel-row-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.tunnel-row-goal {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Active Tunnel Banner */
+.tunnel-bar {
+  max-width: 890px;
+  margin: 0 auto 22px;
+  border: 2px solid var(--duo-blue-border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--duo-blue-soft);
+  padding: 10px 16px;
+}
+
+.tunnel-bar-title {
+  font-weight: 900;
+  color: var(--duo-blue-text);
+}
+
+.tunnel-bar-step {
+  background: var(--duo-blue);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* ==================== GRAMMAR: BENTUK, EXAMPLES, TRAPS, CALLOUTS ==================== */
+.signature-box {
+  background: var(--bg-code);
+  border: 2px solid var(--duo-blue-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+}
+
+.signature-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: var(--duo-blue);
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.signature-line {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.formation-grid {
+  border-top: 2px dashed var(--duo-blue-border);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.formation-type {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--duo-blue-text);
+}
+
+/* Example Cards — Tactile Rounded Blocks */
+.example-block {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.example-jp {
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 2.05;
+}
+
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--duo-blue-text);
+}
+
+.text-action:hover {
+  border-color: var(--duo-blue-border);
+  background: var(--duo-blue-soft);
+}
+
+.text-action:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+/* Illegal Traps (✗ Salah vs ✓ Benar) */
+.trap-list {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trap-row {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.trap-wrong {
+  display: inline-block;
+  background: var(--duo-red-soft);
+  color: var(--duo-red-text);
+  border: 1.5px solid var(--duo-red-border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.trap-right {
+  display: inline-block;
+  background: var(--duo-green-soft);
+  color: var(--duo-green-text);
+  border: 1.5px solid var(--duo-green-border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.trap-why {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Callouts */
+.callout {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  padding: 14px 18px;
+}
+
+.callout.tone-tip {
+  border-color: var(--duo-gold-border);
+  border-bottom-color: var(--duo-gold);
+  background: var(--duo-gold-soft);
+}
+
+.callout.tone-overlay {
+  border-color: var(--duo-green-border);
+  border-bottom-color: var(--duo-green);
+  background: var(--duo-green-soft);
+}
+
+.callout.tone-slot {
+  border-color: var(--duo-purple-border);
+  border-bottom-color: var(--duo-purple);
+  background: var(--duo-purple-soft);
+}
+
+.callout-title {
+  font-weight: 900;
+}
+
+/* Tables */
+.table-wrap {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  background: var(--surface);
+}
+
+.docs-table th {
+  background: var(--bg-subtle);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--border);
+}
+
+.docs-table td {
+  border-bottom: 1.5px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+/* ==================== CHIPS, PILLS, BUTTONS ==================== */
+.chip-btn {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 13px;
+  color: var(--text-secondary);
+}
+
+.chip-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chip-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.chip-btn.is-active {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-lip);
+  color: #ffffff;
+}
+
+.primary-btn {
+  border: 2px solid var(--duo-green-lip);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--duo-green);
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  padding: 8px 18px;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.04);
+}
+
+.primary-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.secondary-btn {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  padding: 8px 16px;
+}
+
+.secondary-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.secondary-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* ==================== PITFALL COMPARE CARDS & DUOLINGO QUIZ TILES ==================== */
+.compare-card {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 18px;
+}
+
+.compare-label {
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.compare-pattern {
+  background: var(--duo-blue-soft);
+  border: 1.5px solid var(--duo-blue-border);
+  color: var(--duo-blue-text);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-weight: 800;
+}
+
+.compare-example {
+  border: 2px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-subtle);
+}
+
+/* Cek Insting Cepat — Signature Duolingo Choice Tiles */
+.check-list {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.check-row {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 18px;
+}
+
+.check-prompt {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.check-opt-btn {
+  padding: 10px 18px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 800;
+  min-width: 96px;
+  transition: transform 60ms ease;
+}
+
+.check-opt-btn:hover {
+  border-color: var(--duo-blue-border);
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-text);
+}
+
+.check-opt-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.check-opt-btn.is-right {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-lip);
+  color: var(--duo-green-text);
+  font-weight: 900;
+}
+
+.check-opt-btn.is-wrong {
+  background: var(--duo-red-soft);
+  border-color: var(--duo-red);
+  border-bottom-color: var(--duo-red-lip);
+  color: var(--duo-red-text);
+  font-weight: 900;
+}
+
+.check-feedback {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  font-weight: 700;
+}
+
+.check-feedback.is-right {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green-border);
+  color: var(--text);
+}
+
+.check-feedback.is-wrong {
+  background: var(--duo-red-soft);
+  border-color: var(--duo-red-border);
+  color: var(--text);
+}
+
+/* ==================== WORKBENCH, KANA, KANJI, READING, NOTES ==================== */
+.lab-shell {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  padding: 18px;
+}
+
+.lab-input,
+.lab-select {
+  height: 40px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.lab-input:focus,
+.lab-select:focus {
+  border-color: var(--duo-blue);
+  outline: none;
+}
+
+.deconj-list {
+  border: 0;
+  gap: 8px;
+}
+
+.deconj-row {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 12px 15px;
+}
+
+/* Kana & Kanji Tiles — Tactile 3D Blocks */
+.kana-cell {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--surface);
+  transition: transform 60ms ease;
+}
+
+.kana-cell:hover {
+  border-color: var(--duo-blue);
+  background: var(--duo-blue-soft);
+}
+
+.kana-cell:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.kana-cell.is-irregular {
+  border-color: var(--duo-gold-border);
+  background: var(--duo-gold-soft);
+}
+
+.kanji-tile {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  transition: transform 60ms ease;
+}
+
+.kanji-tile:hover {
+  border-color: var(--duo-blue-border);
+  background: var(--bg-subtle);
+}
+
+.kanji-tile:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.kanji-tile.is-selected {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue);
+  border-bottom-color: var(--duo-blue-lip);
+}
+
+.kanji-detail-card {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+/* Reading (Dokkai) */
+.reading-header-block {
+  border: 2px solid var(--duo-purple-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--duo-purple-soft);
+  padding: 18px 20px;
+}
+
+.reading-sentence {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.reading-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--duo-blue-soft);
+  border: 2px solid var(--duo-blue-border);
+  color: var(--duo-blue-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.reading-ref-chip {
+  border: 2px solid var(--duo-purple-border);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  background: var(--duo-purple-soft);
+  color: var(--duo-purple-text);
+  font-weight: 800;
+}
+
+.reading-ref-chip:hover {
+  background: var(--duo-purple);
+  border-color: var(--duo-purple-lip);
+  color: #ffffff;
+}
+
+.gloss-chip {
+  border: 2px dashed var(--duo-blue-border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  font-weight: 700;
+  padding: 3px 10px;
+}
+
+.gloss-chip:hover,
+.gloss-chip.is-open {
+  border-style: solid;
+  border-color: var(--duo-blue);
+  background: var(--duo-blue-soft);
+}
+
+/* Personal Note & Recall Pill */
+.note-box {
+  border: 2px solid var(--duo-gold-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--duo-gold-soft);
+}
+
+.note-textarea {
+  border: 2px solid var(--duo-gold-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.recall-pill {
+  border: 2px dashed var(--duo-gold);
+  border-radius: 10px;
+  background: var(--duo-gold-soft);
+  color: var(--duo-gold-text);
+  font-weight: 800;
+}
+
+/* Bottom Doc Pager — Chunky 3D Prev & Bright Green Next! */
+.doc-pager {
+  border-top: 2px solid var(--border);
+  padding-top: 22px;
+  gap: 14px;
+}
+
+.pager-btn {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 13px 16px;
+  transition: transform 60ms ease;
+}
+
+.pager-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.pager-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.pager-btn-next {
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-lip);
+  background: var(--duo-green-soft);
+}
+
+.pager-btn-next:hover {
+  background: var(--duo-green);
+  border-color: var(--duo-green-lip);
+  color: #ffffff;
+}
+
+.pager-btn-next:hover .pager-dir,
+.pager-btn-next:hover .pager-title {
+  color: #ffffff;
+}
+
+.pager-title {
+  font-weight: 800;
+}
+
+/* Right Rail TOC */
+.right-rail {
+  border-left: 2px solid var(--border);
+}
+
+.toc-title {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 11.5px;
+}
+
+.toc-link {
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.toc-link:hover {
+  background: var(--bg-subtle);
+  color: var(--duo-blue-text);
+}
+
+/* Link Cards */
+.link-card {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.link-card:hover {
+  border-color: var(--duo-blue-border);
+  border-bottom-color: var(--duo-blue);
+  background: var(--bg-subtle);
+}
+
+.link-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Search Modal & Quick-Peek Drawer */
+.search-modal {
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 5px;
+  border-radius: 20px;
+}
+
+.search-result-item {
+  border-radius: 12px;
+  border: 2px solid transparent;
+  margin: 2px 8px;
+  width: calc(100% - 16px);
+}
+
+.search-result-item.is-selected {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue-border);
+}
+
+.peek-drawer {
+  border-left: 2px solid var(--border-strong);
+}
+
+.peek-head {
+  border-bottom: 2px solid var(--border);
+}
+
+.peek-foot {
+  border-top: 2px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+/* Mobile Polish */
+@media (max-width: 600px) {
+  .topbar-primary {
+    padding: 0 12px;
+  }
+
+  .topbar-mobile-strip {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .topbar-mobile-strip .furigana-bar {
+    padding: 2px;
+    gap: 1px;
+    border-bottom-width: 3px;
+  }
+
+  .topbar-mobile-strip .seg-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+    border-width: 1.5px;
+  }
+
+  .topbar-mobile-strip .mobile-strip-actions {
+    gap: 5px;
+  }
+
+  .topbar-mobile-strip .mobile-strip-toggle {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .index-list {
+    grid-template-columns: 1fr;
+  }
+
+  .example-block,
+  .reading-sentence,
+  .check-row,
+  .tunnel-row {
+    padding: 14px;
+  }
+}
+
+
+/* ==================== IMPROVED LAYOUT ARCHITECTURE ==================== */
+/* Align topbar width cleanly with 3-column docs shell */
+.topbar-primary {
+  max-width: 1460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.topbar-left {
+  flex: 1 1 auto;
+}
+
+.search-trigger {
+  flex: 0 1 300px;
+  min-width: 190px;
+}
+
+/* Balanced reading measure */
+.docs-main {
+  padding: 28px 40px 88px;
+}
+
+.article {
+  max-width: 760px;
+}
+
+.article-wide {
+  max-width: 980px;
+}
+
+/* Overview Hero Banner */
+.duo-hero {
+  border: 2px solid var(--duo-green-border);
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--duo-green-soft) 0%, var(--duo-blue-soft) 100%);
+  padding: 24px 26px;
+  margin-bottom: 28px;
+}
+
+.duo-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.duo-hero-stat {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-left: 6px;
+}
+
+.duo-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.22;
+}
+
+.duo-hero-desc {
+  margin: 0 0 18px;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.duo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.duo-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.duo-hero-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] .duo-hero-recent {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Overview Asymmetric 2-Column Workspace */
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.92fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Unit Path with Numbered Level Badges */
+.duo-unit-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+}
+
+.duo-unit-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.duo-unit-num.is-n5 {
+  background: var(--duo-green);
+  border-color: var(--duo-green-lip);
+  color: #ffffff;
+}
+
+.duo-unit-num.is-n4 {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-lip);
+  color: #ffffff;
+}
+
+.duo-unit-num.is-n3 {
+  background: var(--duo-purple);
+  border-color: var(--duo-purple-lip);
+  color: #ffffff;
+}
+
+.duo-unit-card.is-n5:hover {
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-lip);
+}
+
+.duo-unit-card.is-n4:hover {
+  border-color: var(--duo-blue);
+  border-bottom-color: var(--duo-blue-lip);
+}
+
+.duo-unit-card.is-n3:hover {
+  border-color: var(--duo-purple);
+  border-bottom-color: var(--duo-purple-lip);
+}
+
+.duo-unit-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Sticky Right Quick-Tools Card on Overview */
+.overview-tools {
+  position: sticky;
+  top: calc(var(--topbar-h) + 22px);
+}
+
+.overview-tools-card {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 16px;
+}
+
+.overview-tools-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.quick-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  transition: transform 60ms ease;
+}
+
+.quick-tool-btn:hover {
+  background: var(--surface);
+  border-color: var(--duo-blue-border);
+  border-bottom-width: 3px;
+}
+
+.quick-tool-btn:active {
+  transform: translateY(1px);
+}
+
+.quick-tool-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+
+.quick-tool-icon.is-n5 {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green-border);
+  color: var(--duo-green-text);
+}
+
+.quick-tool-icon.is-n4 {
+  background: var(--duo-blue-soft);
+  border-color: var(--duo-blue-border);
+  color: var(--duo-blue-text);
+}
+
+.quick-tool-icon.is-n3 {
+  background: var(--duo-purple-soft);
+  border-color: var(--duo-purple-border);
+  color: var(--duo-purple-text);
+}
+
+.quick-tool-icon.is-gold {
+  background: var(--duo-gold-soft);
+  border-color: var(--duo-gold-border);
+  color: var(--duo-gold-text);
+}
+
+.quick-tool-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quick-tool-text strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.quick-tool-text small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.overview-tools-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.overview-tools-foot .chip-btn {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+/* Collapsible Sidebar Grammar Categories */
+.nav-cat-group {
+  margin-bottom: 4px;
+}
+
+.nav-cat-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.nav-cat-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.nav-cat-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+}
+
+/* Side-by-side 2-Column Traps (✗ Salah vs ✓ Benar) */
+.trap-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.trap-wrong,
+.trap-right {
+  display: block;
+  padding: 8px 12px;
+  line-height: 1.8;
+}
+
+/* Responsive Breakpoints for New Layout */
+@media (max-width: 1060px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-tools {
+    position: static;
+  }
+
+  .quick-tool-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .docs-main {
+    padding: 20px 16px 72px;
+  }
+
+  .duo-hero {
+    padding: 18px 16px;
+  }
+
+  .quick-tool-list {
+    grid-template-columns: 1fr;
+  }
+
+  .trap-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .duo-unit-card {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+
+/* ==================== KANJI SCALE & GLOBAL RESPONSIVENESS POLISH ==================== */
+.kanji-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kanji-search-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kanji-search-input:focus {
+  outline: none;
+  border-color: var(--duo-blue);
+}
+
+.kanji-rad-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.kanji-load-more {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kanji-detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.kanji-comp-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 2px solid var(--duo-blue-border);
+  border-radius: 9px;
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-text);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.kanji-comp-btn:hover {
+  background: var(--duo-blue);
+  color: #ffffff;
+}
+
+.kanji-mobile-sheet-backdrop {
+  display: none;
+}
+
+/* Tablet breakpoint: give reading column room by dropping right rail earlier */
+@media (max-width: 1180px) {
+  .docs-body {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+
+  .right-rail {
+    display: none;
+  }
+
+  .docs-main {
+    padding: 26px 32px 80px;
+  }
+}
+
+/* Tablet & Mobile Kanji Detail Sheet + Sidebar */
+@media (max-width: 920px) {
+  .kanji-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .kanji-detail-desktop {
+    display: none;
+  }
+
+  .kanji-mobile-sheet-backdrop.is-open {
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(19, 31, 36, 0.56);
+  }
+
+  .kanji-mobile-sheet {
+    width: 100%;
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-top: 2px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px 26px;
+  }
+}
+
+/* Phones & Compact Screens */
+@media (max-width: 640px) {
+  /* Horizontal swipe strip for long filter bars instead of multi-row walls */
+  .kanji-rad-strip {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .kanji-rad-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kanji-rad-strip .chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Make PeekDrawer anchor cleanly as a bottom sheet on mobile */
+  .peek-backdrop {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+
+  .peek-drawer {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 82dvh;
+    border-left: 0;
+    border-top: 2px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+  }
+
+  /* 2-column compact tables wrap cleanly without horizontal scroll on phone */
+  .table-wrap:not(.table-wrap-stack) .docs-table {
+    min-width: 0;
+  }
+
+  .docs-table th,
+  .docs-table td {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  /* Restyle stacked mobile cards (Spoken / Vocab / Sources) with Duolingo 3D cards */
+  .docs-table-stack tr {
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+
+  /* Conjugation workbench mobile ergonomics */
+  .lab-shell {
+    padding: 14px;
+  }
+
+  .lab-input,
+  .lab-select {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .lab-verb-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .lab-verb-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lab-verb-row .chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Reading pill bars stay neat */
+  .kana-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  /* Search modal sits comfortably above mobile keyboard */
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: 12px 10px;
+  }
+
+  .search-modal {
+    max-height: 78dvh;
+    border-radius: 16px;
+  }
+
+  .duo-hero-actions .primary-btn,
+  .duo-hero-actions .secondary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Ultra-narrow phones (320px–374px): ensure zero clipping on Row 2 controls */
+@media (max-width: 374px) {
+  .topbar-mobile-strip {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .topbar-mobile-strip .seg-btn {
+    padding: 3px 5px;
+    font-size: 10.5px;
+  }
+
+  .topbar-mobile-strip .mobile-strip-toggle {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+
+  .brand-scope {
+    display: none;
+  }
+}

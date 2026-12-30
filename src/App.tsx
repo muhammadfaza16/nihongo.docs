@@ -529,7 +529,7 @@ export default function App() {
         initialClusterId={route.clusterId}
       />
     );
-    metaLevel = 'N4–N3';
+    metaLevel = 'N5–N3';
     metaBindings = [{ slotId: 'jmdict-open', status: 'active' as const }];
   } else if (route.section === 'sources') {
     mainNode = (
@@ -568,9 +568,6 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
         onGoHome={() => navigate({ section: 'overview' })}
         onOpenMenu={() => setMobileMenuOpen((v) => !v)}
-        overlayCount={allOverlays.length}
-        isSourcesActive={route.section === 'sources'}
-        onOpenSources={() => navigate({ section: 'sources' })}
       />
 
       <div className={`docs-body${focusMode ? ' is-focus' : ''}${!hasRightRail ? ' has-no-rail' : ''}`}>

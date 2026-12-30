@@ -248,6 +248,65 @@ export const GUIDES: GuideEntry[] = [
           },
         ],
       },
+      {
+        id: 'numbers-man',
+        heading: '5. Angka 1–1.000.000 & Jebakan 万 (まん)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Bahasa Jepang mengelompokkan angka besar per 4 digit (万 = 10.000), BUKAN per 3 digit seperti ribuan/jutaan di Indonesia. Ini jebakan nomor satu saat membaca harga dan statistik.',
+          },
+          {
+            type: 'table',
+            headers: ['Angka', 'Kanji & Bacaan', 'Titik Rawan / Rendaku'],
+            rows: [
+              ['100 / 300 / 600 / 800', '百[ひゃく|N5] · 三百[さんびゃく|N5] · 六百[ろっぴゃく|N5] · 八百[はっぴゃく|N5]', 'Perubahan bunyi wajib di 300, 600, 800'],
+              ['1.000 / 3.000 / 8.000', '千[せん|N5] · 三千[さんぜん|N5] · 八千[はっせん|N5]', 'Perubahan bunyi wajib di 3.000 & 8.000'],
+              ['10.000', '一万[いちまん|N5]', 'BUKAN *十千 — selalu 1 + 万'],
+              ['100.000', '十万[じゅうまん|N5]', '10 × 10.000 (sering ketukar dengan sejuta)'],
+              ['1.000.000', '百万[ひゃくまん|N5]', '100 × 10.000 (1 juta = ひゃくまん)'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'calendar-wh',
+        heading: '6. Jam, Bulan, Hari & Kata Tanya Inti',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Kelompok', 'Bentuk & Bacaan Wajib', 'Catatan'],
+            rows: [
+              ['Jam rawan', '4時[よじ|N5] · 7時[しちじ|N5] · 9時[くじ|N5]', 'Bukan *よんじ / *きゅうじ'],
+              ['Bulan rawan', '4月[しがつ|N5] · 7月[しちがつ|N5] · 9月[くがつ|N5]', 'Bulan lain reguler: 1月 いちがつ dst.'],
+              ['Hari (Sen–Min)', '月[げつ|N5] · 火[か|N5] · 水[すい|N5] · 木[もく|N5] · 金[きん|N5] · 土[ど|N5] · 日[にち|N5] + 曜日[ようび|N5]', 'Tanya: 何曜日[なんようび|N5]'],
+              ['何 (なに vs なん)', 'なん sebelum d/t/n & counter (何[なん|N5]ですか・何人[なんにん|N5])', 'なに sebelum partikel が/を/に (何[なに|N5]を食[た|N5]べる)'],
+              ['Kenapa', 'どうして (netral/sopan) · なぜ (formal/tulis) · なんで (kasual)', 'Semuanya menanyakan sebab'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'uchi-soto',
+        heading: '7. Peta Sosial 内 (Uchi) vs 外 (Soto) & Keluarga',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Bahasa Jepang memisahkan kelompok dalam (内 = saya, keluarga sendiri, perusahaan sendiri saat bicara ke luar) dan kelompok luar (外 = lawan bicara, keluarga orang lain, klien). Batas ini menentukan pilihan くれる vs あげる dan 謙譲語 vs 尊敬語.',
+          },
+          {
+            type: 'table',
+            headers: ['Hubungan', '内 (Kelompok Sendiri)', '外 (Orang Lain / Menyapa Langsung)'],
+            rows: [
+              ['Ayah / Ibu', '父[ちち|N5] · 母[はは|N5]', 'お父[とう|N5]さん · お母[かあ|N5]さん'],
+              ['Kakak (L / P)', '兄[あに|N5] · 姉[あね|N5]', 'お兄[にい|N5]さん · お姉[ねえ|N5]さん'],
+              ['Adik (L / P)', '弟[おとうと|N5] · 妹[いもうと|N5]', '弟[おとうと|N5]さん · 妹[いもうと|N5]さん'],
+              ['Keluarga / Suami / Istri', '家族[かぞく|N5] · 夫[おっと|N4] · 妻[つま|N4]', 'ご家族[かぞく|N5] · ご主人[しゅじん|N4] · 奥[おく|N4]さん'],
+              ['Perusahaan (bisnis)', '弊社[へいしゃ|N3] / 社[しゃ|N4]の者[もの|N4]', '御社[おんしゃ|N3] (lisan) · 貴社[きしゃ|N3] (tulis)'],
+            ],
+          },
+        ],
+      },
     ],
   },
   {

@@ -44,9 +44,20 @@ export function Sidebar({
     grammar: true,
     reference: true,
   });
+  const [openCats, setOpenCats] = useState<Record<string, boolean>>({
+    particles: true,
+  });
 
   const toggle = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const toggleCat = (catId: string) =>
+    setOpenCats((prev) => ({ ...prev, [catId]: !prev[catId] }));
+
+  const activeGrammarCat =
+    route.section === 'grammar'
+      ? data.grammar.find((g) => g.id === route.id)?.category
+      : undefined;
 
   const go = (next: ActiveRoute) => {
     onNavigate(next);
@@ -188,20 +199,35 @@ export function Sidebar({
             GRAMMAR_CATEGORIES.map((cat) => {
               const items = filteredGrammar.filter((g) => g.category === cat.id);
               if (items.length === 0) return null;
+              const isCatOpen =
+                levelFilter !== 'ALL' ||
+                activeGrammarCat === cat.id ||
+                Boolean(openCats[cat.id]);
               return (
-                <div key={cat.id}>
-                  <div className="nav-group-label">{cat.label}</div>
-                  {items.map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      className={`nav-item${route.section === 'grammar' && route.id === g.id ? ' is-active' : ''}`}
-                      onClick={() => go({ section: 'grammar', id: g.id })}
-                    >
-                      <span className="nav-item-label jp">{g.sidebarLabel ?? compactSidebarPattern(g.pattern)}</span>
-                      <span className={`nav-level is-${g.level.toLowerCase()}`}>{g.level}</span>
-                    </button>
-                  ))}
+                <div key={cat.id} className="nav-cat-group">
+                  <button
+                    type="button"
+                    className="nav-cat-btn"
+                    onClick={() => toggleCat(cat.id)}
+                  >
+                    <span>{cat.label}</span>
+                    <span className="nav-cat-meta">
+                      <span className="nav-level">{items.length}</span>
+                      {isCatOpen ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                    </span>
+                  </button>
+                  {isCatOpen &&
+                    items.map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        className={`nav-item${route.section === 'grammar' && route.id === g.id ? ' is-active' : ''}`}
+                        onClick={() => go({ section: 'grammar', id: g.id })}
+                      >
+                        <span className="nav-item-label jp">{g.sidebarLabel ?? compactSidebarPattern(g.pattern)}</span>
+                        <span className={`nav-level is-${g.level.toLowerCase()}`}>{g.level}</span>
+                      </button>
+                    ))}
                 </div>
               );
             })}
@@ -235,6 +261,7 @@ export function Sidebar({
                 onClick={() => go({ section: 'kanji' })}
               >
                 <span className="nav-item-label">Kanji</span>
+                <span className="nav-level is-n5">{data.kanji.length}</span>
               </button>
               <button
                 type="button"

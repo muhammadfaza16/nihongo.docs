@@ -1,9 +1,22 @@
-import { ArrowRight, Bookmark } from 'lucide-react';
-import { useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Bookmark,
+  Compass,
+  GitCompare,
+  Languages,
+  MessageCircle,
+  SlidersHorizontal,
+  Table2,
+  X,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { KANJI_COMPONENTS, type MergedDocsData } from '../content';
 import { stripRuby } from '../content/rubyParser';
 import type {
   ActiveRoute,
+  ContrastCheck,
   FuriganaMode,
   GrammarEntry,
   GuideEntry,
@@ -12,6 +25,7 @@ import type {
   SourceBinding,
 } from '../content/schema';
 import { MICRO_TUNNELS } from '../core/tunnels';
+import { romajiToHiragana } from '../lib/romajiToKana';
 import { ConjugationLab } from './ConjugationLab';
 import { ExampleCard } from './ExampleCard';
 import type { PeekTarget } from './PeekDrawer';
@@ -48,149 +62,182 @@ export function OverviewView({
   recentPages = [],
 }: SharedViewProps) {
   const latest = recentPages[0];
-  const others = recentPages.slice(1, 4);
+  const others = recentPages.slice(1, 3);
 
   return (
     <div className="article-wide">
-      <div className="doc-header overview-header">
-        <h1 className="doc-title">Referensi Bahasa Jepang N5–N3</h1>
-        <p className="doc-subtitle">
-          Tata bahasa, perbedaan pola yang sering tertukar, kanji per komponen, dan bahasa lisan. Atur <strong>Furigana</strong> atau aktifkan <strong>Uji arti</strong> di bar atas untuk latihan baca aktif.
-        </p>
-
-        {latest && (
-          <div className="continue-strip" aria-label="Lanjutkan membaca">
-            <span className="continue-kicker">Lanjutkan</span>
+      {/* Duolingo-style Hero Banner */}
+      <section className="duo-hero">
+        <div className="duo-hero-body">
+          <div className="duo-hero-pills">
+            <span className="level-pill is-n5">N5</span>
+            <span className="level-pill is-n4">N4</span>
+            <span className="level-pill is-n3">N3</span>
+            <span className="duo-hero-stat">
+              {data.grammar.length} Grammar · {data.pitfalls.length} Diff · {data.readings.length} Dokkai
+            </span>
+          </div>
+          <h1 className="doc-title duo-hero-title">Referensi Bahasa Jepang N5–N3</h1>
+          <p className="duo-hero-desc">
+            Tata bahasa terstruktur, workbench konjugasi, perbandingan pola mirip, dan bacaan beranotasi — atur <strong>Furigana</strong> atau <strong>Uji arti (R)</strong> kapan saja.
+          </p>
+          <div className="duo-hero-actions">
+            {latest ? (
+              <button
+                type="button"
+                className="primary-btn duo-hero-cta"
+                onClick={() => onNavigate(latest.route)}
+              >
+                <span>Lanjutkan:</span>
+                <span className="jp">{latest.label}</span>
+                <ArrowRight size={15} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="primary-btn duo-hero-cta"
+                onClick={() => onStartTunnel?.(MICRO_TUNNELS[0].id)}
+              >
+                <span>Mulai Unit 01</span>
+                <ArrowRight size={15} />
+              </button>
+            )}
             <button
               type="button"
-              className="continue-primary"
-              onClick={() => onNavigate(latest.route)}
+              className="secondary-btn duo-hero-cta"
+              onClick={() => onNavigate({ section: 'guides', id: 'conjugation-engine' })}
             >
-              <span className="jp">{latest.label}</span>
-              <ArrowRight size={13} />
+              <SlidersHorizontal size={14} />
+              <span>Workbench Konjugasi</span>
             </button>
-            {others.length > 0 && (
-              <span className="continue-others">
-                {others.map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    className="text-action jp"
-                    onClick={() => onNavigate(item.route)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </span>
-            )}
           </div>
-        )}
+          {others.length > 0 && (
+            <div className="duo-hero-recent">
+              <span className="nav-level">Baru dibuka:</span>
+              {others.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="text-action jp"
+                  onClick={() => onNavigate(item.route)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Main Asymmetric Workspace: Left Unit Path (65%) + Right Sticky Quick Tools (35%) */}
+      <div className="overview-grid">
+        <section className="section-block" style={{ marginBottom: 0 }}>
+          <div className="section-head-inline">
+            <h2 className="section-heading" style={{ margin: 0 }}>Jalur Belajar (Unit 01–07)</h2>
+            <span className="nav-level">4–6 langkah · 10–15 mnt</span>
+          </div>
+          <div className="tunnel-list duo-unit-path">
+            {MICRO_TUNNELS.map((t, idx) => {
+              const lvlKey = t.level.slice(0, 2).toLowerCase();
+              const cleanTitle = t.title.replace(/^\d+\s*·\s*/, '');
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`tunnel-row duo-unit-card is-${lvlKey}`}
+                  onClick={() => onStartTunnel?.(t.id)}
+                >
+                  <span className={`duo-unit-num is-${lvlKey}`}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="tunnel-row-main">
+                    <span className="tunnel-row-title">{cleanTitle}</span>
+                    <span className="tunnel-row-goal">{t.goal}</span>
+                  </div>
+                  <span className="tunnel-row-meta">
+                    <span className={`level-pill is-${lvlKey}`}>{t.level}</span>
+                    <span className="nav-level">{t.steps.length} step</span>
+                    <ArrowRight size={14} className="duo-unit-arrow" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <aside className="overview-tools">
+          <div className="overview-tools-card">
+            <div className="overview-tools-head">
+              <Compass size={15} />
+              <span>Akses Cepat</span>
+            </div>
+
+            <div className="quick-tool-list">
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'kana' })}>
+                <span className="quick-tool-icon is-n5"><Languages size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Hiragana & Katakana</strong>
+                  <small>46 huruf · dakuten · bunyi</small>
+                </span>
+              </button>
+
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'guides', id: 'core-tables' })}>
+                <span className="quick-tool-icon is-n5"><Table2 size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Tabel Inti & Angka 万</strong>
+                  <small>こそあど · counter · 内/外</small>
+                </span>
+              </button>
+
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'guides', id: 'conjugation-engine' })}>
+                <span className="quick-tool-icon is-n4"><SlidersHorizontal size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Konjugasi & Bedah Bentuk</strong>
+                  <small>Conjugator + De-conjugator</small>
+                </span>
+              </button>
+
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'pitfalls', id: 'wa-vs-ga' })}>
+                <span className="quick-tool-icon is-n4"><GitCompare size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Perbandingan Pola ({data.pitfalls.length})</strong>
+                  <small>は/が · に/で · Cek Insting</small>
+                </span>
+              </button>
+
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'reading' })}>
+                <span className="quick-tool-icon is-n3"><BookOpen size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Bacaan Dokkai ({data.readings.length})</strong>
+                  <small>Potong klausa + klik kata</small>
+                </span>
+              </button>
+
+              <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'spoken' })}>
+                <span className="quick-tool-icon is-gold"><MessageCircle size={15} /></span>
+                <span className="quick-tool-text">
+                  <strong>Bahasa Lisan ({data.spoken.length})</strong>
+                  <small>〜ちゃう · 〜てる · 〜なきゃ</small>
+                </span>
+              </button>
+            </div>
+
+            <div className="overview-tools-foot">
+              <button type="button" className="chip-btn" onClick={() => onNavigate({ section: 'kanji' })}>
+                Kanji ({data.kanji.length})
+              </button>
+              <button type="button" className="chip-btn" onClick={() => onNavigate({ section: 'vocab' })}>
+                Kosakata ({data.vocabClusters.length})
+              </button>
+              <button type="button" className="chip-btn" onClick={() => onNavigate({ section: 'grammar', id: 'wa-particle' })}>
+                Grammar ({data.grammar.length})
+              </button>
+            </div>
+          </div>
+        </aside>
       </div>
 
-      <section className="section-block">
-        <div className="index-list">
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'kana' })}>
-            <span className="index-item-title">
-              <span>Hiragana & Katakana</span>
-              <span className="nav-level is-n5 jp">あ/ア</span>
-            </span>
-            <span className="index-item-desc">Tabel 46 huruf dasar, dakuten, youon, aturan bunyi, dan huruf mirip.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'guides', id: 'mental-model' })}>
-            <span className="index-item-title">
-              <span>Struktur Dasar Kalimat</span>
-              <span className="nav-level is-n5">Guide</span>
-            </span>
-            <span className="index-item-desc">Urutan modifier di kiri, subjek implisit, dan fungsi plain form.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'guides', id: 'conjugation-engine' })}>
-            <span className="index-item-title">
-              <span>Konjugasi Kata Kerja</span>
-              <span className="nav-level is-n4">Tabel</span>
-            </span>
-            <span className="index-item-desc">Aturan Ichidan, Godan, Irregular, dan tabel inspeksi lengkap.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'pitfalls', id: 'wa-vs-ga' })}>
-            <span className="index-item-title">
-              <span>Perbandingan Pola</span>
-              <span className="nav-level is-n3">{data.pitfalls.length} topik</span>
-            </span>
-            <span className="index-item-desc">は/が, に/で, たら/ば/なら/と, わけだ/はずだ/べきだ, 自動詞/他動詞.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'grammar', id: 'wa-particle' })}>
-            <span className="index-item-title">
-              <span>Referensi Grammar</span>
-              <span className="nav-level is-n3">{data.grammar.length} entri</span>
-            </span>
-            <span className="index-item-desc">Partikel, aspek, konjungsi, kondisional, modalitas N3, pasif, kausatif.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'reading' })}>
-            <span className="index-item-title">
-              <span>Bacaan Beranotasi (Dokkai)</span>
-              <span className="nav-level is-n3">{data.readings.length} teks</span>
-            </span>
-            <span className="index-item-desc">Teks pendek N5 → N3 dengan potong klausa, link grammar, dan Uji arti.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'spoken' })}>
-            <span className="index-item-title">
-              <span>Bahasa Lisan</span>
-              <span className="nav-level is-n4">{data.spoken.length} bentuk</span>
-            </span>
-            <span className="index-item-desc">Kontraksi percakapan, partikel akhir, dan penghilangan partikel.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'kanji' })}>
-            <span className="index-item-title">
-              <span>Kanji</span>
-              <span className="nav-level is-n5">{data.kanji.length} huruf</span>
-            </span>
-            <span className="index-item-desc">Pengelompokan berdasarkan komponen radikal dan kata majemuk umum.</span>
-          </button>
-
-          <button type="button" className="index-item" onClick={() => onNavigate({ section: 'vocab' })}>
-            <span className="index-item-title">
-              <span>Kosakata</span>
-              <span className="nav-level is-n4">{data.vocabClusters.length} kelompok</span>
-            </span>
-            <span className="index-item-desc">Konektor, kata kerja kognitif, perubahan, dan adverbia dengan contoh.</span>
-          </button>
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-head-inline">
-          <h2 className="section-heading" style={{ margin: 0 }}>Jalur Baca (Micro-Tunnels)</h2>
-          <span className="nav-level">4–6 langkah · 10–15 mnt</span>
-        </div>
-        <div className="tunnel-list">
-          {MICRO_TUNNELS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className="tunnel-row"
-              onClick={() => onStartTunnel?.(t.id)}
-            >
-              <div className="tunnel-row-main">
-                <span className="tunnel-row-title">{t.title}</span>
-                <span className="tunnel-row-goal">{t.goal}</span>
-              </div>
-              <span className="tunnel-row-meta">
-                <span className={`level-pill is-${t.level.slice(0, 2).toLowerCase()}`}>{t.level}</span>
-                <span className="nav-level">{t.steps.length} langkah</span>
-                <ArrowRight size={13} style={{ color: 'var(--text-muted)' }} />
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-block">
+      <section className="section-block" style={{ marginTop: 34 }}>
         <h2 className="section-heading">Contoh Kontrol Baca</h2>
         <ExampleCard
           example={{
@@ -440,7 +487,11 @@ export function GrammarView({
       <section id="core-logic" className="section-block">
         <h2 className="section-heading">Aturan Pemakaian</h2>
         <ul className="prose-list">
-          {entry.coreLogic.map((line, i) => <li key={i}>{line}</li>)}
+          {entry.coreLogic.map((line, i) => (
+            <li key={i}>
+              <RubyText text={line} mode={furiganaMode} />
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -466,10 +517,16 @@ export function GrammarView({
             {entry.illegalTraps.map((t, i) => (
               <div key={i} className="trap-row">
                 <div className="trap-pair jp">
-                  <span className="trap-wrong">✗ {t.wrong}</span>
-                  <span className="trap-right">✓ {t.right}</span>
+                  <span className="trap-wrong">
+                    ✗ <RubyText text={t.wrong} mode={furiganaMode} />
+                  </span>
+                  <span className="trap-right">
+                    ✓ <RubyText text={t.right} mode={furiganaMode} />
+                  </span>
                 </div>
-                <div className="trap-why">{t.why}</div>
+                <div className="trap-why">
+                  <RubyText text={t.why} mode={furiganaMode} />
+                </div>
               </div>
             ))}
           </div>
@@ -579,6 +636,68 @@ export function GrammarView({
       <PersonalNote key={`grammar:${entry.id}`} note={note} onSave={onSaveNote} />
       <DocPager prev={prev} next={next} onNavigate={onNavigate} />
     </article>
+  );
+}
+
+function ContrastCheckSection({
+  checks,
+  furiganaMode,
+}: {
+  checks: ContrastCheck[];
+  furiganaMode: FuriganaMode;
+}) {
+  const [picked, setPicked] = useState<Record<number, number>>({});
+
+  return (
+    <section className="section-block" id="quick-check">
+      <div className="section-head-inline">
+        <h2 className="section-heading" style={{ margin: 0 }}>Cek Insting Cepat</h2>
+        <span className="nav-level">tanpa skor · pilih untuk cek alasan</span>
+      </div>
+      <div className="check-list">
+        {checks.map((item, idx) => {
+          const choice = picked[idx];
+          const answered = choice !== undefined;
+          const isCorrect = choice === item.answerIndex;
+          return (
+            <div key={idx} className="check-row">
+              <div className="check-prompt jp">
+                <RubyText text={item.promptJp} mode={furiganaMode} />
+              </div>
+              <div className="check-sub">{item.promptId}</div>
+              <div className="check-options">
+                {item.options.map((opt, oi) => {
+                  const isSelected = choice === oi;
+                  const stateCls = answered
+                    ? oi === item.answerIndex
+                      ? ' is-right'
+                      : isSelected
+                      ? ' is-wrong'
+                      : ''
+                    : '';
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      className={`check-opt-btn jp${stateCls}`}
+                      onClick={() => setPicked((prev) => ({ ...prev, [idx]: oi }))}
+                    >
+                      <RubyText text={opt} mode={furiganaMode} />
+                    </button>
+                  );
+                })}
+              </div>
+              {answered && (
+                <div className={`check-feedback${isCorrect ? ' is-right' : ' is-wrong'}`}>
+                  <strong>{isCorrect ? '✓ Tepat — ' : '✗ Kurang tepat — '}</strong>
+                  <RubyText text={item.why} mode={furiganaMode} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -711,6 +830,14 @@ export function PitfallView({
         </div>
       </section>
 
+      {entry.quickChecks && entry.quickChecks.length > 0 && (
+        <ContrastCheckSection
+          key={`qc-${entry.id}`}
+          checks={entry.quickChecks}
+          furiganaMode={furiganaMode}
+        />
+      )}
+
       <section className="section-block" id="examples">
         <h2 className="section-heading">Contoh</h2>
         <div>
@@ -840,122 +967,174 @@ export function KanjiGraphView({
 }) {
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
   const [comp, setComp] = useState('ALL');
-  const [selectedChar, setSelectedChar] = useState(initialChar ?? data.kanji[0]?.char ?? '言');
+  const [search, setSearch] = useState('');
+  const [visibleLimit, setVisibleLimit] = useState(72);
+  const [selectedChar, setSelectedChar] = useState(initialChar ?? data.kanji[0]?.char ?? '日');
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
-  const visible = data.kanji.filter((k) => {
-    const okLvl = level === 'ALL' || k.level === level;
-    const okComp = comp === 'ALL' || k.components.includes(comp);
-    return okLvl && okComp;
-  });
+  const counts = useMemo(
+    () => ({
+      ALL: data.kanji.length,
+      N5: data.kanji.filter((k) => k.level === 'N5').length,
+      N4: data.kanji.filter((k) => k.level === 'N4').length,
+      N3: data.kanji.filter((k) => k.level === 'N3').length,
+    }),
+    [data.kanji]
+  );
 
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const kanaQ = q ? romajiToHiragana(q) : '';
+    const kataQ = kanaQ
+      ? kanaQ.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+      : '';
+    return data.kanji.filter((k) => {
+      const okLvl = level === 'ALL' || k.level === level;
+      const okComp = comp === 'ALL' || k.components.includes(comp);
+      if (!okLvl || !okComp) return false;
+      if (!q) return true;
+      const hay = [
+        k.char,
+        k.meaningId,
+        ...k.onyomi,
+        ...k.kunyomi,
+        ...k.components,
+        ...k.compounds.map((c) => `${c.word} ${c.reading} ${c.meaning}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return (
+        hay.includes(q) ||
+        (kanaQ.length >= 1 && hay.includes(kanaQ)) ||
+        (kataQ.length >= 1 && hay.includes(kataQ.toLowerCase()))
+      );
+    });
+  }, [data.kanji, level, comp, search]);
+
+  const activeIdx = visible.findIndex((k) => k.char === selectedChar);
   const active =
-    data.kanji.find((k) => k.char === selectedChar) ?? visible[0] ?? data.kanji[0];
+    (activeIdx >= 0 ? visible[activeIdx] : undefined) ??
+    data.kanji.find((k) => k.char === selectedChar) ??
+    visible[0] ??
+    data.kanji[0];
 
-  const siblings = active
-    ? data.kanji.filter(
-        (k) =>
-          k.char !== active.char &&
-          k.components.some((c) => active.components.includes(c))
-      )
-    : [];
+  const siblings = useMemo(
+    () =>
+      active
+        ? data.kanji.filter(
+            (k) =>
+              k.char !== active.char &&
+              k.components.some((c) => active.components.includes(c))
+          )
+        : [],
+    [active, data.kanji]
+  );
 
   const hasKlcRef = Boolean(active?.klcSlot && active.klcSlot !== 'awaiting-klc');
+  const shownList = visible.slice(0, visibleLimit);
 
-  return (
-    <article className="article-wide">
-      <div className="breadcrumb">kanji</div>
-      <header className="doc-header">
-        <h1 className="doc-title">Kanji per Komponen</h1>
-        <p className="doc-subtitle">
-          Dikelompokkan berdasarkan radikal dan komponen pembentuknya. Pilih huruf untuk melihat bacaan, struktur, dan kata majemuk umum.
+  const stepActive = (delta: number) => {
+    if (visible.length === 0) return;
+    const base = activeIdx >= 0 ? activeIdx : 0;
+    const next = (base + delta + visible.length) % visible.length;
+    setSelectedChar(visible[next].char);
+  };
+
+  const renderDetailContent = (isMobileSheet: boolean) => {
+    if (!active) return null;
+    return (
+      <>
+        <div className="kanji-detail-nav">
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button
+              type="button"
+              className="text-action"
+              onClick={() => stepActive(-1)}
+              aria-label="Kanji sebelumnya"
+            >
+              <ArrowLeft size={13} />
+            </button>
+            <button
+              type="button"
+              className="text-action"
+              onClick={() => stepActive(1)}
+              aria-label="Kanji berikutnya"
+            >
+              <ArrowRight size={13} />
+            </button>
+          </div>
+          <span className="nav-level">
+            {activeIdx >= 0 ? `${activeIdx + 1} / ${visible.length}` : active.level}
+          </span>
+          {isMobileSheet && (
+            <button
+              type="button"
+              className="text-action"
+              onClick={() => setMobileSheetOpen(false)}
+              aria-label="Tutup detail kanji"
+            >
+              <X size={13} /> tutup
+            </button>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div className="kanji-big">{active.char}</div>
+          <div className="nav-level" style={{ textAlign: 'right', lineHeight: 1.8 }}>
+            <div>
+              <span className={`level-pill is-${active.level.toLowerCase()}`}>{active.level}</span>
+            </div>
+            <div>{active.strokes} coretan</div>
+            {hasKlcRef && <div style={{ color: 'var(--ok-text)' }}>{active.klcSlot}</div>}
+          </div>
+        </div>
+
+        <div style={{ fontSize: 15.5, fontWeight: 800, marginTop: 10 }}>
+          <RecallText key={`${active.char}-m-${recallMode}`} text={active.meaningId} recallMode={recallMode} />
+        </div>
+        <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '6px 0 12px', lineHeight: 1.55 }}>
+          {active.structureNote}
         </p>
-      </header>
 
-      <div className="pill-bar">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {(['ALL', 'N5', 'N4', 'N3'] as const).map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              className={`chip-btn${level === lvl ? ' is-active' : ''}`}
-              onClick={() => setLevel(lvl)}
-            >
-              {lvl}
-            </button>
-          ))}
+        <div className="meta-row">
+          <span className="meta-key">On</span>
+          <span className="meta-val jp">{active.onyomi.join(' · ') || '—'}</span>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {KANJI_COMPONENTS.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              className={`chip-btn jp${comp === c.key ? ' is-active' : ''}`}
-              onClick={() => setComp(c.key)}
-            >
-              {c.label}
-            </button>
-          ))}
+        <div className="meta-row">
+          <span className="meta-key">Kun</span>
+          <span className="meta-val jp">{active.kunyomi.join(' · ') || '—'}</span>
         </div>
-      </div>
-
-      <div className="kanji-layout">
-        <div className="kanji-grid">
-          {visible.map((k) => (
-            <button
-              key={k.char}
-              type="button"
-              className={`kanji-tile${active?.char === k.char ? ' is-selected' : ''}`}
-              onClick={() => setSelectedChar(k.char)}
-            >
-              <span className="kanji-tile-char">{k.char}</span>
-              {!recallMode && (
-                <span className="kanji-tile-meaning">{k.meaningId.split(',')[0]}</span>
-              )}
-            </button>
-          ))}
+        <div className="meta-row">
+          <span className="meta-key">Komponen</span>
+          <span style={{ display: 'flex', flexWrap: 'wrap', gap: 5, justifyContent: 'flex-end' }}>
+            {active.components.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="kanji-comp-btn jp"
+                onClick={() => {
+                  setComp(c);
+                  setVisibleLimit(72);
+                  setMobileSheetOpen(false);
+                }}
+                title={`Filter semua kanji dengan komponen ${c}`}
+              >
+                {c}
+              </button>
+            ))}
+          </span>
         </div>
 
-        {active && (
-          <div className="kanji-detail-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div className="kanji-big">{active.char}</div>
-              <div className="nav-level" style={{ textAlign: 'right', lineHeight: 1.8 }}>
-                <div>
-                  <span className={`level-pill is-${active.level.toLowerCase()}`}>{active.level}</span>
-                </div>
-                <div>{active.strokes} coretan</div>
-                {hasKlcRef && <div style={{ color: 'var(--ok-text)' }}>{active.klcSlot}</div>}
-              </div>
-            </div>
-
-            <div style={{ fontSize: 15.5, fontWeight: 700, marginTop: 10 }}>
-              <RecallText key={`${active.char}-m-${recallMode}`} text={active.meaningId} recallMode={recallMode} />
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '6px 0 12px', lineHeight: 1.55 }}>
-              {active.structureNote}
-            </p>
-
-            <div className="meta-row">
-              <span className="meta-key">On</span>
-              <span className="meta-val jp">{active.onyomi.join(' · ') || '—'}</span>
-            </div>
-            <div className="meta-row">
-              <span className="meta-key">Kun</span>
-              <span className="meta-val jp">{active.kunyomi.join(' · ') || '—'}</span>
-            </div>
-            <div className="meta-row">
-              <span className="meta-key">Komponen</span>
-              <span className="meta-val jp">{active.components.join(' · ')}</span>
-            </div>
-
+        {active.compounds.length > 0 && (
+          <>
             <div className="compare-subhead" style={{ marginTop: 14 }}>Kata majemuk</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 6 }}>
               {active.compounds.map((c) => (
                 <div
                   key={c.word}
                   style={{
-                    borderTop: '1px solid var(--border)',
-                    paddingTop: 5,
+                    borderTop: '1.5px solid var(--border-subtle)',
+                    paddingTop: 6,
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'baseline',
@@ -963,8 +1142,8 @@ export function KanjiGraphView({
                   }}
                 >
                   <div>
-                    <span className="jp" style={{ fontWeight: 600, fontSize: 14 }}>{c.word}</span>
-                    <span className="jp" style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 6 }}>{c.reading}</span>
+                    <span className="jp" style={{ fontWeight: 700, fontSize: 14 }}>{c.word}</span>
+                    <span className="jp" style={{ fontSize: 11.5, color: 'var(--text-muted)', marginLeft: 6 }}>{c.reading}</span>
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)', textAlign: 'right' }}>
                     <RecallText key={`${active.char}-${c.word}-${recallMode}`} text={c.meaning} recallMode={recallMode} />
@@ -972,28 +1151,162 @@ export function KanjiGraphView({
                 </div>
               ))}
             </div>
+          </>
+        )}
 
-            {siblings.length > 0 && (
-              <>
-                <div className="compare-subhead" style={{ marginTop: 14 }}>Komponen sama</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 6 }}>
-                  {siblings.slice(0, 8).map((s) => (
-                    <button
-                      key={s.char}
-                      type="button"
-                      className="chip-btn jp"
-                      style={{ padding: '2px 7px', fontSize: 15 }}
-                      onClick={() => setSelectedChar(s.char)}
-                      title={s.meaningId}
-                    >
-                      {s.char}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+        {siblings.length > 0 && (
+          <>
+            <div className="compare-subhead" style={{ marginTop: 14 }}>
+              Komponen sama ({siblings.length})
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 6 }}>
+              {siblings.slice(0, 12).map((s) => (
+                <button
+                  key={s.char}
+                  type="button"
+                  className="chip-btn jp"
+                  style={{ padding: '3px 8px', fontSize: 15 }}
+                  onClick={() => setSelectedChar(s.char)}
+                  title={s.meaningId}
+                >
+                  {s.char}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </>
+    );
+  };
+
+  return (
+    <article className="article-wide">
+      <div className="breadcrumb">kanji / jlpt n5–n3</div>
+      <header className="doc-header">
+        <h1 className="doc-title">Kanji JLPT N5–N3 ({data.kanji.length} Huruf)</h1>
+        <p className="doc-subtitle">
+          Database kanji N5 ({counts.N5}), N4 ({counts.N4}), dan N3 ({counts.N3}) berbasis <strong>KANJIDIC2 & CJKVI IDS</strong> — diurutkan per level & frekuensi pemakaian. Cari lewat kanji, bacaan (kana/romaji), atau filter komponen radikal.
+        </p>
+      </header>
+
+      <div className="kanji-controls">
+        <input
+          type="text"
+          className="kanji-search-input"
+          value={search}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setVisibleLimit(72);
+          }}
+          placeholder="Cari kanji, bacaan (mis. nichi, kaku, 日), atau arti..."
+          aria-label="Cari kanji"
+        />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          {(['ALL', 'N5', 'N4', 'N3'] as const).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              className={`chip-btn${level === lvl ? ' is-active' : ''}`}
+              onClick={() => {
+                setLevel(lvl);
+                setVisibleLimit(72);
+              }}
+            >
+              {lvl === 'ALL' ? `Semua (${counts.ALL})` : `${lvl} (${counts[lvl]})`}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="kanji-rad-strip" role="group" aria-label="Filter komponen radikal">
+        {KANJI_COMPONENTS.map((c) => (
+          <button
+            key={c.key}
+            type="button"
+            className={`chip-btn jp${comp === c.key ? ' is-active' : ''}`}
+            onClick={() => {
+              setComp(c.key);
+              setVisibleLimit(72);
+            }}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="kanji-layout">
+        <div>
+          {shownList.length === 0 ? (
+            <div className="callout">
+              Tidak ada kanji yang cocok untuk filter saat ini. Coba reset komponen ke <strong>Semua</strong>.
+            </div>
+          ) : (
+            <div className="kanji-grid">
+              {shownList.map((k) => (
+                <button
+                  key={k.char}
+                  type="button"
+                  className={`kanji-tile${active?.char === k.char ? ' is-selected' : ''}`}
+                  onClick={() => {
+                    setSelectedChar(k.char);
+                    setMobileSheetOpen(true);
+                  }}
+                >
+                  <span className="kanji-tile-char">{k.char}</span>
+                  {!recallMode && (
+                    <span className="kanji-tile-meaning">{k.meaningId.split(',')[0]}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {visible.length > shownList.length && (
+            <div className="kanji-load-more">
+              <span className="nav-level">
+                Menampilkan {shownList.length} dari {visible.length} kanji
+              </span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => setVisibleLimit((n) => n + 72)}
+                >
+                  Tampilkan +72 lagi
+                </button>
+                <button
+                  type="button"
+                  className="chip-btn"
+                  onClick={() => setVisibleLimit(visible.length)}
+                >
+                  Semua ({visible.length})
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {active && (
+          <div className="kanji-detail-card kanji-detail-desktop">
+            {renderDetailContent(false)}
           </div>
         )}
+      </div>
+
+      {/* Mobile / Tablet Slide-Up Kanji Detail Sheet */}
+      <div
+        className={`kanji-mobile-sheet-backdrop${mobileSheetOpen && active ? ' is-open' : ''}`}
+        onClick={() => setMobileSheetOpen(false)}
+      >
+        <div
+          className="kanji-mobile-sheet"
+          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Detail kanji"
+        >
+          {renderDetailContent(true)}
+        </div>
       </div>
     </article>
   );
@@ -1021,9 +1334,9 @@ export function VocabView({
     <article className="article-wide">
       <div className="breadcrumb">kosakata</div>
       <header className="doc-header">
-        <h1 className="doc-title">Kosakata per Kelompok Makna</h1>
+        <h1 className="doc-title">Kosakata Fungsional N5–N3 (Sampel Pareto)</h1>
         <p className="doc-subtitle">
-          Daftar kata frekuensi tinggi yang disusun berdasarkan fungsi kalimat dengan contoh pemakaian langsung.
+          Kelompok kata inti N5, N4, dan N3 yang disusun berdasarkan fungsi kalimat (verba harian, konektor argumen, aksi kognitif, adverbia) beserta contoh langsung.
         </p>
       </header>
 

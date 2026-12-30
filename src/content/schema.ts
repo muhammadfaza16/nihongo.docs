@@ -137,6 +137,14 @@ export interface PitfallComparisonColumn {
   quickExampleId: string;
 }
 
+export interface ContrastCheck {
+  promptJp: string;
+  promptId: string;
+  options: string[];
+  answerIndex: number;
+  why: string;
+}
+
 export interface PitfallEntry {
   id: string;
   title: string;
@@ -151,6 +159,8 @@ export interface PitfallEntry {
     headers: string[];
     rows: string[][];
   };
+  /** Optional zero-guilt diagnostic minimal-pair checks (no score/streak). */
+  quickChecks?: ContrastCheck[];
   examples: ExampleSentence[];
   relatedGrammarIds: string[];
   sourceBindings: SourceBinding[];
@@ -305,6 +315,12 @@ export interface OverlayPack {
   newVocabClusters?: VocabCluster[];
 }
 
+export interface ReadingGloss {
+  word: string;
+  reading: string;
+  meaning: string;
+}
+
 export interface ReadingSentence {
   id: string;
   /** Natural continuous Japanese with inline ruby syntax. */
@@ -315,6 +331,8 @@ export interface ReadingSentence {
   idTranslation: string;
   note?: string;
   grammarRefs?: string[];
+  /** Clickable per-word glosses so learners don't have to reveal the full sentence translation. */
+  vocabGloss?: ReadingGloss[];
 }
 
 export interface ReadingPassage {

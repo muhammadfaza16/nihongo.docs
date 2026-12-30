@@ -30,6 +30,10 @@ export const READING_PASSAGES: ReadingPassage[] = [
         romaji: 'Ie o deru mae ni, tenki o kakunin suru.',
         idTranslation: 'Sebelum keluar rumah, saya mengecek cuaca.',
         note: 'を pada 家を出る menandai titik yang ditinggalkan.',
+        vocabGloss: [
+          { word: '確認する', reading: 'かくにんする', meaning: 'mengecek / memastikan' },
+          { word: '天気', reading: 'てんき', meaning: 'cuaca' },
+        ],
         grammarRefs: ['o-particle', 'nagara-time'],
       },
       {
@@ -122,7 +126,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
         id: 'r-n5l-2',
         jp: '2週間[しゅうかん|N5]以内[いない|N4]にカウンターへ返[かえ|N5]さなければなりません。',
         chunkedJp: '2週間[しゅうかん|N5]以内[いない|N4]に ／ カウンターへ返[かえ|N5]さなければなりません。',
-        romaji: 'Nishuuukan inai ni kauntaa e kaesanakereba narimasen.',
+        romaji: 'Nishuukan inai ni kauntaa e kaesanakereba narimasen.',
         idTranslation: 'Buku harus dikembalikan ke loket dalam waktu 2 minggu.',
         grammarRefs: ['obligation-noneed', 'ni-particle'],
       },
@@ -132,6 +136,10 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: '館内[かんない|N3]で水[みず|N5]を飲[の|N5]んでもいいですが、／ 食[た|N5]べ物[もの|N5]を食[た|N5]べてはいけません。',
         romaji: 'Kannai de mizu o nondemo ii desu ga, tabemono o tabete wa ikemasen.',
         idTranslation: 'Di dalam gedung boleh minum air, tetapi dilarang makan makanan.',
+        vocabGloss: [
+          { word: '館内', reading: 'かんない', meaning: 'di dalam gedung/fasilitas' },
+          { word: '食べ物', reading: 'たべもの', meaning: 'makanan' },
+        ],
         grammarRefs: ['permission-prohibition', 'de-particle'],
       },
       {
@@ -192,6 +200,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: '[通勤時間[つうきんじかん|N3]が減[へ|N3]った] おかげで、／ [夜[よる|N5]に本[ほん|N5]を読[よ|N5]む] 時間[じかん|N5]が増[ふ|N4]えてきた。',
         romaji: 'Tsuukin jikan ga hetta okage de, yoru ni hon o yomu jikan ga fuete kita.',
         idTranslation: 'Berkat berkurangnya waktu pulang-pergi kerja, waktu membaca buku di malam hari kian bertambah.',
+        vocabGloss: [
+          { word: '通勤時間', reading: 'つうきんじかん', meaning: 'waktu tempuh komuter ke kantor' },
+          { word: '減る', reading: 'へる', meaning: 'berkurang (自動詞)' },
+          { word: '増える', reading: 'ふえる', meaning: 'bertambah (自動詞)' },
+        ],
         grammarRefs: ['okage-sei', 'te-kuru-iku'],
       },
     ],
@@ -232,6 +245,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: '[今日[きょう|N5]使[つか|N5]う] 資料[しりょう|N3]は ／ すでに共有[きょうゆう|N3]フォルダに入[い|N5]れておきました。',
         romaji: 'Kyou tsukau shiryou wa sude ni kyouyuu foruda ni irete okimashita.',
         idTranslation: 'Materi yang dipakai hari ini sudah saya masukkan duluan ke folder bersama.',
+        vocabGloss: [
+          { word: '資料', reading: 'しりょう', meaning: 'dokumen / bahan materi' },
+          { word: 'すでに', reading: 'すでに', meaning: 'sudah / telah (lebih formal dari もう)' },
+          { word: '共有', reading: 'きょうゆう', meaning: 'berbagi / bersama (shared)' },
+        ],
         grammarRefs: ['te-aru-oku', 'wa-particle'],
       },
       {
@@ -334,6 +352,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: 'ふりがなは [初心者[しょしんしゃ|N3]にとって便利[べんり|N4]な] 反面[はんめん|N3]、／ [いつまでも頼[たよ|N3]っていると] 漢字[かんじ|N5]の形[かたち|N4]に慣[な|N4]れにくい。',
         romaji: 'Furigana wa shoshinsha ni totte benri na hanmen, itsumademo tayotte iru to kanji no katachi ni narenikui.',
         idTranslation: 'Furigana memang praktis bagi pemula, tetapi di sisi lain jika terus bergantung padanya, mata sulit terbiasa dengan bentuk kanji.',
+        vocabGloss: [
+          { word: '初心者', reading: 'しょしんしゃ', meaning: 'pemula' },
+          { word: '頼る', reading: 'たよる', meaning: 'bergantung / mengandalkan' },
+          { word: '慣れる', reading: 'なれる', meaning: 'menjadi terbiasa' },
+        ],
         grammarRefs: ['role-markers-n3', 'contrast-connectors-n3', 'to-cond', 'verb-suffix-pack'],
       },
       {
@@ -369,6 +392,12 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: '来月[らいげつ|N5]より、／ [部署[ぶしょ|N3]によって在宅勤務[ざいたくきんむ|N3]の日数[にっすう|N3]を調整[ちょうせい|N3]できる] という制度[せいど|N3]が始[はじ|N4]まります。',
         romaji: 'Raigetsu yori, busho ni yotte zaitaku kinmu no nissuu o chousei dekiru to iu seido ga hajimarimasu.',
         idTranslation: 'Mulai bulan depan, akan dimulai kebijakan bahwa jumlah hari kerja dari rumah dapat disesuaikan tergantung divisi.',
+        vocabGloss: [
+          { word: '部署', reading: 'ぶしょ', meaning: 'divisi / departemen' },
+          { word: '在宅勤務', reading: 'ざいたくきんむ', meaning: 'kerja dari rumah (WFH)' },
+          { word: '調整する', reading: 'ちょうせいする', meaning: 'menyesuaikan / mengatur' },
+          { word: '制度', reading: 'せいど', meaning: 'sistem / kebijakan resmi' },
+        ],
         grammarRefs: ['role-markers-n3', 'noun-modifiers-n3'],
       },
       {
@@ -377,6 +406,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: 'ただし、[顧客[こきゃく|N3]との重要[じゅうよう|N3]な打[う|N4]ち合[あ|N4]わせがある] 日[ひ|N5]は、／ 勝手[かって|N3]に休[やす|N5]むわけにはいきません。',
         romaji: 'Tadashi, kokyaku to no juuyou na uchiawase ga aru hi wa, katte ni yasumu wake ni wa ikimasen.',
         idTranslation: 'Akan tetapi, pada hari ada rapat penting bersama klien, tidak bisa begitu saja absen seenaknya.',
+        vocabGloss: [
+          { word: '顧客', reading: 'こきゃく', meaning: 'klien / pelanggan bisnis' },
+          { word: '打ち合わせ', reading: 'うちあわせ', meaning: 'rapat koordinasi / briefing' },
+          { word: '勝手に', reading: 'かってに', meaning: 'seenaknya / tanpa izin' },
+        ],
         grammarRefs: ['wake-ni-wa-ikanai'],
       },
       {
@@ -386,6 +420,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         romaji: 'Zaitaku o kibou suru shain wa, zenjitsu no yuugata made ni shinseisho o teishutsu suru koto.',
         idTranslation: 'Karyawan yang menginginkan kerja dari rumah harap menyerahkan formulir pengajuan paling lambat sore hari sebelumnya.',
         note: 'V-辞書形 + こと adalah format baku poin aturan tertulis.',
+        vocabGloss: [
+          { word: '希望する', reading: 'きぼうする', meaning: 'menginginkan / mengajukan minat' },
+          { word: '申請書', reading: 'しんせいしょ', meaning: 'formulir permohonan' },
+          { word: '提出する', reading: 'ていしゅつする', meaning: 'menyerahkan / mengumpulkan' },
+        ],
         grammarRefs: ['koto-rule'],
       },
       {
@@ -428,6 +467,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: '[通知[つうち|N3]をオンにしたままでも] 作業[さぎょう|N3]できないことはないが、／ 集中力[しゅうちゅうりょく|N3]は確実[かくじつ|N3]に落[お|N4]ちる。',
         romaji: 'Tsuuchi o on ni shita mama demo sagyou dekinai koto wa nai ga, shuuchuuryoku wa kakujitsu ni ochiru.',
         idTranslation: 'Bukannya tidak bisa bekerja sambil menyalakan notifikasi sih, tapi daya konsentrasi pasti turun.',
+        vocabGloss: [
+          { word: '通知', reading: 'つうち', meaning: 'notifikasi / pemberitahuan' },
+          { word: '集中力', reading: 'しゅうちゅうりょく', meaning: 'daya konsentrasi' },
+          { word: '確実に', reading: 'かくじつに', meaning: 'secara pasti / tak diragukan' },
+        ],
         grammarRefs: ['hedged-affirmation', 'noni-temo'],
       },
       {
@@ -436,6 +480,11 @@ export const READING_PASSAGES: ReadingPassage[] = [
         chunkedJp: 'あれは [情報収集[じょうほうしゅうしゅう|N3]というより]、／ ただの無意識[むいしき|N3]な習慣[しゅうかん|N3]になっていることが多[おお|N5]い。',
         romaji: 'Are wa jouhou shuushuu to iu yori, tada no muishiki na shuukan ni natte iru koto ga ooi.',
         idTranslation: 'Hal itu lebih tepatnya bukan pengumpulan informasi, melainkan sering kali hanya kebiasaan tanpa sadar.',
+        vocabGloss: [
+          { word: '情報収集', reading: 'じょうほうしゅうしゅう', meaning: 'pengumpulan informasi' },
+          { word: '無意識', reading: 'むいしき', meaning: 'tanpa sadar / otomatis' },
+          { word: '習慣', reading: 'しゅうかん', meaning: 'kebiasaan' },
+        ],
         grammarRefs: ['to-iu-yori', 'ta-koto-ga-aru'],
       },
       {

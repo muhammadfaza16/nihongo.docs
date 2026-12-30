@@ -39,10 +39,10 @@
     { "id": "dijg-e-wakeganai", "title": "wake ga nai / hazu ga nai (p. 578)", "mappedToId": "wake-ga-nai" },
     { "id": "dijg-e-wakeniwaikanai", "title": "wake ni wa ikanai (p. 581)", "mappedToId": "wake-ni-wa-ikanai" },
     { "id": "dijg-a1", "title": "Appendix 1 · Katakana Word Transcription Rules (p. 615)" },
-    { "id": "dijg-a2", "title": "Appendix 2 · Compound Verbs (p. 626)" },
+    { "id": "dijg-a2", "title": "Appendix 2 · Compound Verbs (p. 626)", "mappedToId": "n3-suffixes-compounds" },
     { "id": "dijg-a3", "title": "Appendix 3 · Compound Particles (p. 648)", "mappedToId": "role-markers-n3" },
     { "id": "dijg-a4", "title": "Appendix 4 · Conjunctions (p. 666)", "mappedToId": "reading-strategy" },
-    { "id": "dijg-a5", "title": "Appendix 5 · Affixes: Prefixes and Suffixes (p. 679)" },
+    { "id": "dijg-a5", "title": "Appendix 5 · Affixes: Prefixes and Suffixes (p. 679)", "mappedToId": "n3-suffixes-compounds" },
     { "id": "dijg-a6", "title": "Appendix 6 · More Counters (p. 685)" },
     { "id": "dijg-a7", "title": "Appendix 7 · Cooccurrence (p. 698)", "mappedToId": "paired-adverbs-n3" },
     { "id": "dijg-a8", "title": "Appendix 8 · Functional Expressions and Grammatical Patterns (p. 706)" }
@@ -96,6 +96,11 @@
       "targetId": "noun-modifiers-n3",
       "targetType": "grammar",
       "ref": "DIJG · Relative Clause (p. 349), to itta (p. 475)"
+    },
+    {
+      "targetId": "n3-suffixes-compounds",
+      "targetType": "grammar",
+      "ref": "DIJG · App. 2 Compound Verbs (p. 626), App. 5 Affixes (p. 679)"
     }
   ]
 }

@@ -1,6 +1,7 @@
-import type { KanjiEntry } from './schema';
+import kanjiOpenData from './kanjiOpenData.json';
+import type { JLPTLevel, KanjiCompound, KanjiEntry, ParetoTier } from './schema';
 
-export const KANJI_ENTRIES: KanjiEntry[] = [
+const CURATED_KANJI_ENTRIES: KanjiEntry[] = [
   {
     char: '言',
     level: 'N5',
@@ -16,7 +17,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '言葉', reading: 'ことば', meaning: 'kata / bahasa', level: 'N5' },
       { word: '言う', reading: 'いう', meaning: 'berkata', level: 'N5' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -34,7 +34,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '物語', reading: 'ものがたり', meaning: 'cerita / kisah', level: 'N3' },
       { word: '単語', reading: 'たんご', meaning: 'kosakata / kata', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -52,7 +51,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '電話', reading: 'でんわ', meaning: 'telepon', level: 'N5' },
       { word: '話題', reading: 'わだい', meaning: 'topik pembicaraan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -70,7 +68,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '読む', reading: 'よむ', meaning: 'membaca', level: 'N5' },
       { word: '読解', reading: 'どっかい', meaning: 'pemahaman bacaan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -88,7 +85,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '日記', reading: 'にっき', meaning: 'buku harian', level: 'N4' },
       { word: '記憶', reading: 'きおく', meaning: 'ingatan / memori', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -106,7 +102,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '小説', reading: 'しょうせつ', meaning: 'novel', level: 'N4' },
       { word: '解説', reading: 'かいせつ', meaning: 'komentar / uraian teknis', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -124,7 +119,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '明日', reading: 'あした', meaning: 'besok', level: 'N5' },
       { word: '明確', reading: 'めいかく', meaning: 'jelas dan tegas', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -142,7 +136,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '時代', reading: 'じだい', meaning: 'era / zaman', level: 'N3' },
       { word: '同時', reading: 'どうじ', meaning: 'bersamaan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -160,7 +153,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '人間', reading: 'にんげん', meaning: 'manusia', level: 'N3' },
       { word: '間違える', reading: 'まちがえる', meaning: 'melakukan kesalahan', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -178,7 +170,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '質問', reading: 'しつもん', meaning: 'pertanyaan', level: 'N5' },
       { word: '訪問', reading: 'ほうもん', meaning: 'kunjungan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -196,7 +187,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '聞く', reading: 'きく', meaning: 'mendengar / bertanya', level: 'N5' },
       { word: '聞こえる', reading: 'きこえる', meaning: 'terdengar', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -214,7 +204,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '開発', reading: 'かいはつ', meaning: 'pengembangan (dev)', level: 'N3' },
       { word: '開く', reading: 'あく / ひらく', meaning: 'terbuka / membuka', level: 'N5' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -232,7 +221,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '思い出', reading: 'おもいで', meaning: 'kenangan', level: 'N3' },
       { word: '思考', reading: 'しこう', meaning: 'pola pikir', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -250,7 +238,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '意見', reading: 'いけん', meaning: 'pendapat', level: 'N4' },
       { word: '注意', reading: 'ちゅうい', meaning: 'perhatian / peringatan', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -268,7 +255,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '感想', reading: 'かんそう', meaning: 'kesan', level: 'N3' },
       { word: '感覚', reading: 'かんかく', meaning: 'indera / perasaan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -286,7 +272,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '解決', reading: 'かいけつ', meaning: 'penyelesaian masalah', level: 'N3' },
       { word: '決める', reading: 'きめる', meaning: 'memutuskan', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -304,7 +289,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '注文', reading: 'ちゅうもん', meaning: 'pesanan', level: 'N4' },
       { word: '注目', reading: 'ちゅうもく', meaning: 'sorotan / perhatian', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -322,7 +306,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '交流', reading: 'こうりゅう', meaning: 'pertukaran / interaksi', level: 'N3' },
       { word: '流れる', reading: 'ながれる', meaning: 'mengalir', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -340,7 +323,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '作業', reading: 'さぎょう', meaning: 'pekerjaan / tugas teknis', level: 'N3' },
       { word: '作る', reading: 'つくる', meaning: 'membuat', level: 'N5' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -358,7 +340,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '使う', reading: 'つかう', meaning: 'memakai', level: 'N5' },
       { word: '大使館', reading: 'たいしかん', meaning: 'kedutaan besar', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -375,7 +356,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '働く', reading: 'はたらく', meaning: 'bekerja', level: 'N4' },
       { word: '労働', reading: 'ろうどう', meaning: 'tenaga kerja', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -393,7 +373,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '変化', reading: 'へんか', meaning: 'perubahan kondisi', level: 'N3' },
       { word: '大変', reading: 'たいへん', meaning: 'berat / sangat', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -411,7 +390,6 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '続ける', reading: 'つづける', meaning: 'melanjutkan', level: 'N4' },
       { word: '接続', reading: 'せつぞく', meaning: 'koneksi / sambungan', level: 'N3' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
   {
@@ -429,18 +407,100 @@ export const KANJI_ENTRIES: KanjiEntry[] = [
       { word: '結論', reading: 'けつろん', meaning: 'kesimpulan', level: 'N3' },
       { word: '結婚', reading: 'けっこん', meaning: 'pernikahan', level: 'N4' },
     ],
-    klcSlot: 'awaiting-klc',
     sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }, { slotId: 'klc', status: 'slot-ready' }],
   },
 ];
 
+interface RawOpenKanji {
+  char: string;
+  level: JLPTLevel;
+  pareto: ParetoTier;
+  meaningId: string;
+  onyomi: string[];
+  kunyomi: string[];
+  strokes: number;
+  freq: number;
+  components: string[];
+  compounds: KanjiCompound[];
+}
+
+const COMP_NORM: Record<string, string> = {
+  '氵': '水',
+  '亻': '人',
+  '扌': '手',
+  '忄': '心',
+};
+
+const normalizeComps = (comps: string[]) =>
+  Array.from(new Set(comps.map((c) => COMP_NORM[c] ?? c)));
+
+const curatedMap = new Map<string, KanjiEntry>(
+  CURATED_KANJI_ENTRIES.map((k) => [
+    k.char,
+    { ...k, components: normalizeComps(k.components) },
+  ])
+);
+
+const LEVEL_RANK: Record<JLPTLevel, number> = { N5: 0, N4: 1, N3: 2 };
+
+export const KANJI_ENTRIES: KanjiEntry[] = (() => {
+  const merged: KanjiEntry[] = [];
+  const seen = new Set<string>();
+
+  for (const raw of kanjiOpenData as RawOpenKanji[]) {
+    const curated = curatedMap.get(raw.char);
+    if (curated) {
+      merged.push({
+        ...curated,
+        components: normalizeComps([...curated.components, ...raw.components]).slice(0, 5),
+      });
+    } else {
+      merged.push({
+        char: raw.char,
+        level: raw.level,
+        pareto: raw.pareto,
+        meaningId: raw.meaningId,
+        onyomi: raw.onyomi,
+        kunyomi: raw.kunyomi,
+        strokes: raw.strokes,
+        components: normalizeComps(raw.components),
+        structureNote:
+          raw.components.length > 1
+            ? `Tersusun dari komponen ${raw.components.join(' + ')} (${raw.strokes} coretan · frekuensi #${raw.freq < 9000 ? raw.freq : '—'}).`
+            : `Bentuk dasar mandiri (${raw.strokes} coretan · frekuensi #${raw.freq < 9000 ? raw.freq : '—'}).`,
+        compounds: raw.compounds,
+        sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }],
+      });
+    }
+    seen.add(raw.char);
+  }
+
+  for (const curated of curatedMap.values()) {
+    if (!seen.has(curated.char)) merged.push(curated);
+  }
+
+  return merged.sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]);
+})();
+
 export const KANJI_COMPONENTS = [
   { key: 'ALL', label: 'Semua' },
-  { key: '言', label: '言 kata' },
-  { key: '門', label: '門 gerbang' },
+  { key: '人', label: '人/亻 orang' },
+  { key: '口', label: '口 mulut' },
   { key: '日', label: '日 matahari' },
-  { key: '心', label: '心 hati' },
-  { key: '氵', label: '氵 air' },
-  { key: '亻', label: '亻 orang' },
+  { key: '月', label: '月 bulan' },
+  { key: '水', label: '水/氵 air' },
+  { key: '木', label: '木 pohon' },
+  { key: '土', label: '土 tanah' },
+  { key: '心', label: '心/忄 hati' },
+  { key: '手', label: '手/扌 tangan' },
+  { key: '言', label: '言 kata' },
+  { key: '辶', label: '辶 jalan' },
+  { key: '宀', label: '宀 atap' },
+  { key: '目', label: '目 mata' },
+  { key: '刀', label: '刀/刂 pisau' },
+  { key: '女', label: '女 wanita' },
+  { key: '貝', label: '貝 nilai' },
   { key: '糸', label: '糸 benang' },
+  { key: '力', label: '力 tenaga' },
+  { key: '門', label: '門 gerbang' },
 ];

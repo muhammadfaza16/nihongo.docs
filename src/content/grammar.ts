@@ -1,7 +1,9 @@
 import { GRAMMAR_ENRICHMENT } from './grammarEnrichment';
 import { GRAMMAR_EXTRA_ENTRIES } from './grammarExtra';
+import { GRAMMAR_EXTRA_EXAMPLES } from './grammarExtraExamples';
 import { GRAMMAR_MNN_ENTRIES } from './grammarMnn';
 import { GRAMMAR_SKM_N3_ENTRIES } from './grammarSkmN3';
+import { GRAMMAR_V3_ENTRIES } from './grammarV3';
 import type { GrammarCategory, GrammarEntry } from './schema';
 
 export const GRAMMAR_CATEGORIES: Array<{
@@ -36,8 +38,8 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
       'は menggantikan が dan を secara langsung (bukan *がは atau *をは), dan menempel sesudah に / で / から / まで (には, では).',
     ],
     illegalTraps: [
-      { wrong: '誰は来ましたか。', right: '誰が来ましたか。', why: 'Kata tanya (誰・何・どれ) tidak bisa menjadi topik は; wajib memakai が.' },
-      { wrong: '私はりんごをは食べます。', right: '私はりんごは食べます。', why: 'は menggantikan を/が secara langsung, tidak ditumpuk (*をは / *がは).' },
+      { wrong: '誰[だれ]は来[き]ましたか。', right: '誰[だれ]が来[き]ましたか。', why: 'Kata tanya (誰・何・どれ) tidak bisa menjadi topik は; wajib memakai が.' },
+      { wrong: '私[わたし]はりんごをは食[た]べます。', right: '私[わたし]はりんごは食[た]べます。', why: 'は menggantikan を/が secara langsung, tidak ditumpuk (*をは / *がは).' },
     ],
     miniDiff: [
       { pattern: 'は (topik)', diff: 'Menetapkan konteks / kontras; fokus di sebelah kanan' },
@@ -476,8 +478,8 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
       { type: 'な-Adj / Noun', rule: '+ な + ので (静[しず]かなので · 雨[あめ]なので)' },
     ],
     illegalTraps: [
-      { wrong: '雨ので、中止になりました。', right: '雨なので、中止になりました。', why: 'Noun dan な-Adj wajib memakai な sebelum ので.' },
-      { wrong: '危ないので、触るな！', right: '危ないから、触るな！', why: 'Perintah keras tidak natural memakai 〜ので yang lembut; gunakan 〜から.' },
+      { wrong: '雨[あめ]ので、中止[ちゅうし]になりました。', right: '雨[あめ]なので、中止[ちゅうし]になりました。', why: 'Noun dan な-Adj wajib memakai な sebelum ので.' },
+      { wrong: '危[あぶ]ないので、触[さわ]るな！', right: '危[あぶ]ないから、触[さわ]るな！', why: 'Perintah keras tidak natural memakai 〜ので yang lembut; gunakan 〜から.' },
     ],
     nuances: [
       {
@@ -520,7 +522,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
       '〜ても netral dan bisa dipakai untuk aturan umum maupun pengandaian masa depan.',
     ],
     illegalTraps: [
-      { wrong: '雨なのに、行きましょう。', right: '雨でも、行きましょう。', why: '〜のに tidak boleh diikuti ajakan, perintah, atau kemauan; pakai 〜ても/でも.' },
+      { wrong: '雨[あめ]なのに、行[い]きましょう。', right: '雨[あめ]でも、行[い]きましょう。', why: '〜のに tidak boleh diikuti ajakan, perintah, atau kemauan; pakai 〜ても/でも.' },
     ],
     nuances: [
       {
@@ -897,7 +899,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
       'Bentuk lampau 〜はずだった menandai rencana/ekspektasi yang ternyata gagal terwujud.',
     ],
     illegalTraps: [
-      { wrong: '私は明日東京へ行くはずです。', right: '私は明日東京へ行く予定です。', why: 'はずだ tidak dipakai untuk niat pribadi diri sendiri di masa depan; pakai 予定だ / つもりだ.' },
+      { wrong: '私[わたし]は明日[あした]東京[とうきょう]へ行[い]くはずです。', right: '私[わたし]は明日[あした]東京[とうきょう]へ行[い]く予定[よてい]です。', why: 'はずだ tidak dipakai untuk niat pribadi diri sendiri di masa depan; pakai 予定だ / つもりだ.' },
     ],
     nuances: [
       {
@@ -940,7 +942,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
       'Bentuk negatif: 〜べきではない ("semestinya tidak").',
     ],
     illegalTraps: [
-      { wrong: '社長、この資料を読むべきです。', right: '社長、この資料をご覧いただけますか。', why: 'べきだ terdengar menggurui ke atasan; gunakan permintaan sopan atau 敬語.' },
+      { wrong: '社長[しゃちょう]、この資料[しりょう]を読[よ]むべきです。', right: '社長[しゃちょう]、この資料[しりょう]をご覧[らん]いただけますか。', why: 'べきだ terdengar menggurui ke atasan; gunakan permintaan sopan atau 敬語.' },
     ],
     nuances: [
       {
@@ -1188,16 +1190,18 @@ export const GRAMMAR_ENTRIES: GrammarEntry[] = [
   ...GRAMMAR_EXTRA_ENTRIES,
   ...GRAMMAR_MNN_ENTRIES,
   ...GRAMMAR_SKM_N3_ENTRIES,
+  ...GRAMMAR_V3_ENTRIES,
 ]
   .map((entry) => {
     const extra = GRAMMAR_ENRICHMENT[entry.id];
-    if (!extra) return entry;
+    const moreExamples = GRAMMAR_EXTRA_EXAMPLES[entry.id];
     return {
       ...entry,
-      registerScope: entry.registerScope ?? extra.registerScope,
-      formationTable: entry.formationTable ?? extra.formationTable,
-      illegalTraps: entry.illegalTraps ?? extra.illegalTraps,
-      miniDiff: entry.miniDiff ?? extra.miniDiff,
+      examples: moreExamples ? [...entry.examples, ...moreExamples] : entry.examples,
+      registerScope: entry.registerScope ?? extra?.registerScope,
+      formationTable: entry.formationTable ?? extra?.formationTable,
+      illegalTraps: entry.illegalTraps ?? extra?.illegalTraps,
+      miniDiff: entry.miniDiff ?? extra?.miniDiff,
     };
   })
   .sort((a, b) => {

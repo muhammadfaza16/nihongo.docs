@@ -26,7 +26,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       '〜ましょうか bisa berarti menawarkan bantuan ("mau saya bawakan?") atau mengajak dengan lembut.',
     ],
     illegalTraps: [
-      { wrong: 'ここに入らないてください。', right: 'ここに入らないでください。', why: 'Setelah bentuk ない wajib でください (bukan *てください).' },
+      { wrong: 'ここに入[はい]らないてください。', right: 'ここに入[はい]らないでください。', why: 'Setelah bentuk ない wajib でください (bukan *てください).' },
     ],
     miniDiff: [
       { pattern: '〜てください', diff: 'Permintaan langsung ("tolong...")' },
@@ -79,7 +79,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       'Saat membandingkan dua kata kerja, のほうが menempel pada bentuk kamus atau lampau (歩くより走ったほうが速い).',
     ],
     illegalTraps: [
-      { wrong: '東京は大阪から大きいです。', right: '東京は大阪より大きいです。', why: 'Kata "daripada" untuk perbandingan wajib memakai より, bukan *から.' },
+      { wrong: '東京[とうきょう]は大阪[おおさか]から大[おお]きいです。', right: '東京[とうきょう]は大阪[おおさか]より大[おお]きいです。', why: 'Kata "daripada" untuk perbandingan wajib memakai より, bukan *から.' },
     ],
     nuances: [],
     examples: [
@@ -123,7 +123,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       'Untuk kata kerja, pasangan setaranya adalah `〜ようになる` / `〜ようにする`.',
     ],
     illegalTraps: [
-      { wrong: '部屋がきれいくなった。', right: '部屋がきれいになった。', why: 'きれい adalah な-Adj (meski berakhir い), jadi wajib memakai に, bukan *く.' },
+      { wrong: '部屋[へや]がきれいくなった。', right: '部屋[へや]がきれいになった。', why: 'きれい adalah な-Adj (meski berakhir い), jadi wajib memakai に, bukan *く.' },
     ],
     miniDiff: [
       { pattern: '〜くなる / になる', diff: 'Perubahan alami tanpa menyorot pelaku' },
@@ -168,7 +168,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       '〜ないで berarti "tanpa melakukan V1" (メモを見ないで話す = bicara tanpa melihat catatan), berbeda dari 〜なくて yang menyatakan sebab ("karena tidak...").',
     ],
     illegalTraps: [
-      { wrong: '週末は映画を見たり、本を読んだり。 (tanpa する di tulisan formal)', right: '週末は映画を見たり、本を読んだりします。', why: 'Jangan lupa menutup 〜たり〜たり dengan する untuk menentukan kala kalimat.' },
+      { wrong: '週末[しゅうまつ]は映画[えいが]を見[み]たり、本[ほん]を読[よ]んだり。 (tanpa する di tulisan formal)', right: '週末[しゅうまつ]は映画[えいが]を見[み]たり、本[ほん]を読[よ]んだりします。', why: 'Jangan lupa menutup 〜たり〜たり dengan する untuk menentukan kala kalimat.' },
     ],
     nuances: [],
     examples: [
@@ -262,7 +262,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       'JANGAN ditempelkan ke pernyataan netral baru tanpa konteks (mis. perkenalan pertama *田中なんです terdengar aneh).',
     ],
     illegalTraps: [
-      { wrong: '今日、休みだんです。', right: '今日、休みなんです。', why: 'Noun dan な-Adj wajib memakai な sebelum のだ/んだ, bukan *だ.' },
+      { wrong: '今日[きょう]、休[やす]みだんです。', right: '今日[きょう]、休[やす]みなんです。', why: 'Noun dan な-Adj wajib memakai な sebelum のだ/んだ, bukan *だ.' },
     ],
     miniDiff: [
       { pattern: '〜んだ / 〜のだ', diff: 'Menjelaskan konteks situasi yang sudah tampak' },
@@ -306,7 +306,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
       'しか menggantikan は, が, dan を (bukan *をしか), tetapi menempel sesudah に/で/から (にしか, でしか).',
     ],
     illegalTraps: [
-      { wrong: '500円しかあります。', right: '500円しかありません。', why: 'しか wajib ditutup predikat negatif (ありません / ない).' },
+      { wrong: '500円[えん]しかあります。', right: '500円[えん]しかありません。', why: 'しか wajib ditutup predikat negatif (ありません / ない).' },
     ],
     nuances: [],
     examples: [

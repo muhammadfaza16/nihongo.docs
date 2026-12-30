@@ -30,8 +30,8 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Sering muncul sesudah klausa kondisi umum seperti 「〜ときは」「〜なら」.',
     ],
     illegalTraps: [
-      { wrong: '試験に合格するためには勉強したに限る。', right: '試験に合格するためには毎日勉強するに限る。', why: 'Di depan 〜に限る gunakan V-辞書形 atau V-ない (bukan bentuk lampau *V-た).' },
-      { wrong: '彼はいつもコーヒーに限る。', right: '眠いときはコーヒーに限る。', why: 'Dipakai untuk opini/rekomendasi umum pembicara, bukan melaporkan fakta kebiasaan orang ketiga.' },
+      { wrong: '試験[しけん]に合格[ごうかく]するためには勉強[べんきょう]したに限[かぎ]る。', right: '試験[しけん]に合格[ごうかく]するためには毎日[まいにち]勉強[べんきょう]するに限[かぎ]る。', why: 'Di depan 〜に限る gunakan V-辞書形 atau V-ない (bukan bentuk lampau *V-た).' },
+      { wrong: '彼[かれ]はいつもコーヒーに限[かぎ]る。', right: '眠[ねむ]いときはコーヒーに限[かぎ]る。', why: 'Dipakai untuk opini/rekomendasi umum pembicara, bukan melaporkan fakta kebiasaan orang ketiga.' },
     ],
     miniDiff: [
       { pattern: '〜に限る', diff: 'Rekomendasi subjektif kuat ("paling pas ya ini")' },
@@ -80,8 +80,8 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Klausa belakang sering berisi saran, bujukan, kritik ringan, atau dugaan wajar (〜べきだ, 〜ほうがいい, 〜はずだ, 〜てください).',
     ],
     illegalTraps: [
-      { wrong: '昨日熱が出たのだから、会社を休みました。', right: '昨日熱が出たので、会社を休みました。', why: 'Jangan pakai 〜のだから untuk melaporkan fakta alasan pribadi yang belum diketahui pendengar — pakai 〜ので.' },
-      { wrong: 'もう学生だのだから、自分で考えなさい。', right: 'もう学生なのだから、自分で考えなさい。', why: 'Noun dan な-Adj wajib pakai な sebelum のだから (bukan *だのだから).' },
+      { wrong: '昨日[きのう]熱[ねつ]が出[で]たのだから、会社[かいしゃ]を休[やす]みました。', right: '昨日[きのう]熱[ねつ]が出[で]たので、会社[かいしゃ]を休[やす]みました。', why: 'Jangan pakai 〜のだから untuk melaporkan fakta alasan pribadi yang belum diketahui pendengar — pakai 〜ので.' },
+      { wrong: 'もう学生[がくせい]だのだから、自分[じぶん]で考[かんが]えなさい。', right: 'もう学生[がくせい]なのだから、自分[じぶん]で考[かんが]えなさい。', why: 'Noun dan な-Adj wajib pakai な sebelum のだから (bukan *だのだから).' },
     ],
     miniDiff: [
       { pattern: '〜のだから', diff: 'Alasan yang sudah sama-sama diketahui → menuntut sikap wajar ("kan sudah...")' },
@@ -131,7 +131,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Varian percakapan singkatnya sering melebur menjadi 〜ちゃ / 〜じゃ (そんなこと言っちゃだめだよ).',
     ],
     illegalTraps: [
-      { wrong: '毎日練習しては、上手になりますよ。', right: '毎日練習すれば、上手になりますよ。', why: '〜ては tidak dipakai untuk syarat yang menghasilkan akibat positif — pakai 〜ば atau 〜たら.' },
+      { wrong: '毎日[まいにち]練習[れんしゅう]しては、上手[じょうず]になりますよ。', right: '毎日[まいにち]練習[れんしゅう]すれば、上手[じょうず]になりますよ。', why: '〜ては tidak dipakai untuk syarat yang menghasilkan akibat positif — pakai 〜ば atau 〜たら.' },
     ],
     miniDiff: [
       { pattern: '〜ては / 〜では', diff: 'Syarat yang ujungnya negatif/bermasalah ("kalau begini terus, susah...")' },
@@ -181,7 +181,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Di akhir kalimat, [plain] + って berarti "katanya..." (sumber kabar dari orang lain).',
     ],
     illegalTraps: [
-      { wrong: '社長、明日の会議は中止だって。(email bisnis formal)', right: '社長、明日の会議は中止とのことです。', why: '〜って terlalu kasual untuk email/rapat formal — ganti dengan 〜とのことです atau 〜ということです.' },
+      { wrong: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]だって。(email bisnis formal)', right: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]とのことです。', why: '〜って terlalu kasual untuk email/rapat formal — ganti dengan 〜とのことです atau 〜ということです.' },
     ],
     miniDiff: [
       { pattern: '〜って', diff: 'Versi kasual lisan untuk kutipan, kabar, dan topik' },
@@ -231,8 +231,8 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       '〜ことは〜が mengulang kata yang sama di depan dan belakang ことは untuk mengakui fakta dulu, lalu langsung membalik dengan が / けれど.',
     ],
     illegalTraps: [
-      { wrong: '辛い料理が食べないことはない。', right: '辛い料理が食べられないことはない。', why: 'Untuk kemampuan ("bukannya tidak bisa makan"), gunakan bentuk potensial negatif 食べられないことはない.' },
-      { wrong: '高いことは安いが、質がいい。', right: '高いことは高いが、質がいい。', why: 'Pada 〜ことは〜が, kata sebelum ことは dan sesudah ことは WAJIB kata yang sama.' },
+      { wrong: '辛[から]い料理[りょうり]が食[た]べないことはない。', right: '辛[から]い料理[りょうり]が食[た]べられないことはない。', why: 'Untuk kemampuan ("bukannya tidak bisa makan"), gunakan bentuk potensial negatif 食べられないことはない.' },
+      { wrong: '高[たか]いことは安[やす]いが、質[しつ]がいい。', right: '高[たか]いことは高[たか]いが、質[しつ]がいい。', why: 'Pada 〜ことは〜が, kata sebelum ことは dan sesudah ことは WAJIB kata yang sama.' },
     ],
     miniDiff: [
       { pattern: '〜ないことはない', diff: 'Afirmasi lemah / setengah hati ("bukannya nggak bisa sih")' },
@@ -289,7 +289,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Ringkas dan impersonal: tidak memakai です/ます di ujung poin aturan.',
     ],
     illegalTraps: [
-      { wrong: 'すみません、ここに名前を書くこと。(meminta ke rekan/orang asing secara lisan)', right: 'すみません、こちらにお名前を書いていただけますか。', why: '〜こと bersifat instruksi satu arah dari pembuat aturan — terdengar sangat memerintah jika dipakai ke rekan/tamu.' },
+      { wrong: 'すみません、ここに名前[なまえ]を書[か]くこと。(meminta ke rekan/orang asing secara lisan)', right: 'すみません、こちらにお名前[なまえ]を書[か]いていただけますか。', why: '〜こと bersifat instruksi satu arah dari pembuat aturan — terdengar sangat memerintah jika dipakai ke rekan/tamu.' },
     ],
     miniDiff: [
       { pattern: 'V-る / V-ない + こと', diff: 'Aturan & instruksi tertulis resmi (papan pengumuman, SOP)' },
@@ -341,8 +341,8 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Jangan terkecoh dengan arti positif: あまり, めったに, ろくに, さっぱり menuntut predikat negatif.',
     ],
     illegalTraps: [
-      { wrong: 'この辺りはめったに静かだ。', right: 'この辺りはめったに人が来ない。', why: 'めったに ("jarang sekali") wajib berpasangan dengan bentuk negatif, bukan kalimat positif.' },
-      { wrong: '必ずしも高いものはいいです。', right: '必ずしも高いものがいいとは限らない。', why: '必ずしも ("tidak selalu") wajib ditutup negasi parsial seperti 〜とは限らない atau 〜わけではない.' },
+      { wrong: 'この辺[あた]りはめったに静[しず]かだ。', right: 'この辺[あた]りはめったに人[ひと]が来[こ]ない。', why: 'めったに ("jarang sekali") wajib berpasangan dengan bentuk negatif, bukan kalimat positif.' },
+      { wrong: '必[かなら]ずしも高[たか]いものはいいです。', right: '必[かなら]ずしも高[たか]いものがいいとは限[かぎ]らない。', why: '必ずしも ("tidak selalu") wajib ditutup negasi parsial seperti 〜とは限らない atau 〜わけではない.' },
     ],
     miniDiff: [
       { pattern: '必ずしも〜とは限らない', targetId: 'to-wa-kagiranai', targetKind: 'grammar', diff: 'Pasangan klasik untuk membantah generalisasi' },
@@ -402,8 +402,8 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       '〜といった lebih formal dan rapi dibanding 〜などの untuk merangkum 2–3 contoh ke dalam satu kategori payung.',
     ],
     illegalTraps: [
-      { wrong: '彼が辞めるのニュースを聞いた。', right: '彼が辞めるというニュースを聞いた。', why: 'Klausa isi berita/opini tidak disambung dengan *の ke noun abstrak — gunakan という.' },
-      { wrong: '便利なというアプリを使っている。', right: '便利なアプリを使っている。', why: 'Untuk sifat biasa langsung ke noun, tidak perlu という — langsung な-Adj な + N.' },
+      { wrong: '彼[かれ]が辞[や]めるのニュースを聞[き]いた。', right: '彼[かれ]が辞[や]めるというニュースを聞[き]いた。', why: 'Klausa isi berita/opini tidak disambung dengan *の ke noun abstrak — gunakan という.' },
+      { wrong: '便利[べんり]なというアプリを使[つか]っている。', right: '便利[べんり]なアプリを使[つか]っている。', why: 'Untuk sifat biasa langsung ke noun, tidak perlu という — langsung な-Adj な + N.' },
     ],
     miniDiff: [
       { pattern: '〜という N', diff: 'Mendefinisikan nama atau isi pesan/kabar ("yang disebut / bahwa...")' },

@@ -241,7 +241,14 @@ export function buildDocsData(overlays: OverlayPack[]): MergedDocsData {
       subtitle: g.summary,
       level: g.levelScope,
       badge: 'Guide',
-      keywords: [g.id, ...g.sourceBindings.map((b) => b.slotId), ...g.sections.map((s) => s.heading)],
+      keywords: [
+        g.id,
+        ...g.sourceBindings.map((b) => b.slotId),
+        ...g.sections.map((s) => s.heading),
+        ...(g.id === 'core-tables'
+          ? ['こそあど', 'kosoado', 'counter', 'いっぽん', 'ついたち', '万', 'いちまん', 'uchi', 'soto', '父', 'お父さん', '日付', '曜日', 'なに', 'なん']
+          : []),
+      ],
     });
   }
 
@@ -295,17 +302,20 @@ export function buildDocsData(overlays: OverlayPack[]): MergedDocsData {
     });
   }
 
-  searchIndex.push({
-    id: 'spoken:index',
-    section: 'spoken',
-    route: { section: 'spoken' },
-    title: 'Bahasa Lisan & Kontraksi',
-    jp: '〜ちゃう / 〜てる / 〜なきゃ',
-    subtitle: '12 kontraksi percakapan, partikel akhir, dan penghilangan partikel.',
-    level: 'N5–N3',
-    badge: 'Spoken',
-    keywords: ['spoken', 'casual', 'dijg', ...SPOKEN_CONTRACTIONS.map((s) => s.spoken)],
-  });
+  for (const s of SPOKEN_CONTRACTIONS) {
+    searchIndex.push({
+      id: `spoken:${s.id}`,
+      section: 'spoken',
+      route: { section: 'spoken' },
+      title: `${s.spoken} (← ${s.formal})`,
+      jp: s.spoken,
+      reading: s.formal,
+      subtitle: s.nuance,
+      level: s.level,
+      badge: 'Lisan',
+      keywords: ['spoken', 'casual', 'lisan', s.id, s.spoken, s.formal, stripRuby(s.exampleJp)],
+    });
+  }
 
   for (const k of kanji) {
     searchIndex.push({

@@ -1,6 +1,7 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ActiveRoute, SearchDocument } from '../content/schema';
+import { romajiToHiragana } from '../lib/romajiToKana';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -27,18 +28,23 @@ export function SearchModal({ isOpen, onClose, index, onNavigate }: SearchModalP
       return index.filter((item) => item.section === 'grammar' || item.section === 'pitfalls').slice(0, 12);
     }
     const tokens = q.split(/\s+/);
+    const kanaQuery = romajiToHiragana(q);
+    const kanaTokens = tokens.map((t) => romajiToHiragana(t));
     const scored: Array<{ doc: SearchDocument; score: number }> = [];
 
     for (const doc of index) {
       const hay = [doc.title, doc.jp ?? '', doc.reading ?? '', doc.subtitle, doc.level ?? '', ...doc.keywords]
         .join(' ')
         .toLowerCase();
-      if (!tokens.every((t) => hay.includes(t))) continue;
+      const matchesAll = tokens.every(
+        (t, i) => hay.includes(t) || (kanaTokens[i].length >= 2 && hay.includes(kanaTokens[i]))
+      );
+      if (!matchesAll) continue;
 
       let score = 0;
-      if (doc.jp?.toLowerCase().includes(q)) score += 10;
+      if (doc.jp?.toLowerCase().includes(q) || (kanaQuery.length >= 2 && doc.jp?.includes(kanaQuery))) score += 12;
       if (doc.title.toLowerCase().includes(q)) score += 8;
-      if (doc.reading?.toLowerCase().includes(q)) score += 6;
+      if (doc.reading?.toLowerCase().includes(q) || (kanaQuery.length >= 2 && doc.reading?.includes(kanaQuery))) score += 7;
       if (doc.badge === 'Core') score += 3;
       if (doc.section === 'pitfalls') score += 2;
       scored.push({ doc, score });

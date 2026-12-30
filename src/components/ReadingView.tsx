@@ -34,6 +34,7 @@ export function ReadingView({
 }) {
   const [levelFilter, setLevelFilter] = useState<'ALL' | JLPTLevel>('ALL');
   const [showChunks, setShowChunks] = useState(false);
+  const [openGlossKey, setOpenGlossKey] = useState<string | null>(null);
 
   const visibleReadings =
     levelFilter === 'ALL'
@@ -144,6 +145,32 @@ export function ReadingView({
               </div>
 
               {s.note && <p className="example-note">{s.note}</p>}
+
+              {s.vocabGloss && s.vocabGloss.length > 0 && (
+                <div className="gloss-row">
+                  <span className="gloss-label">kata:</span>
+                  {s.vocabGloss.map((g, gi) => {
+                    const gKey = `${s.id}:${gi}`;
+                    const isOpen = openGlossKey === gKey;
+                    return (
+                      <button
+                        key={gKey}
+                        type="button"
+                        className={`gloss-chip jp${isOpen ? ' is-open' : ''}`}
+                        onClick={() => setOpenGlossKey(isOpen ? null : gKey)}
+                        title="Klik untuk lihat arti kata ini saja"
+                      >
+                        <span>{g.word}</span>
+                        {isOpen && (
+                          <span className="gloss-def">
+                            ({g.reading}) · {g.meaning}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="reading-refs">
                 {isSpeechSupported() && (

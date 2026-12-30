@@ -1,3 +1,4 @@
+import { getLevelRank, inferKanjiLevel } from './kanjiLevels';
 import type { ExtendedLevel, FuriganaMode } from './schema';
 
 export interface RubySegment {
@@ -29,7 +30,7 @@ export function parseRuby(input: string): RubySegment[] {
     segments.push({
       text: match[1],
       reading: match[2],
-      level: match[3] as ExtendedLevel | undefined,
+      level: (match[3] as ExtendedLevel | undefined) ?? inferKanjiLevel(match[1]),
     });
     lastIndex = start + match[0].length;
   }
@@ -52,14 +53,6 @@ export function toReadingText(input: string): string {
   return input.replace(RUBY_TOKEN_RE, '$2');
 }
 
-const LEVEL_RANK: Record<ExtendedLevel, number> = {
-  N5: 1,
-  N4: 2,
-  N3: 3,
-  N2: 4,
-  N1: 5,
-};
-
 /**
  * Decides whether a token's furigana should be rendered visibly or hidden.
  * In `hover` mode, furigana is rendered in DOM with a CSS hover reveal class.
@@ -72,9 +65,9 @@ export function shouldShowFurigana(
   if (mode === 'all') return 'visible';
   if (mode === 'hover') return 'hover';
 
-  const rank = tokenLevel ? LEVEL_RANK[tokenLevel] : 3;
-  if (mode === 'above-n5') return rank > LEVEL_RANK.N5 ? 'visible' : 'hidden';
-  if (mode === 'above-n4') return rank > LEVEL_RANK.N4 ? 'visible' : 'hidden';
+  const rank = getLevelRank(tokenLevel);
+  if (mode === 'above-n5') return rank > getLevelRank('N5') ? 'visible' : 'hidden';
+  if (mode === 'above-n4') return rank > getLevelRank('N4') ? 'visible' : 'hidden';
   return 'visible';
 }
 
