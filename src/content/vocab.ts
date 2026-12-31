@@ -1,11 +1,15 @@
 import type { VocabCluster } from './schema';
+import { VOCAB_FOUNDATION_CLUSTERS } from './vocabFoundation';
+import { VOCAB_SECTOR_CLUSTERS } from './vocabSectors';
+import { VOCAB_WORKPLACE_CLUSTERS } from './vocabWorkplace';
 
-export const VOCAB_CLUSTERS: VocabCluster[] = [
+const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
   {
     id: 'n5-core-daily',
     title: 'Verba & Sifat Inti (N5)',
     description: 'Kata kerja dan adjektiva harian berfrekuensi tertinggi sebagai tulang punggung kalimat N5.',
     levelScope: 'N5',
+    domain: 'foundation',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: [
       {
@@ -81,6 +85,7 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
     title: 'Aksi, Persiapan & Waktu (N4)',
     description: 'Kata kerja dan keterangan harian yang paling sering muncul di percakapan kerja dan bacaan N4.',
     levelScope: 'N4',
+    domain: 'foundation',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: [
       {
@@ -156,6 +161,7 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
     title: 'Konektor Logika (N3)',
     description: 'Kata penghubung penentu arah argumen dalam artikel dan esai.',
     levelScope: 'N3',
+    domain: 'sectors',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -219,9 +225,10 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
   },
   {
     id: 'cognitive-actions',
-    title: 'Aksi Kognitif & Keputusan',
+    title: 'Aksi Kognitif & Keputusan (N3)',
     description: 'Kata kerja yang sering muncul pada diskusi, catatan, dan tulisan analitis.',
     levelScope: 'N4–N3',
+    domain: 'sectors',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -285,9 +292,10 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
   },
   {
     id: 'state-change',
-    title: 'Perubahan & Tren',
+    title: 'Perubahan & Tren (N4–N3)',
     description: 'Kosakata untuk perubahan, peningkatan, dan penurunan.',
     levelScope: 'N4–N3',
+    domain: 'foundation',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -338,14 +346,14 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
       },
       {
         id: 'vc-naoru',
-        wordJp: '慣[な|N4]れる',
-        reading: 'なれる',
-        meaningId: 'terbiasa (dengan に)',
-        pos: 'vi',
+        wordJp: '直[なお|N4]る / 直[なお|N4]す',
+        reading: 'なおる / なおす',
+        meaningId: 'menjadi benar・pulih / memperbaiki・mengoreksi',
+        pos: 'vi / vt',
         level: 'N4',
         pareto: 'core',
-        exampleJp: '最初[さいしょ|N4]は 難[むずか|N5]しいが、すぐ 慣[な|N4]れる。',
-        exampleId: 'Awalnya memang sulit, tapi cepat terbiasa.',
+        exampleJp: '機械[きかい|N3]の故障[こしょう|N3]がやっと直[なお|N4]った。',
+        exampleId: 'Kerusakan mesinnya akhirnya sudah teratasi.',
       },
     ],
   },
@@ -354,6 +362,7 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
     title: 'Adverbia Presisi (N4–N3)',
     description: 'Adverbia untuk derajat kepastian dan frekuensi.',
     levelScope: 'N4–N3',
+    domain: 'foundation',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -415,4 +424,12 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
       },
     ],
   },
+];
+
+export const VOCAB_CLUSTERS: VocabCluster[] = [
+  ...CORE_VOCAB_CLUSTERS.filter((c) => (c.domain ?? 'foundation') === 'foundation'),
+  ...VOCAB_FOUNDATION_CLUSTERS,
+  ...VOCAB_WORKPLACE_CLUSTERS,
+  ...VOCAB_SECTOR_CLUSTERS,
+  ...CORE_VOCAB_CLUSTERS.filter((c) => c.domain === 'sectors'),
 ];

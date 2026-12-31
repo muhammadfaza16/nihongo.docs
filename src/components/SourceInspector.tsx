@@ -13,6 +13,7 @@ interface SourceInspectorProps {
   onRemoveSandboxOverlay: (packId: string) => void;
   onNavigate: (route: import('../content/schema').ActiveRoute) => void;
   bookmarks: string[];
+  mastered: string[];
   notes: Record<string, string>;
   onRestoreBackup: (payload: UserBackupPayload) => void;
 }
@@ -57,6 +58,7 @@ export function SourceInspector({
   onRemoveSandboxOverlay,
   onNavigate,
   bookmarks,
+  mastered,
   notes,
   onRestoreBackup,
 }: SourceInspectorProps) {
@@ -80,7 +82,7 @@ export function SourceInspector({
       onRestoreBackup(res.data);
       setBackupMsg({
         ok: true,
-        msg: `Dipulihkan: ${Object.keys(res.data.notes).length} catatan pribadi, ${res.data.bookmarks.length} tersimpan, ${res.data.sandboxOverlays.length} sandbox overlay.`,
+        msg: `Dipulihkan: ${(res.data.mastered ?? []).length} materi dipahami, ${Object.keys(res.data.notes).length} catatan pribadi, ${res.data.bookmarks.length} tersimpan, ${res.data.sandboxOverlays.length} sandbox overlay.`,
       });
     };
     reader.readAsText(file);
@@ -340,13 +342,13 @@ export function SourceInspector({
       <section className="section-block">
         <h2 className="section-heading">Backup Data Lokal</h2>
         <p className="prose-p">
-          Ekspor atau pulihkan <code>Catatan pribadi</code> ({Object.keys(notes).length}), <code>Tersimpan</code> ({bookmarks.length}), dan sandbox overlay agar aman saat pindah perangkat atau membersihkan cache browser.
+          Ekspor atau pulihkan <code>Progres paham</code> ({mastered.length}), <code>Catatan pribadi</code> ({Object.keys(notes).length}), <code>Tersimpan</code> ({bookmarks.length}), dan sandbox overlay agar aman saat pindah perangkat atau membersihkan cache browser.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button
             type="button"
             className="secondary-btn"
-            onClick={() => exportUserBackup({ bookmarks, notes, sandboxOverlays })}
+            onClick={() => exportUserBackup({ bookmarks, mastered, notes, sandboxOverlays })}
           >
             <Download size={13} /> Export Backup JSON
           </button>

@@ -116,6 +116,10 @@ export interface GrammarEntry {
   illegalTraps?: IllegalTrap[];
   /** Inline 1-line comparison vs near-synonyms ([Related Expressions]). */
   miniDiff?: MiniDiffItem[];
+  /** Prerequisite-based curriculum order (1..N from zero to N3). */
+  studyOrder?: number;
+  /** Optional zero-guilt diagnostic & audio-first checks (collapsed by default on grammar pages). */
+  quickChecks?: ContrastCheck[];
   nuances: NuancePoint[];
   edgeCases?: string[];
   compareWith?: Array<{ targetId: string; kind: 'pitfall' | 'grammar'; reason: string }>;
@@ -140,6 +144,8 @@ export interface PitfallComparisonColumn {
 export interface ContrastCheck {
   promptJp: string;
   promptId: string;
+  /** Optional spoken Japanese audio prompt; when present, hides transcript until answered/peeked (Choukai mode). */
+  audioJp?: string;
   options: string[];
   answerIndex: number;
   why: string;
@@ -190,6 +196,7 @@ export interface GuideEntry {
   subtitle: string;
   order: number;
   levelScope: string;
+  category?: 'core' | 'workplace';
   summary: string;
   sections: GuideSection[];
   sourceBindings: SourceBinding[];
@@ -248,11 +255,14 @@ export interface VocabItem {
   tangoSlot?: string;
 }
 
+export type VocabDomain = 'foundation' | 'workplace' | 'sectors';
+
 export interface VocabCluster {
   id: string;
   title: string;
   description: string;
   levelScope: string;
+  domain?: VocabDomain;
   items: VocabItem[];
   sourceBindings: SourceBinding[];
 }
@@ -323,6 +333,8 @@ export interface ReadingGloss {
 
 export interface ReadingSentence {
   id: string;
+  /** Optional speaker label for situational Kaiwa / Mensetsu dialogs. */
+  speaker?: string;
   /** Natural continuous Japanese with inline ruby syntax. */
   jp: string;
   /** Optional clause-chunked version marking relative clauses / main breaks with `[...]` and `／`. */
@@ -335,15 +347,20 @@ export interface ReadingSentence {
   vocabGloss?: ReadingGloss[];
 }
 
+export type ReadingGenre = 'daily' | 'workplace-doc' | 'kaiwa' | 'essay-n3';
+
 export interface ReadingPassage {
   id: string;
   title: string;
   titleJp: string;
   level: JLPTLevel;
+  genre?: ReadingGenre;
   topic: string;
   summary: string;
   readingFocus: string[];
   sentences: ReadingSentence[];
+  /** Optional CBT-style reading comprehension checks (JFT-Basic / JLPT format). */
+  questions?: ContrastCheck[];
   sourceBindings: SourceBinding[];
 }
 

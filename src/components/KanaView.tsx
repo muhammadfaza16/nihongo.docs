@@ -9,7 +9,7 @@ import {
 } from '../content/kana';
 import type { ActiveRoute } from '../content/schema';
 import { speakJapanese } from '../lib/speech';
-import { DocPager, PersonalNote, type PagerLink } from './StudyTools';
+import { DocPager, MasteryToggle, PersonalNote, type PagerLink } from './StudyTools';
 
 type KanaDisplay = 'hiragana' | 'katakana' | 'both';
 
@@ -115,12 +115,16 @@ function KanaCellButton({
 
 export function KanaView({
   recallMode,
+  isMastered,
+  onToggleMastered,
   note,
   onSaveNote,
   next,
   onNavigate,
 }: {
   recallMode: boolean;
+  isMastered: boolean;
+  onToggleMastered: () => void;
   note: string;
   onSaveNote: (val: string) => void;
   next?: PagerLink;
@@ -317,6 +321,7 @@ export function KanaView({
         </div>
       </section>
 
+      <MasteryToggle mastered={isMastered} onToggle={onToggleMastered} />
       <PersonalNote key="kana" note={note} onSave={onSaveNote} />
       <DocPager next={next} onNavigate={onNavigate} />
     </article>

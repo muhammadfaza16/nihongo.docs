@@ -32,6 +32,7 @@ import type { UserBackupPayload } from './state/userStore';
 
 const PREFS_KEY = 'nihongo-docs:prefs:v1';
 const BOOKMARKS_KEY = 'nihongo-docs:bookmarks:v1';
+const MASTERED_KEY = 'nihongo-docs:mastered:v1';
 const RECENT_KEY = 'nihongo-docs:recent:v1';
 const NOTES_KEY = 'nihongo-docs:notes:v1';
 
@@ -108,6 +109,14 @@ export default function App() {
       return [];
     }
   });
+  const [mastered, setMastered] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MASTERED_KEY) ?? '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
   const [recentPages, setRecentPages] = useState<RecentPage[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
@@ -156,6 +165,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
   }, [bookmarks]);
+
+  useEffect(() => {
+    localStorage.setItem(MASTERED_KEY, JSON.stringify(mastered));
+  }, [mastered]);
 
   useEffect(() => {
     localStorage.setItem(RECENT_KEY, JSON.stringify(recentPages));
@@ -285,6 +298,12 @@ export default function App() {
     );
   };
 
+  const toggleMastered = (key: string) => {
+    setMastered((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  };
+
   const saveNote = (key: string, value: string) => {
     setNotes((prev) => {
       const next = { ...prev };
@@ -308,6 +327,7 @@ export default function App() {
 
   const restoreBackup = (payload: UserBackupPayload) => {
     setBookmarks(payload.bookmarks);
+    if (payload.mastered) setMastered(payload.mastered);
     setNotes(payload.notes);
     setSandboxOverlays(payload.sandboxOverlays);
     saveSandboxOverlays(payload.sandboxOverlays);
@@ -344,6 +364,8 @@ export default function App() {
     onStartTunnel: startTunnel,
     bookmarks,
     onToggleBookmark: toggleBookmark,
+    mastered,
+    onToggleMastered: toggleMastered,
     recentPages,
   };
 
@@ -358,6 +380,8 @@ export default function App() {
     mainNode = (
       <KanaView
         recallMode={recallMode}
+        isMastered={mastered.includes('kana')}
+        onToggleMastered={() => toggleMastered('kana')}
         note={notes['kana'] ?? ''}
         onSaveNote={(val) => saveNote('kana', val)}
         next={
@@ -395,6 +419,8 @@ export default function App() {
         entry={entry}
         furiganaMode={furiganaMode}
         showRomaji={showRomaji}
+        isMastered={mastered.includes(noteKey)}
+        onToggleMastered={() => toggleMastered(noteKey)}
         note={notes[noteKey] ?? ''}
         onSaveNote={(val) => saveNote(noteKey, val)}
         prev={activeTunnel ? tunnelPrev : defaultPrev}
@@ -426,6 +452,8 @@ export default function App() {
         onPeek={setPeekTarget}
         isBookmarked={bookmarks.includes(bmKey)}
         onToggleBookmark={() => toggleBookmark(bmKey)}
+        isMastered={mastered.includes(bmKey)}
+        onToggleMastered={() => toggleMastered(bmKey)}
         note={notes[bmKey] ?? ''}
         onSaveNote={(val) => saveNote(bmKey, val)}
         prev={activeTunnel ? tunnelPrev : defaultPrev}
@@ -439,6 +467,7 @@ export default function App() {
       ...(entry.illegalTraps?.length ? [{ id: 'traps', label: 'Batas (✗ vs ✓)' }] : []),
       ...(entry.miniDiff?.length ? [{ id: 'minidiff', label: 'Beda Cepat' }] : []),
       ...(entry.nuances.length > 0 ? [{ id: 'nuances', label: 'Catatan & Pengecualian' }] : []),
+      ...(entry.quickChecks?.length ? [{ id: 'quick-check', label: 'Latihan Insting' }] : []),
       ...(entry.compareWith?.length ? [{ id: 'compare', label: 'Terkait' }] : []),
     ];
     metaLevel = entry.level;
@@ -470,6 +499,8 @@ export default function App() {
         onNavigate={navigate}
         isBookmarked={bookmarks.includes(bmKey)}
         onToggleBookmark={() => toggleBookmark(bmKey)}
+        isMastered={mastered.includes(bmKey)}
+        onToggleMastered={() => toggleMastered(bmKey)}
         note={notes[bmKey] ?? ''}
         onSaveNote={(val) => saveNote(bmKey, val)}
         prev={activeTunnel ? tunnelPrev : defaultPrev}
@@ -495,6 +526,8 @@ export default function App() {
         initialId={route.id}
         onNavigate={navigate}
         onPeek={setPeekTarget}
+        mastered={mastered}
+        onToggleMastered={toggleMastered}
         notes={notes}
         onSaveNote={saveNote}
         prev={activeTunnel ? tunnelPrev : undefined}
@@ -550,6 +583,7 @@ export default function App() {
         onRemoveSandboxOverlay={removeSandboxOverlay}
         onNavigate={navigate}
         bookmarks={bookmarks}
+        mastered={mastered}
         notes={notes}
         onRestoreBackup={restoreBackup}
       />
@@ -587,6 +621,7 @@ export default function App() {
           levelFilter={levelFilter}
           onLevelFilterChange={setLevelFilter}
           bookmarks={bookmarks}
+          mastered={mastered}
           isOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
         />

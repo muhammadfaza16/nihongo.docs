@@ -1,8 +1,10 @@
 import { GRAMMAR_ENRICHMENT } from './grammarEnrichment';
 import { GRAMMAR_EXTRA_ENTRIES } from './grammarExtra';
 import { GRAMMAR_EXTRA_EXAMPLES } from './grammarExtraExamples';
+import { GRAMMAR_FOUNDATION_MNN } from './grammarFoundationMnn';
 import { GRAMMAR_MNN_ENTRIES } from './grammarMnn';
 import { GRAMMAR_SKM_N3_ENTRIES } from './grammarSkmN3';
+import { GRAMMAR_QUICK_CHECKS, GRAMMAR_STUDY_ORDER } from './grammarStudyMeta';
 import { GRAMMAR_V3_ENTRIES } from './grammarV3';
 import type { GrammarCategory, GrammarEntry } from './schema';
 
@@ -1068,7 +1070,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     nuances: [
       {
         title: 'Tidak untuk perubahan satu kali mendadak',
-        body: 'Cocok untuk tren bertahap: 時間たつにつれて (seiring berjalannya waktu), 気温が上がるにつれて.',
+        body: 'Cocok untuk tren bertahap: 時間がたつにつれて (seiring berjalannya waktu), 気温が上がるにつれて.',
       },
     ],
     examples: [
@@ -1186,6 +1188,7 @@ const CATEGORY_ORDER: Record<GrammarCategory, number> = {
 };
 
 export const GRAMMAR_ENTRIES: GrammarEntry[] = [
+  ...GRAMMAR_FOUNDATION_MNN,
   ...CORE_GRAMMAR_BASE,
   ...GRAMMAR_EXTRA_ENTRIES,
   ...GRAMMAR_MNN_ENTRIES,
@@ -1195,8 +1198,11 @@ export const GRAMMAR_ENTRIES: GrammarEntry[] = [
   .map((entry) => {
     const extra = GRAMMAR_ENRICHMENT[entry.id];
     const moreExamples = GRAMMAR_EXTRA_EXAMPLES[entry.id];
+    const extraChecks = GRAMMAR_QUICK_CHECKS[entry.id];
     return {
       ...entry,
+      studyOrder: entry.studyOrder ?? GRAMMAR_STUDY_ORDER[entry.id],
+      quickChecks: entry.quickChecks ?? extraChecks,
       examples: moreExamples ? [...entry.examples, ...moreExamples] : entry.examples,
       registerScope: entry.registerScope ?? extra?.registerScope,
       formationTable: entry.formationTable ?? extra?.formationTable,
@@ -1207,5 +1213,7 @@ export const GRAMMAR_ENTRIES: GrammarEntry[] = [
   .sort((a, b) => {
     const catDiff = CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category];
     if (catDiff !== 0) return catDiff;
-    return LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level];
+    const lvlDiff = LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level];
+    if (lvlDiff !== 0) return lvlDiff;
+    return (a.studyOrder ?? 999) - (b.studyOrder ?? 999);
   });

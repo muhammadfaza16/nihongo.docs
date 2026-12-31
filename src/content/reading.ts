@@ -1,6 +1,7 @@
+import { WORKPLACE_READING_PASSAGES } from './readingWorkplace';
 import type { ReadingPassage } from './schema';
 
-export const READING_PASSAGES: ReadingPassage[] = [
+const CORE_READING_PASSAGES: ReadingPassage[] = [
   // ===== N5 (3 PASSAGES) =====
   {
     id: 'n5-morning-routine',
@@ -497,4 +498,9 @@ export const READING_PASSAGES: ReadingPassage[] = [
       },
     ],
   },
+];
+
+export const READING_PASSAGES: ReadingPassage[] = [
+  ...CORE_READING_PASSAGES,
+  ...WORKPLACE_READING_PASSAGES,
 ];

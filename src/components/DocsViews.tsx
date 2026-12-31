@@ -17,22 +17,30 @@ import { KANJI_COMPONENTS, type MergedDocsData } from '../content';
 import { stripRuby, toReadingText } from '../content/rubyParser';
 import type {
   ActiveRoute,
-  ContrastCheck,
   FuriganaMode,
   GrammarEntry,
   GuideEntry,
   JLPTLevel,
   PitfallEntry,
   SourceBinding,
+  VocabDomain,
 } from '../content/schema';
-import { MICRO_TUNNELS } from '../core/tunnels';
+import { LEARNING_STAGES, MICRO_TUNNELS, type LearningStageId } from '../core/tunnels';
 import { kanaToRomaji, romajiToHiragana } from '../lib/romajiToKana';
 import { isSpeechSupported, speakJapanese } from '../lib/speech';
+import { routeToMasteryKey } from '../state/userStore';
 import { ConjugationLab } from './ConjugationLab';
 import { ExampleCard } from './ExampleCard';
 import type { PeekTarget } from './PeekDrawer';
 import { RubyText } from './RubyText';
-import { DocPager, PersonalNote, RecallText, type PagerLink } from './StudyTools';
+import {
+  ContrastCheckSection,
+  DocPager,
+  MasteryToggle,
+  PersonalNote,
+  RecallText,
+  type PagerLink,
+} from './StudyTools';
 
 export interface RecentPage {
   key: string;
@@ -50,6 +58,8 @@ interface SharedViewProps {
   onStartTunnel?: (tunnelId: string) => void;
   bookmarks: string[];
   onToggleBookmark: (key: string) => void;
+  mastered: string[];
+  onToggleMastered: (key: string) => void;
   recentPages?: RecentPage[];
 }
 
@@ -61,10 +71,52 @@ export function OverviewView({
   recallMode,
   onNavigate,
   onStartTunnel,
+  mastered,
   recentPages = [],
 }: SharedViewProps) {
   const latest = recentPages[0];
   const others = recentPages.slice(1, 3);
+  const masteredSet = useMemo(() => new Set(mastered), [mastered]);
+
+  const stageStats = useMemo(() => {
+    return LEARNING_STAGES.map((st) => {
+      const units = MICRO_TUNNELS.filter((t) => t.stage === st.id);
+      const uniqueKeys = new Set<string>();
+      for (const u of units) {
+        for (const step of u.steps) {
+          const k = routeToMasteryKey(step.route);
+          if (k) uniqueKeys.add(k);
+        }
+      }
+      const total = uniqueKeys.size;
+      let done = 0;
+      uniqueKeys.forEach((k) => {
+        if (masteredSet.has(k)) done++;
+      });
+      return { stage: st, units, done, total };
+    });
+  }, [masteredSet]);
+
+  const [selectedStage, setSelectedStage] = useState<LearningStageId>(() => {
+    for (const st of LEARNING_STAGES) {
+      const units = MICRO_TUNNELS.filter((t) => t.stage === st.id);
+      const hasRemaining = units.some((u) =>
+        u.steps.some((s) => {
+          const k = routeToMasteryKey(s.route);
+          return k ? !mastered.includes(k) : false;
+        })
+      );
+      if (hasRemaining) return st.id;
+    }
+    return 'stage-1-n5';
+  });
+
+  const activeStageStat =
+    stageStats.find((s) => s.stage.id === selectedStage) ?? stageStats[0];
+  const totalVocabWords = useMemo(
+    () => data.vocabClusters.reduce((acc, c) => acc + c.items.length, 0),
+    [data.vocabClusters]
+  );
 
   return (
     <div className="article-wide">
@@ -73,15 +125,15 @@ export function OverviewView({
         <div className="duo-hero-body">
           <div className="duo-hero-pills">
             <span className="level-pill is-n5">N5</span>
-            <span className="level-pill is-n4">N4</span>
+            <span className="level-pill is-n4">JFT/N4</span>
             <span className="level-pill is-n3">N3</span>
             <span className="duo-hero-stat">
-              {data.grammar.length} Grammar · {data.pitfalls.length} Diff · {data.readings.length} Dokkai
+              {data.grammar.length} Grammar · {totalVocabWords} Kosakata · {data.readings.length} Bacaan & Kerja
             </span>
           </div>
-          <h1 className="doc-title duo-hero-title">Referensi Bahasa Jepang N5–N3</h1>
+          <h1 className="doc-title duo-hero-title">Jalur Mandiri Lulus Tes & Kerja Jepang</h1>
           <p className="duo-hero-desc">
-            Tata bahasa terstruktur, workbench konjugasi, perbandingan pola mirip, dan bacaan beranotasi — atur <strong>Furigana</strong> atau <strong>Uji arti (R)</strong> kapan saja.
+            Peta belajar terstruktur dari nol sampai <strong>JFT-Basic A2 / JLPT N4–N3</strong> & kesiapan <strong>Mensetsu</strong> tanpa LPK — cukup fokus satu tahap aktif tanpa kewalahan.
           </p>
           <div className="duo-hero-actions">
             {latest ? (
@@ -98,9 +150,11 @@ export function OverviewView({
               <button
                 type="button"
                 className="primary-btn duo-hero-cta"
-                onClick={() => onStartTunnel?.(MICRO_TUNNELS[0].id)}
+                onClick={() =>
+                  onStartTunnel?.(activeStageStat.units[0]?.id ?? MICRO_TUNNELS[0].id)
+                }
               >
-                <span>Mulai Unit 01</span>
+                <span>Mulai Tahap 1</span>
                 <ArrowRight size={15} />
               </button>
             )}
@@ -131,17 +185,59 @@ export function OverviewView({
         </div>
       </section>
 
-      {/* Main Asymmetric Workspace: Left Unit Path (65%) + Right Sticky Quick Tools (35%) */}
+      {/* Main Asymmetric Workspace: Left 4-Stage Unit Path (65%) + Right Sticky Quick Tools (35%) */}
       <div className="overview-grid">
         <section className="section-block" style={{ marginBottom: 0 }}>
           <div className="section-head-inline">
-            <h2 className="section-heading" style={{ margin: 0 }}>Jalur Belajar (Unit 01–07)</h2>
-            <span className="nav-level">4–6 langkah · 10–15 mnt</span>
+            <h2 className="section-heading" style={{ margin: 0 }}>Peta Belajar 4 Tahap</h2>
+            <span className="nav-level">4–6 langkah per unit · bebas jeda</span>
           </div>
+
+          <div className="stage-tabs" role="tablist" aria-label="Tahap kurikulum">
+            {stageStats.map(({ stage, done, total }) => {
+              const badgeCls =
+                stage.badge === 'N5'
+                  ? 'is-n5'
+                  : stage.badge === 'N3'
+                    ? 'is-n3'
+                    : 'is-n4';
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedStage === stage.id}
+                  className={`stage-tab${selectedStage === stage.id ? ' is-active' : ''}`}
+                  onClick={() => setSelectedStage(stage.id)}
+                >
+                  <div className="stage-tab-top">
+                    <span className={`level-pill ${badgeCls}`}>{stage.badge}</span>
+                    <span className="stage-tab-progress">
+                      {done}/{total}
+                    </span>
+                  </div>
+                  <span className="stage-tab-title">{stage.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="stage-banner">
+            <div className="stage-banner-title">{activeStageStat.stage.title}</div>
+            <div className="stage-banner-target">{activeStageStat.stage.target}</div>
+          </div>
+
           <div className="tunnel-list duo-unit-path">
-            {MICRO_TUNNELS.map((t, idx) => {
+            {activeStageStat.units.map((t) => {
+              const globalIdx = MICRO_TUNNELS.findIndex((x) => x.id === t.id);
               const lvlKey = t.level.slice(0, 2).toLowerCase();
               const cleanTitle = t.title.replace(/^\d+\s*·\s*/, '');
+              const doneSteps = t.steps.filter((s) => {
+                const k = routeToMasteryKey(s.route);
+                return k ? masteredSet.has(k) : false;
+              }).length;
+              const allDone = t.steps.length > 0 && doneSteps === t.steps.length;
+
               return (
                 <button
                   key={t.id}
@@ -150,15 +246,23 @@ export function OverviewView({
                   onClick={() => onStartTunnel?.(t.id)}
                 >
                   <span className={`duo-unit-num is-${lvlKey}`}>
-                    {String(idx + 1).padStart(2, '0')}
+                    {String(globalIdx + 1).padStart(2, '0')}
                   </span>
                   <div className="tunnel-row-main">
                     <span className="tunnel-row-title">{cleanTitle}</span>
                     <span className="tunnel-row-goal">{t.goal}</span>
                   </div>
                   <span className="tunnel-row-meta">
-                    <span className={`level-pill is-${lvlKey}`}>{t.level}</span>
-                    <span className="nav-level">{t.steps.length} step</span>
+                    {allDone ? (
+                      <span className="unit-done-pill">✓ Selesai</span>
+                    ) : (
+                      <>
+                        <span className={`level-pill is-${lvlKey}`}>{t.level}</span>
+                        <span className="nav-level">
+                          {doneSteps > 0 ? `${doneSteps}/${t.steps.length}` : `${t.steps.length} step`}
+                        </span>
+                      </>
+                    )}
                     <ArrowRight size={14} className="duo-unit-arrow" />
                   </span>
                 </button>
@@ -210,8 +314,8 @@ export function OverviewView({
               <button type="button" className="quick-tool-btn" onClick={() => onNavigate({ section: 'reading' })}>
                 <span className="quick-tool-icon is-n3"><BookOpen size={15} /></span>
                 <span className="quick-tool-text">
-                  <strong>Bacaan Dokkai ({data.readings.length})</strong>
-                  <small>Potong klausa + klik kata</small>
+                  <strong>Bacaan & Dokumen ({data.readings.length})</strong>
+                  <small>Dokumen kerja · Kaiwa · Dokkai</small>
                 </span>
               </button>
 
@@ -229,7 +333,7 @@ export function OverviewView({
                 Kanji ({data.kanji.length})
               </button>
               <button type="button" className="chip-btn" onClick={() => onNavigate({ section: 'vocab' })}>
-                Kosakata ({data.vocabClusters.length})
+                Kosakata ({totalVocabWords})
               </button>
               <button type="button" className="chip-btn" onClick={() => onNavigate({ section: 'grammar', id: 'wa-particle' })}>
                 Grammar ({data.grammar.length})
@@ -271,6 +375,8 @@ export function GuideView({
   entry,
   furiganaMode,
   showRomaji,
+  isMastered,
+  onToggleMastered,
   note,
   onSaveNote,
   prev,
@@ -280,6 +386,8 @@ export function GuideView({
   entry: GuideEntry;
   furiganaMode: FuriganaMode;
   showRomaji: boolean;
+  isMastered: boolean;
+  onToggleMastered: () => void;
   note: string;
   onSaveNote: (val: string) => void;
   prev?: PagerLink;
@@ -378,6 +486,7 @@ export function GuideView({
         </section>
       ))}
 
+      <MasteryToggle mastered={isMastered} onToggle={onToggleMastered} />
       <PersonalNote key={`guide:${entry.id}`} note={note} onSave={onSaveNote} />
       <DocPager prev={prev} next={next} onNavigate={onNavigate} />
     </article>
@@ -395,6 +504,8 @@ export function GrammarView({
   onPeek,
   isBookmarked,
   onToggleBookmark,
+  isMastered,
+  onToggleMastered,
   note,
   onSaveNote,
   prev,
@@ -409,6 +520,8 @@ export function GrammarView({
   onPeek: (target: PeekTarget) => void;
   isBookmarked: boolean;
   onToggleBookmark: () => void;
+  isMastered: boolean;
+  onToggleMastered: () => void;
   note: string;
   onSaveNote: (val: string) => void;
   prev?: PagerLink;
@@ -609,6 +722,18 @@ export function GrammarView({
         </section>
       )}
 
+      {entry.quickChecks && entry.quickChecks.length > 0 && (
+        <ContrastCheckSection
+          key={`gqc-${entry.id}`}
+          checks={entry.quickChecks}
+          furiganaMode={furiganaMode}
+          showRomaji={showRomaji}
+          title="Latihan Insting & Audio (Uji Pemahaman)"
+          collapsible
+          defaultOpen={false}
+        />
+      )}
+
       {entry.compareWith && entry.compareWith.length > 0 && (
         <section id="compare" className="section-block">
           <h2 className="section-heading">Terkait</h2>
@@ -643,83 +768,10 @@ export function GrammarView({
         </section>
       )}
 
+      <MasteryToggle mastered={isMastered} onToggle={onToggleMastered} />
       <PersonalNote key={`grammar:${entry.id}`} note={note} onSave={onSaveNote} />
       <DocPager prev={prev} next={next} onNavigate={onNavigate} />
     </article>
-  );
-}
-
-function ContrastCheckSection({
-  checks,
-  furiganaMode,
-  showRomaji,
-}: {
-  checks: ContrastCheck[];
-  furiganaMode: FuriganaMode;
-  showRomaji: boolean;
-}) {
-  const [picked, setPicked] = useState<Record<number, number>>({});
-
-  return (
-    <section className="section-block" id="quick-check">
-      <div className="section-head-inline">
-        <h2 className="section-heading" style={{ margin: 0 }}>Cek Insting Cepat</h2>
-        <span className="nav-level">tanpa skor · pilih untuk cek alasan</span>
-      </div>
-      <div className="check-list">
-        {checks.map((item, idx) => {
-          const choice = picked[idx];
-          const answered = choice !== undefined;
-          const isCorrect = choice === item.answerIndex;
-          return (
-            <div key={idx} className="check-row">
-              <div className="check-prompt jp">
-                <RubyText text={item.promptJp} mode={furiganaMode} />
-              </div>
-              {showRomaji && (
-                <div className="example-romaji" style={{ marginTop: 2, marginBottom: 4 }}>
-                  {kanaToRomaji(toReadingText(item.promptJp))}
-                </div>
-              )}
-              <div className="check-sub">{item.promptId}</div>
-              <div className="check-options">
-                {item.options.map((opt, oi) => {
-                  const isSelected = choice === oi;
-                  const stateCls = answered
-                    ? oi === item.answerIndex
-                      ? ' is-right'
-                      : isSelected
-                      ? ' is-wrong'
-                      : ''
-                    : '';
-                  return (
-                    <button
-                      key={oi}
-                      type="button"
-                      className={`check-opt-btn jp${stateCls}`}
-                      onClick={() => setPicked((prev) => ({ ...prev, [idx]: oi }))}
-                    >
-                      <RubyText text={opt} mode={furiganaMode} />
-                      {showRomaji && (
-                        <span className="kanji-reading-rom" style={{ marginLeft: 6 }}>
-                          ({kanaToRomaji(toReadingText(opt))})
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-              {answered && (
-                <div className={`check-feedback${isCorrect ? ' is-right' : ' is-wrong'}`}>
-                  <strong>{isCorrect ? '✓ Tepat — ' : '✗ Kurang tepat — '}</strong>
-                  <RubyText text={item.why} mode={furiganaMode} />
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
   );
 }
 
@@ -733,6 +785,8 @@ export function PitfallView({
   onNavigate,
   isBookmarked,
   onToggleBookmark,
+  isMastered,
+  onToggleMastered,
   note,
   onSaveNote,
   prev,
@@ -746,6 +800,8 @@ export function PitfallView({
   onNavigate: (route: ActiveRoute) => void;
   isBookmarked: boolean;
   onToggleBookmark: () => void;
+  isMastered: boolean;
+  onToggleMastered: () => void;
   note: string;
   onSaveNote: (val: string) => void;
   prev?: PagerLink;
@@ -898,6 +954,7 @@ export function PitfallView({
         </section>
       )}
 
+      <MasteryToggle mastered={isMastered} onToggle={onToggleMastered} />
       <PersonalNote key={`pitfall:${entry.id}`} note={note} onSave={onSaveNote} />
       <DocPager prev={prev} next={next} onNavigate={onNavigate} />
     </article>
@@ -905,7 +962,14 @@ export function PitfallView({
 }
 
 /* ==================== SPOKEN VIEW ==================== */
-export function SpokenView({ data, furiganaMode, showRomaji, recallMode }: SharedViewProps) {
+export function SpokenView({
+  data,
+  furiganaMode,
+  showRomaji,
+  recallMode,
+  mastered,
+  onToggleMastered,
+}: SharedViewProps) {
   const [cat, setCat] = useState<'all' | 'contraction' | 'ending-particle' | 'omission'>('all');
   const rows = cat === 'all' ? data.spoken : data.spoken.filter((s) => s.category === cat);
 
@@ -989,6 +1053,11 @@ export function SpokenView({ data, furiganaMode, showRomaji, recallMode }: Share
           </tbody>
         </table>
       </div>
+
+      <MasteryToggle
+        mastered={mastered.includes('spoken')}
+        onToggle={() => onToggleMastered('spoken')}
+      />
     </article>
   );
 }
@@ -1404,6 +1473,13 @@ export function KanjiGraphView({
 }
 
 /* ==================== VOCAB CLUSTERS VIEW ==================== */
+const VOCAB_DOMAINS: Array<{ id: 'ALL' | VocabDomain; label: string }> = [
+  { id: 'foundation', label: 'Fondasi Ujian (N5–N4)' },
+  { id: 'workplace', label: 'Kerja & Hidup di Jepang' },
+  { id: 'sectors', label: 'Sektor SSW & N3' },
+  { id: 'ALL', label: 'Semua' },
+];
+
 export function VocabView({
   data,
   furiganaMode,
@@ -1417,64 +1493,200 @@ export function VocabView({
   recallMode: boolean;
   initialClusterId?: string;
 }) {
-  const [selectedId, setSelectedId] = useState(
-    initialClusterId ?? data.vocabClusters[0]?.id
+  const initialCluster = data.vocabClusters.find((c) => c.id === initialClusterId);
+  const [domain, setDomain] = useState<'ALL' | VocabDomain>(
+    initialCluster?.domain ?? 'foundation'
   );
-  const cluster =
-    data.vocabClusters.find((c) => c.id === selectedId) ?? data.vocabClusters[0];
+  const [selectedId, setSelectedId] = useState<string>(
+    initialClusterId ?? data.vocabClusters[0]?.id ?? 'ALL_IN_DOMAIN'
+  );
+  const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
+  const [query, setQuery] = useState('');
+  const [visibleLimit, setVisibleLimit] = useState(25);
+
+  const clustersInDomain = useMemo(
+    () =>
+      data.vocabClusters.filter((c) => {
+        const d = c.domain ?? 'foundation';
+        return domain === 'ALL' || d === domain;
+      }),
+    [data.vocabClusters, domain]
+  );
+
+  const activeCluster =
+    selectedId === 'ALL_IN_DOMAIN'
+      ? null
+      : clustersInDomain.find((c) => c.id === selectedId) ?? clustersInDomain[0] ?? null;
+
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const kanaQ = q ? romajiToHiragana(q) : '';
+    const sourceClusters = q || selectedId === 'ALL_IN_DOMAIN'
+      ? clustersInDomain
+      : activeCluster
+        ? [activeCluster]
+        : clustersInDomain;
+
+    const list = [];
+    for (const cl of sourceClusters) {
+      for (const item of cl.items) {
+        if (level !== 'ALL' && item.level !== level) continue;
+        if (q) {
+          const hay = [
+            stripRuby(item.wordJp),
+            item.reading,
+            item.meaningId,
+            item.pos,
+            cl.title,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q) && (!kanaQ || !hay.includes(kanaQ))) continue;
+        }
+        list.push({ item, clusterTitle: cl.title });
+      }
+    }
+    return list;
+  }, [clustersInDomain, activeCluster, selectedId, level, query]);
+
+  const totalVocabCount = useMemo(
+    () => data.vocabClusters.reduce((acc, c) => acc + c.items.length, 0),
+    [data.vocabClusters]
+  );
+
+  const shownItems = filteredItems.slice(0, visibleLimit);
 
   return (
     <article className="article-wide">
       <div className="breadcrumb">kosakata</div>
       <header className="doc-header">
-        <h1 className="doc-title">Kosakata Fungsional N5–N3 (Sampel Pareto)</h1>
+        <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Kata)</h1>
         <p className="doc-subtitle">
-          Kelompok kata inti N5, N4, dan N3 yang disusun berdasarkan fungsi kalimat (verba harian, konektor argumen, aksi kognitif, adverbia) beserta contoh langsung.
+          Terkurasi untuk kelulusan <strong>JFT-Basic A2 / JLPT N4–N3</strong> & tempat kerja Jepang — dikelompokkan dalam 3 domain utama lengkap dengan partikel wajib dan contoh audio.
         </p>
       </header>
 
-      <div className="pill-bar">
-        {data.vocabClusters.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className={`chip-btn${cluster?.id === c.id ? ' is-active' : ''}`}
-            onClick={() => setSelectedId(c.id)}
-          >
-            {c.title}
-          </button>
-        ))}
+      <div className="domain-tabs" role="tablist" aria-label="Domain kosakata">
+        {VOCAB_DOMAINS.map((tab) => {
+          const count = data.vocabClusters
+            .filter((c) => tab.id === 'ALL' || (c.domain ?? 'foundation') === tab.id)
+            .reduce((acc, c) => acc + c.items.length, 0);
+          if (tab.id !== 'ALL' && count === 0) return null;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              className={`domain-tab-btn${domain === tab.id ? ' is-active' : ''}`}
+              onClick={() => {
+                setDomain(tab.id);
+                const nextClusters = data.vocabClusters.filter(
+                  (c) => tab.id === 'ALL' || (c.domain ?? 'foundation') === tab.id
+                );
+                setSelectedId(nextClusters[0]?.id ?? 'ALL_IN_DOMAIN');
+                setVisibleLimit(25);
+              }}
+            >
+              <span>{tab.label}</span>
+              <span className="mono" style={{ fontSize: 11, opacity: 0.85 }}>({count})</span>
+            </button>
+          );
+        })}
       </div>
 
-      {cluster && (
-        <section className="section-block">
-          <p className="prose-p">{cluster.description}</p>
+      <div className="vocab-filter-bar">
+        <input
+          type="text"
+          className="kanji-search-input"
+          style={{ flex: '1 1 240px' }}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setVisibleLimit(25);
+          }}
+          placeholder="Cari kata Jepang, kana/romaji, atau arti Indonesia..."
+          aria-label="Cari kosakata"
+        />
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {(['ALL', 'N5', 'N4', 'N3'] as const).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              className={`chip-btn${level === lvl ? ' is-active' : ''}`}
+              onClick={() => {
+                setLevel(lvl);
+                setVisibleLimit(25);
+              }}
+            >
+              {lvl === 'ALL' ? 'Semua Level' : lvl}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {!query.trim() && clustersInDomain.length > 1 && (
+        <div className="pill-bar">
+          {clustersInDomain.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={`chip-btn${activeCluster?.id === c.id && selectedId !== 'ALL_IN_DOMAIN' ? ' is-active' : ''}`}
+              onClick={() => {
+                setSelectedId(c.id);
+                setVisibleLimit(25);
+              }}
+            >
+              {c.title} ({c.items.length})
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`chip-btn${selectedId === 'ALL_IN_DOMAIN' ? ' is-active' : ''}`}
+            onClick={() => {
+              setSelectedId('ALL_IN_DOMAIN');
+              setVisibleLimit(25);
+            }}
+          >
+            Semua di tab ini
+          </button>
+        </div>
+      )}
+
+      <section className="section-block">
+        {activeCluster && !query.trim() && selectedId !== 'ALL_IN_DOMAIN' && (
+          <p className="prose-p">{activeCluster.description}</p>
+        )}
+
+        {shownItems.length === 0 ? (
+          <div className="callout">
+            Tidak ada kosakata yang cocok dengan pencarian atau filter level saat ini.
+          </div>
+        ) : (
           <div className="table-wrap table-wrap-stack">
             <table className="docs-table docs-table-stack">
               <thead>
                 <tr>
                   <th>Kata</th>
-                  <th>Arti</th>
-                  <th>Contoh</th>
+                  <th>Arti & Bacaan</th>
+                  <th>Contoh Kontekstual</th>
                 </tr>
               </thead>
               <tbody>
-                {cluster.items.map((item) => (
+                {shownItems.map(({ item, clusterTitle }) => (
                   <tr key={item.id}>
                     <td data-label="Kata">
                       <div className="jp" style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
                         <RubyText text={item.wordJp} mode={furiganaMode} />
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
                         <span className={`level-pill is-${item.level.toLowerCase()}`}>{item.level}</span>
                         <span className="nav-level">{item.pos}</span>
                       </div>
                     </td>
                     <td data-label="Arti">
-                      <div style={{ color: 'var(--text)', fontWeight: 500 }}>
+                      <div style={{ color: 'var(--text)', fontWeight: 600 }}>
                         <RecallText key={`${item.id}-m-${recallMode}`} text={item.meaningId} recallMode={recallMode} />
                       </div>
-                      <div className="jp" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                      <div className="jp" style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                         {stripRuby(item.reading)}
                         {showRomaji && (
                           <span className="mono" style={{ marginLeft: 6 }}>
@@ -1482,6 +1694,16 @@ export function VocabView({
                           </span>
                         )}
                       </div>
+                      {item.note && (
+                        <div style={{ fontSize: 11.5, color: 'var(--indigo)', marginTop: 3 }}>
+                          {item.note}
+                        </div>
+                      )}
+                      {(query.trim() || selectedId === 'ALL_IN_DOMAIN') && (
+                        <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
+                          {clusterTitle}
+                        </div>
+                      )}
                     </td>
                     <td data-label="Contoh">
                       <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)', lineHeight: 1.95, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -1511,8 +1733,32 @@ export function VocabView({
               </tbody>
             </table>
           </div>
-        </section>
-      )}
+        )}
+
+        {filteredItems.length > shownItems.length && (
+          <div className="kanji-load-more" style={{ marginTop: 14 }}>
+            <span className="nav-level">
+              Menampilkan {shownItems.length} dari {filteredItems.length} kosakata
+            </span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setVisibleLimit((n) => n + 25)}
+              >
+                Tampilkan +25 lagi
+              </button>
+              <button
+                type="button"
+                className="chip-btn"
+                onClick={() => setVisibleLimit(filteredItems.length)}
+              >
+                Semua ({filteredItems.length})
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
     </article>
   );
 }

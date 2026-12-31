@@ -42,7 +42,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Titik keluar', rule: '場所 + を + 出[で]る · 降[お]りる · 卒業[そつぎょう]する' },
     ],
     illegalTraps: [
-      { wrong: 'バスから降[ふ]ります / 部屋[へや]から出[で]ます (kurang idiomatis)', right: 'バスを降[ふ]ります / 部屋[へや]を出[で]ます。', why: '降りる dan 出る memakai を untuk menandai ruang/kendaraan yang ditinggalkan.' },
+      { wrong: 'バスから降[お]ります / 部屋[へや]から出[で]ます (kurang idiomatis)', right: 'バスを降[お]ります / 部屋[へや]を出[で]ます。', why: '降りる dan 出る memakai を untuk menandai ruang/kendaraan yang ditinggalkan.' },
       { wrong: '公園[こうえん]で散歩[さんぽ]します (bisa, tapi beda fokus)', right: '公園[こうえん]を散歩[さんぽ]します。', why: 'を + kata kerja gerak (歩く, 走る, 渡る) menandai jalur lintasan yang dilalui.' },
     ],
     miniDiff: [
@@ -319,7 +319,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Noun', rule: 'N + の + たびに (旅行[りょこう]のたびに)' },
     ],
     illegalTraps: [
-      { wrong: 'この曲[きょく]を聞[き]いたたびに昔[むかし]を思[おも]い出[で]す。', right: 'この曲[きょく]を聞[き]くたびに昔[むかし]を思[おも]い出[で]す。', why: 'Di depan たびに WAJIB memakai V-辞書形 (聞く), bukan bentuk lampau *聞いた.' },
+      { wrong: 'この曲[きょく]を聞[き]いたたびに昔[むかし]を思[おも]い出[だ]す。', right: 'この曲[きょく]を聞[き]くたびに昔[むかし]を思[おも]い出[だ]す。', why: 'Di depan たびに WAJIB memakai V-辞書形 (聞く), bukan bentuk lampau *聞いた.' },
     ],
     miniDiff: [
       { pattern: '〜たびに', diff: 'Setiap kali peristiwa X berulang, Y selalu ikut muncul' },
@@ -886,10 +886,12 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
   'causative-voice': {
     formationTable: [
       { type: 'Kausatif', rule: 'Godan -u→-aseru (行[い]かせる) · Ichidan -させる (食[た]べさせる) · させる · 来[こ]させる' },
+      { type: 'Partikel Pelaku!', rule: 'Verba Intransitif → Orang を (部下[ぶか]を出張[しゅっちょう]させる) · Transitif → Orang に + N を (部下に書類[しょるい]を書[か]かせる)' },
       { type: 'Minta izin sopan', rule: 'V-kausatif-て + いただけますか (休[やす]ませていただけますか)' },
       { type: 'Kausatif-Pasif', rule: 'V-させられる (singkat Godan non-す: 書[か]かされる · 待[ま]たされる)' },
     ],
     illegalTraps: [
+      { wrong: '部長[ぶちょう]は 田中[たなか]さんを 報告書[ほうこくしょ]を 書[か]かせた。', right: '部長[ぶちょう]は 田中[たなか]さんに 報告書[ほうこくしょ]を 書[か]かせた。', why: 'Dalam 1 klausa tidak boleh ada dua を ganda! Jika kata kerjanya transitif (membawa N を), pelaku yang disuruh WAJIB ditandai に.' },
       { wrong: '部長[ぶちょう]を休[やす]ませてください。(terbalik!)', right: '部長[ぶちょう]、今日[きょう]は早退[そうたい]させていただけますか。', why: '〜させてください / 〜させていただけますか berarti "izinkan SAYA melakukan V" — pelaku V adalah pembicara sendiri.' },
     ],
     miniDiff: [

@@ -1,15 +1,40 @@
-import type { OverlayPack } from '../content/schema';
+import type { ActiveRoute, OverlayPack } from '../content/schema';
 
 export interface UserBackupPayload {
   schema: 'nihongo-docs-backup-v1';
   exportedAt: string;
   bookmarks: string[];
+  mastered?: string[];
   notes: Record<string, string>;
   sandboxOverlays: OverlayPack[];
 }
 
+/**
+ * Canonical mastery key for any learnable route so Overview tunnels,
+ * Sidebar dots, and individual page footers share one deterministic ID.
+ */
+export function routeToMasteryKey(route: ActiveRoute): string | null {
+  switch (route.section) {
+    case 'kana':
+      return 'kana';
+    case 'guides':
+      return `guide:${route.id}`;
+    case 'grammar':
+      return `grammar:${route.id}`;
+    case 'pitfalls':
+      return `pitfall:${route.id}`;
+    case 'reading':
+      return route.id ? `reading:${route.id}` : null;
+    case 'spoken':
+      return 'spoken';
+    default:
+      return null;
+  }
+}
+
 export function exportUserBackup(data: {
   bookmarks: string[];
+  mastered: string[];
   notes: Record<string, string>;
   sandboxOverlays: OverlayPack[];
 }): void {
@@ -17,6 +42,7 @@ export function exportUserBackup(data: {
     schema: 'nihongo-docs-backup-v1',
     exportedAt: new Date().toISOString(),
     bookmarks: data.bookmarks,
+    mastered: data.mastered,
     notes: data.notes,
     sandboxOverlays: data.sandboxOverlays,
   };
@@ -43,6 +69,7 @@ export function parseUserBackup(raw: string):
         schema: 'nihongo-docs-backup-v1',
         exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt : '',
         bookmarks: Array.isArray(obj.bookmarks) ? obj.bookmarks.filter((x: unknown) => typeof x === 'string') : [],
+        mastered: Array.isArray(obj.mastered) ? obj.mastered.filter((x: unknown) => typeof x === 'string') : [],
         notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {},
         sandboxOverlays: Array.isArray(obj.sandboxOverlays) ? obj.sandboxOverlays : [],
       },

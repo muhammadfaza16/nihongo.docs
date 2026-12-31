@@ -1,6 +1,7 @@
 import type { GuideEntry } from './schema';
+import { WORKPLACE_GUIDES } from './workplaceGuides';
 
-export const GUIDES: GuideEntry[] = [
+const CORE_GUIDES: GuideEntry[] = [
   {
     id: 'mental-model',
     title: 'Struktur Dasar Kalimat',
@@ -444,3 +445,5 @@ export const GUIDES: GuideEntry[] = [
     ],
   },
 ];
+
+export const GUIDES: GuideEntry[] = [...CORE_GUIDES, ...WORKPLACE_GUIDES];
