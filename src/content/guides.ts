@@ -172,7 +172,7 @@ export const GUIDES: GuideEntry[] = [
     sections: [
       {
         id: 'kosoado',
-        heading: '1. Matriks こ・そ・あ・ど (DBJG App. 5)',
+        heading: '1. Matriks こ・そ・あ・ど',
         blocks: [
           {
             type: 'paragraph',
@@ -211,7 +211,7 @@ export const GUIDES: GuideEntry[] = [
       },
       {
         id: 'counters',
-        heading: '3. Counter Wajib & Perubahan Bunyi (DBJG App. 6)',
+        heading: '3. Counter Wajib & Perubahan Bunyi',
         blocks: [
           {
             type: 'table',
@@ -424,7 +424,7 @@ export const GUIDES: GuideEntry[] = [
       },
       {
         id: 'register-consistency',
-        heading: '4. Konsistensi Register Teks (SKM N3 第3部 10課)',
+        heading: '4. Konsistensi Register Teks',
         blocks: [
           {
             type: 'paragraph',

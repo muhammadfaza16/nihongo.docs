@@ -4,28 +4,30 @@ import {
   deconjugateWord,
   type WordKind,
 } from '../lib/conjugator';
+import { kanaToRomaji } from '../lib/romajiToKana';
 
 interface PresetItem {
   dict: string;
+  reading?: string;
   meaning: string;
   kind?: WordKind;
 }
 
 const VERB_PRESETS: PresetItem[] = [
-  { dict: '食べる', meaning: 'makan · Ichidan', kind: 'ichidan' },
-  { dict: '書く', meaning: 'menulis · Godan', kind: 'godan' },
-  { dict: '読む', meaning: 'membaca · Godan', kind: 'godan' },
-  { dict: '帰る', meaning: 'pulang · Godan jebakan -eru!', kind: 'godan' },
-  { dict: '行く', meaning: 'pergi · Godan pengecualian', kind: 'godan' },
-  { dict: 'する', meaning: 'melakukan · Irregular', kind: 'suru' },
-  { dict: '来る', meaning: 'datang · Irregular', kind: 'kuru' },
+  { dict: '食べる', reading: 'たべる', meaning: 'makan · Ichidan', kind: 'ichidan' },
+  { dict: '書く', reading: 'かく', meaning: 'menulis · Godan', kind: 'godan' },
+  { dict: '読む', reading: 'よむ', meaning: 'membaca · Godan', kind: 'godan' },
+  { dict: '帰る', reading: 'かえる', meaning: 'pulang · Godan jebakan -eru!', kind: 'godan' },
+  { dict: '行く', reading: 'いく', meaning: 'pergi · Godan pengecualian', kind: 'godan' },
+  { dict: 'する', reading: 'する', meaning: 'melakukan · Irregular', kind: 'suru' },
+  { dict: '来る', reading: 'くる', meaning: 'datang · Irregular', kind: 'kuru' },
 ];
 
 const ADJ_PRESETS: PresetItem[] = [
-  { dict: '高い', meaning: 'mahal/tinggi · い-Adj', kind: 'i-adj' },
-  { dict: 'いい', meaning: 'bagus · い-Adj irreguler', kind: 'i-adj' },
-  { dict: '静か', meaning: 'tenang · な-Adj', kind: 'na-adj' },
-  { dict: 'きれい', meaning: 'indah · な-Adj jebakan -い!', kind: 'na-adj' },
+  { dict: '高い', reading: 'たかい', meaning: 'mahal/tinggi · い-Adj', kind: 'i-adj' },
+  { dict: 'いい', reading: 'いい', meaning: 'bagus · い-Adj irreguler', kind: 'i-adj' },
+  { dict: '静か', reading: 'しずか', meaning: 'tenang · な-Adj', kind: 'na-adj' },
+  { dict: 'きれい', reading: 'きれい', meaning: 'indah · な-Adj jebakan -い!', kind: 'na-adj' },
 ];
 
 const DECONJ_PRESETS = [
@@ -38,7 +40,7 @@ const DECONJ_PRESETS = [
   '静かじゃなかった',
 ];
 
-export function ConjugationLab() {
+export function ConjugationLab({ showRomaji = false }: { showRomaji?: boolean }) {
   const [mode, setMode] = useState<'conjugate' | 'deconjugate'>('conjugate');
   const [wordType, setWordType] = useState<'verb' | 'adj'>('verb');
   const [query, setQuery] = useState('食べる');
@@ -49,6 +51,19 @@ export function ConjugationLab() {
     () => conjugateWord(query, forcedKind === 'auto' ? undefined : forcedKind),
     [query, forcedKind]
   );
+
+  const presetReading = useMemo(
+    () => [...VERB_PRESETS, ...ADJ_PRESETS].find((p) => p.dict === query)?.reading,
+    [query]
+  );
+
+  const kanaResult = useMemo(() => {
+    if (!showRomaji) return null;
+    if (presetReading && presetReading !== query) {
+      return conjugateWord(presetReading, forcedKind === 'auto' ? undefined : forcedKind);
+    }
+    return null;
+  }, [showRomaji, presetReading, query, forcedKind]);
 
   const deconjResults = useMemo(() => deconjugateWord(deconjInput), [deconjInput]);
 
@@ -165,13 +180,29 @@ export function ConjugationLab() {
                     </tr>
                   </thead>
                   <tbody>
-                    {result.forms.map((row) => (
-                      <tr key={row.name}>
-                        <td><strong>{row.name}</strong></td>
-                        <td className="jp" style={{ fontSize: 15, color: 'var(--text)', fontWeight: 600 }}>{row.jp}</td>
-                        <td>{row.usage}</td>
-                      </tr>
-                    ))}
+                    {result.forms.map((row, rIdx) => {
+                      const romSource = kanaResult?.forms[rIdx]?.jp ?? row.jp;
+                      const parenKana = row.jp.match(/\(([ぁ-んァ-ヶー]+)\)/)?.[1];
+                      const romText = showRomaji
+                        ? parenKana
+                          ? kanaToRomaji(parenKana)
+                          : !/[\u4e00-\u9faf]/.test(romSource)
+                            ? kanaToRomaji(romSource.replace(/\(\+ N\)/g, '').trim())
+                            : ''
+                        : '';
+                      return (
+                        <tr key={row.name}>
+                          <td><strong>{row.name}</strong></td>
+                          <td>
+                            <div className="jp" style={{ fontSize: 15, color: 'var(--text)', fontWeight: 600 }}>{row.jp}</div>
+                            {romText && (
+                              <div className="mono" style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>{romText}</div>
+                            )}
+                          </td>
+                          <td>{row.usage}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

@@ -34,13 +34,13 @@
     {
       "targetId": "conjugation-engine",
       "targetType": "guide",
-      "ref": "DBJG · App. 1 (p. 576)",
+      "ref": "DBJG · Appendix 1 (p. 576)",
       "note": "Tabel konjugasi lengkap verba & adjektiva di Appendix 1 (p. 576)."
     },
     {
       "targetId": "reading-strategy",
       "targetType": "guide",
-      "ref": "DBJG · App. 5 & 8 (p. 600, 612)",
+      "ref": "DBJG · Appendix 5 & 8 (p. 600, 612)",
       "note": "Rujukan demonstratif Ko-so-a-do (p. 600) dan teknik Extended Sentential Unit (p. 612)."
     },
     {
@@ -54,7 +54,7 @@
     {
       "targetId": "transitive-intransitive",
       "targetType": "pitfall",
-      "ref": "DBJG · App. 3 (p. 585)",
+      "ref": "DBJG · Appendix 3 (p. 585)",
       "note": "Daftar pasangan 自動詞 / 他動詞 lengkap ada di Appendix 3 (p. 585)."
     },
     { "targetId": "hearsay-appearance", "targetType": "pitfall", "ref": "DBJG · sō da (p. 407–410), yō da (p. 547), rashii (p. 373)" },
@@ -69,7 +69,7 @@
     {
       "targetId": "te-iru",
       "targetType": "grammar",
-      "ref": "DBJG · te iru (p. 155), App. 2 (p. 582)",
+      "ref": "DBJG · te iru (p. 155), Appendix 2 (p. 582)",
       "note": "Klasifikasi semantik kata kerja (duratif vs punctual) dibahas di Appendix 2 (p. 582)."
     },
     { "targetId": "te-aru-oku", "targetType": "grammar", "ref": "DBJG · te aru (p. 76), te oku (p. 357)" },
@@ -112,7 +112,7 @@
     {
       "targetId": "core-tables",
       "targetType": "guide",
-      "ref": "DBJG · App. 5 & 6 (p. 600, 602)",
+      "ref": "DBJG · Appendix 5 & 6 (p. 600, 602)",
       "note": "Tabel lengkap Ko-so-a-do di Appendix 5 (p. 600) dan Numerals & Counters di Appendix 6 (p. 602)."
     },
     { "targetId": "request-invite", "targetType": "grammar", "ref": "DBJG · kudasai (p. 209), mashō (p. 240)" },

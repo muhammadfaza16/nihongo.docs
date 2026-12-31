@@ -83,7 +83,7 @@
     {
       "targetId": "role-markers-n3",
       "targetType": "grammar",
-      "ref": "DIJG · p. 278, 280, 292, 501, App. 3 (p. 648)",
+      "ref": "DIJG · p. 278, 280, 292, 501, Appendix 3 (p. 648)",
       "note": "Ringkasan lengkap Compound Particles tersedia di Appendix 3 (p. 648)."
     },
     {
@@ -100,7 +100,7 @@
     {
       "targetId": "n3-suffixes-compounds",
       "targetType": "grammar",
-      "ref": "DIJG · App. 2 Compound Verbs (p. 626), App. 5 Affixes (p. 679)"
+      "ref": "DIJG · Appendix 2 Compound Verbs (p. 626), Appendix 5 Affixes (p. 679)"
     }
   ]
 }

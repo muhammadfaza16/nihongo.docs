@@ -9,11 +9,12 @@ import {
   MessageCircle,
   SlidersHorizontal,
   Table2,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { KANJI_COMPONENTS, type MergedDocsData } from '../content';
-import { stripRuby } from '../content/rubyParser';
+import { stripRuby, toReadingText } from '../content/rubyParser';
 import type {
   ActiveRoute,
   ContrastCheck,
@@ -25,7 +26,8 @@ import type {
   SourceBinding,
 } from '../content/schema';
 import { MICRO_TUNNELS } from '../core/tunnels';
-import { romajiToHiragana } from '../lib/romajiToKana';
+import { kanaToRomaji, romajiToHiragana } from '../lib/romajiToKana';
+import { isSpeechSupported, speakJapanese } from '../lib/speech';
 import { ConjugationLab } from './ConjugationLab';
 import { ExampleCard } from './ExampleCard';
 import type { PeekTarget } from './PeekDrawer';
@@ -268,6 +270,7 @@ export function OverviewView({
 export function GuideView({
   entry,
   furiganaMode,
+  showRomaji,
   note,
   onSaveNote,
   prev,
@@ -276,6 +279,7 @@ export function GuideView({
 }: {
   entry: GuideEntry;
   furiganaMode: FuriganaMode;
+  showRomaji: boolean;
   note: string;
   onSaveNote: (val: string) => void;
   prev?: PagerLink;
@@ -367,7 +371,7 @@ export function GuideView({
               );
             }
             if (block.type === 'conjugation-lab') {
-              return <ConjugationLab key={idx} />;
+              return <ConjugationLab key={idx} showRomaji={showRomaji} />;
             }
             return null;
           })}
@@ -519,9 +523,15 @@ export function GrammarView({
                 <div className="trap-pair jp">
                   <span className="trap-wrong">
                     ✗ <RubyText text={t.wrong} mode={furiganaMode} />
+                    {showRomaji && (
+                      <span className="trap-romaji">{kanaToRomaji(toReadingText(t.wrong))}</span>
+                    )}
                   </span>
                   <span className="trap-right">
                     ✓ <RubyText text={t.right} mode={furiganaMode} />
+                    {showRomaji && (
+                      <span className="trap-romaji">{kanaToRomaji(toReadingText(t.right))}</span>
+                    )}
                   </span>
                 </div>
                 <div className="trap-why">
@@ -642,9 +652,11 @@ export function GrammarView({
 function ContrastCheckSection({
   checks,
   furiganaMode,
+  showRomaji,
 }: {
   checks: ContrastCheck[];
   furiganaMode: FuriganaMode;
+  showRomaji: boolean;
 }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
 
@@ -664,6 +676,11 @@ function ContrastCheckSection({
               <div className="check-prompt jp">
                 <RubyText text={item.promptJp} mode={furiganaMode} />
               </div>
+              {showRomaji && (
+                <div className="example-romaji" style={{ marginTop: 2, marginBottom: 4 }}>
+                  {kanaToRomaji(toReadingText(item.promptJp))}
+                </div>
+              )}
               <div className="check-sub">{item.promptId}</div>
               <div className="check-options">
                 {item.options.map((opt, oi) => {
@@ -683,6 +700,11 @@ function ContrastCheckSection({
                       onClick={() => setPicked((prev) => ({ ...prev, [idx]: oi }))}
                     >
                       <RubyText text={opt} mode={furiganaMode} />
+                      {showRomaji && (
+                        <span className="kanji-reading-rom" style={{ marginLeft: 6 }}>
+                          ({kanaToRomaji(toReadingText(opt))})
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -835,6 +857,7 @@ export function PitfallView({
           key={`qc-${entry.id}`}
           checks={entry.quickChecks}
           furiganaMode={furiganaMode}
+          showRomaji={showRomaji}
         />
       )}
 
@@ -882,7 +905,7 @@ export function PitfallView({
 }
 
 /* ==================== SPOKEN VIEW ==================== */
-export function SpokenView({ data, furiganaMode, recallMode }: SharedViewProps) {
+export function SpokenView({ data, furiganaMode, showRomaji, recallMode }: SharedViewProps) {
   const [cat, setCat] = useState<'all' | 'contraction' | 'ending-particle' | 'omission'>('all');
   const rows = cat === 'all' ? data.spoken : data.spoken.filter((s) => s.category === cat);
 
@@ -938,9 +961,24 @@ export function SpokenView({ data, furiganaMode, recallMode }: SharedViewProps) 
                 <td data-label="Formal" className="jp" style={{ color: 'var(--text-secondary)' }}>{item.formal}</td>
                 <td data-label="Makna & Contoh">
                   <div style={{ marginBottom: 5 }}>{item.nuance}</div>
-                  <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)' }}>
+                  <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <RubyText text={item.exampleJp} mode={furiganaMode} />
+                    {isSpeechSupported() && (
+                      <button
+                        type="button"
+                        className="text-action"
+                        onClick={() => speakJapanese(item.exampleJp)}
+                        title="Dengarkan contoh (ja-JP)"
+                      >
+                        <Volume2 size={12} /> dengar
+                      </button>
+                    )}
                   </div>
+                  {showRomaji && (
+                    <div className="example-romaji" style={{ marginTop: 2 }}>
+                      {kanaToRomaji(toReadingText(item.exampleJp))}
+                    </div>
+                  )}
                   <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>
                     <RecallText key={`${item.id}-${recallMode}`} text={item.exampleId} recallMode={recallMode} />
                   </div>
@@ -959,10 +997,12 @@ export function SpokenView({ data, furiganaMode, recallMode }: SharedViewProps) 
 export function KanjiGraphView({
   data,
   initialChar,
+  showRomaji,
   recallMode,
 }: {
   data: MergedDocsData;
   initialChar?: string;
+  showRomaji: boolean;
   recallMode: boolean;
 }) {
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
@@ -1097,12 +1137,48 @@ export function KanjiGraphView({
         </p>
 
         <div className="meta-row">
-          <span className="meta-key">On</span>
-          <span className="meta-val jp">{active.onyomi.join(' · ') || '—'}</span>
+          <span className="meta-key">On (音)</span>
+          <div className="kanji-reading-list">
+            {active.onyomi.length > 0 ? (
+              active.onyomi.map((r) => (
+                <button
+                  key={`on-${r}`}
+                  type="button"
+                  className="kanji-reading-pill jp"
+                  onClick={() => speakJapanese(r.replace(/[.-]/g, ''), 0.9)}
+                  title={`Klik untuk dengar bacaan On "${r}"`}
+                >
+                  <Volume2 size={11} />
+                  <span>{r}</span>
+                  {showRomaji && <span className="kanji-reading-rom">{kanaToRomaji(r)}</span>}
+                </button>
+              ))
+            ) : (
+              <span className="meta-val">—</span>
+            )}
+          </div>
         </div>
         <div className="meta-row">
-          <span className="meta-key">Kun</span>
-          <span className="meta-val jp">{active.kunyomi.join(' · ') || '—'}</span>
+          <span className="meta-key">Kun (訓)</span>
+          <div className="kanji-reading-list">
+            {active.kunyomi.length > 0 ? (
+              active.kunyomi.map((r) => (
+                <button
+                  key={`kun-${r}`}
+                  type="button"
+                  className="kanji-reading-pill jp"
+                  onClick={() => speakJapanese(r.replace(/[.-]/g, ''), 0.9)}
+                  title={`Klik untuk dengar bacaan Kun "${r}"`}
+                >
+                  <Volume2 size={11} />
+                  <span>{r}</span>
+                  {showRomaji && <span className="kanji-reading-rom">{kanaToRomaji(r)}</span>}
+                </button>
+              ))
+            ) : (
+              <span className="meta-val">—</span>
+            )}
+          </div>
         </div>
         <div className="meta-row">
           <span className="meta-key">Komponen</span>
@@ -1141,9 +1217,24 @@ export function KanjiGraphView({
                     gap: 8,
                   }}
                 >
-                  <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {isSpeechSupported() && (
+                      <button
+                        type="button"
+                        className="text-action"
+                        style={{ padding: '2px 6px' }}
+                        onClick={() => speakJapanese(c.reading || c.word)}
+                        aria-label={`Dengar ${c.word}`}
+                        title={`Dengar ${c.word}`}
+                      >
+                        <Volume2 size={12} />
+                      </button>
+                    )}
                     <span className="jp" style={{ fontWeight: 700, fontSize: 14 }}>{c.word}</span>
-                    <span className="jp" style={{ fontSize: 11.5, color: 'var(--text-muted)', marginLeft: 6 }}>{c.reading}</span>
+                    <span className="jp" style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                      {c.reading}
+                      {showRomaji && ` · ${kanaToRomaji(c.reading)}`}
+                    </span>
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)', textAlign: 'right' }}>
                     <RecallText key={`${active.char}-${c.word}-${recallMode}`} text={c.meaning} recallMode={recallMode} />
@@ -1316,11 +1407,13 @@ export function KanjiGraphView({
 export function VocabView({
   data,
   furiganaMode,
+  showRomaji,
   recallMode,
   initialClusterId,
 }: {
   data: MergedDocsData;
   furiganaMode: FuriganaMode;
+  showRomaji: boolean;
   recallMode: boolean;
   initialClusterId?: string;
 }) {
@@ -1383,12 +1476,32 @@ export function VocabView({
                       </div>
                       <div className="jp" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                         {stripRuby(item.reading)}
+                        {showRomaji && (
+                          <span className="mono" style={{ marginLeft: 6 }}>
+                            · {kanaToRomaji(stripRuby(item.reading))}
+                          </span>
+                        )}
                       </div>
                     </td>
                     <td data-label="Contoh">
-                      <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)', lineHeight: 1.95 }}>
+                      <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)', lineHeight: 1.95, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                         <RubyText text={item.exampleJp} mode={furiganaMode} />
+                        {isSpeechSupported() && (
+                          <button
+                            type="button"
+                            className="text-action"
+                            onClick={() => speakJapanese(item.exampleJp)}
+                            title="Dengarkan contoh (ja-JP)"
+                          >
+                            <Volume2 size={12} /> dengar
+                          </button>
+                        )}
                       </div>
+                      {showRomaji && (
+                        <div className="example-romaji" style={{ marginTop: 2 }}>
+                          {kanaToRomaji(toReadingText(item.exampleJp))}
+                        </div>
+                      )}
                       <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>
                         <RecallText key={`${item.id}-e-${recallMode}`} text={item.exampleId} recallMode={recallMode} />
                       </div>

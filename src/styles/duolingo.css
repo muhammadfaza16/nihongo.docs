@@ -203,7 +203,8 @@ body {
 code {
   border-width: 2px;
   border-radius: 8px;
-  padding: 2px 7px;
+  padding: 3px 8px;
+  line-height: 1.35;
   font-weight: 600;
 }
 
@@ -251,7 +252,8 @@ ruby.docs-ruby rt {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 3px 10px;
+  line-height: 1.2;
   border-radius: 999px;
   background: var(--duo-blue-soft);
   color: var(--duo-blue-text);
@@ -282,8 +284,12 @@ ruby.docs-ruby rt {
 }
 
 .kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  line-height: 1.15;
   border: 2px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--bg);
   font-weight: 600;
 }
@@ -308,11 +314,17 @@ ruby.docs-ruby rt {
 }
 
 .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 28px;
+  line-height: 1.2;
   border-radius: 9px;
   border: 2px solid transparent;
   font-size: 12px;
   font-weight: 800;
-  padding: 4px 9px;
+  padding: 4px 10px;
   color: var(--text-muted);
 }
 
@@ -420,7 +432,8 @@ ruby.docs-ruby rt {
   background: var(--surface);
   font-weight: 800;
   font-size: 12px;
-  padding: 5px 0;
+  padding: 6px 4px;
+  line-height: 1.25;
   color: var(--text-muted);
 }
 
@@ -501,7 +514,8 @@ ruby.docs-ruby rt {
 .level-pill {
   border-radius: 999px;
   border-width: 2px;
-  padding: 2px 9px;
+  padding: 3px 10px;
+  line-height: 1.25;
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 900;
@@ -517,9 +531,32 @@ ruby.docs-ruby rt {
 .status-tag {
   border-radius: 999px;
   border-width: 2px;
-  padding: 2px 10px;
+  padding: 4px 11px;
+  line-height: 1.25;
   font-family: var(--font-sans);
   font-weight: 800;
+}
+
+.micro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  line-height: 1.25;
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.micro-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text);
 }
 
 /* ==================== HEADINGS & CONTENT ==================== */
@@ -618,7 +655,7 @@ ruby.docs-ruby rt {
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .tunnel-row {
@@ -673,7 +710,8 @@ ruby.docs-ruby rt {
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 11.5px;
-  padding: 2px 9px;
+  padding: 4px 11px;
+  line-height: 1.2;
   border-radius: 999px;
 }
 
@@ -694,7 +732,8 @@ ruby.docs-ruby rt {
   letter-spacing: 0.06em;
   background: var(--duo-blue);
   color: #ffffff;
-  padding: 2px 10px;
+  padding: 4px 11px;
+  line-height: 1.2;
   border-radius: 999px;
   margin-bottom: 10px;
 }
@@ -763,7 +802,7 @@ ruby.docs-ruby rt {
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .trap-row {
@@ -942,7 +981,8 @@ ruby.docs-ruby rt {
   border: 1.5px solid var(--duo-blue-border);
   color: var(--duo-blue-text);
   border-radius: 10px;
-  padding: 5px 10px;
+  padding: 7px 12px;
+  line-height: 1.4;
   font-weight: 800;
 }
 
@@ -1069,13 +1109,68 @@ ruby.docs-ruby rt {
   padding: 12px 15px;
 }
 
-/* Kana & Kanji Tiles — Tactile 3D Blocks */
+/* Kana & Kanji Tiles — Tactile 3D Blocks with Balanced Breathing Room */
+.kana-table {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kana-row {
+  border-bottom: 0;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.kana-header-row {
+  background: transparent;
+  border-bottom: 0;
+  margin-bottom: -2px;
+}
+
+.kana-col-head {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 4px 2px;
+}
+
+.kana-row-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 2px solid var(--border-subtle);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  color: var(--text-muted);
+}
+
 .kana-cell {
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: 13px;
   background: var(--surface);
+  padding: 10px 4px 9px;
+  gap: 3px;
   transition: transform 60ms ease;
+}
+
+.kana-cell.is-empty {
+  border-style: dashed;
+  border-color: var(--border-subtle);
+  border-bottom-width: 2px;
+  background: transparent;
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .kana-cell:hover {
@@ -1090,7 +1185,13 @@ ruby.docs-ruby rt {
 
 .kana-cell.is-irregular {
   border-color: var(--duo-gold-border);
+  border-bottom-color: var(--duo-gold);
   background: var(--duo-gold-soft);
+}
+
+.kanji-grid {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
 }
 
 .kanji-tile {
@@ -1098,6 +1199,8 @@ ruby.docs-ruby rt {
   border-bottom-width: 4px;
   border-radius: 14px;
   background: var(--surface);
+  padding: 11px 6px 9px;
+  gap: 4px;
   transition: transform 60ms ease;
 }
 
@@ -1158,6 +1261,8 @@ ruby.docs-ruby rt {
 }
 
 .reading-ref-chip {
+  padding: 5px 11px;
+  line-height: 1.3;
   border: 2px solid var(--duo-purple-border);
   border-bottom-width: 3px;
   border-radius: 10px;
@@ -1177,7 +1282,8 @@ ruby.docs-ruby rt {
   border-radius: 10px;
   background: var(--bg-subtle);
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 5px 11px;
+  line-height: 1.3;
 }
 
 .gloss-chip:hover,
@@ -1202,6 +1308,8 @@ ruby.docs-ruby rt {
 }
 
 .recall-pill {
+  padding: 4px 11px;
+  line-height: 1.35;
   border: 2px dashed var(--duo-gold);
   border-radius: 10px;
   background: var(--duo-gold-soft);
@@ -1275,6 +1383,15 @@ ruby.docs-ruby rt {
 .toc-link:hover {
   background: var(--bg-subtle);
   color: var(--duo-blue-text);
+}
+
+.slot-line {
+  opacity: 0.76;
+  font-size: 11.5px;
+}
+
+.slot-line:hover {
+  opacity: 1;
 }
 
 /* Link Cards */
@@ -1438,9 +1555,20 @@ ruby.docs-ruby rt {
 .duo-unit-card {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 14px;
   text-align: left;
   width: 100%;
+}
+
+.duo-unit-card .tunnel-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.duo-unit-card .tunnel-row-meta {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .duo-unit-num {
@@ -1701,8 +1829,24 @@ ruby.docs-ruby rt {
 .kanji-rad-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 18px;
+}
+
+.pill-bar {
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.reading-refs,
+.gloss-row {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.check-options {
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .kanji-load-more {
@@ -1727,7 +1871,8 @@ ruby.docs-ruby rt {
 .kanji-comp-btn {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 4px 10px;
+  line-height: 1.25;
   border: 2px solid var(--duo-blue-border);
   border-radius: 9px;
   background: var(--duo-blue-soft);
@@ -1912,7 +2057,43 @@ ruby.docs-ruby rt {
   }
 
   .docs-main {
-    padding: 16px 14px 68px;
+    padding: 18px 16px 64px;
+  }
+
+  .doc-header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-block {
+    margin-bottom: 26px;
+  }
+
+  .section-heading {
+    margin-bottom: 12px;
+  }
+
+  .overview-grid {
+    gap: 20px;
+  }
+
+  /* Kana letter cells: balanced 7px breathing room between 3D tiles */
+  .kana-table {
+    gap: 7px;
+  }
+
+  .kana-row {
+    gap: 7px;
+  }
+
+  .kana-cell {
+    padding: 9px 3px 8px;
+    border-radius: 11px;
+  }
+
+  .kana-row-label {
+    border-radius: 9px;
+    font-size: 11px;
   }
 
   /* Hero Banner */
@@ -2051,7 +2232,12 @@ ruby.docs-ruby rt {
 
   .kanji-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 7px;
+    gap: 9px;
+  }
+
+  .kanji-tile {
+    padding: 10px 4px 8px;
+    gap: 4px;
   }
 
   /* PeekDrawer as clean full-width bottom sheet */
@@ -2136,7 +2322,7 @@ ruby.docs-ruby rt {
   }
 }
 
-/* 5. Ultra-narrow phones (320px–380px): keep topbar crisp & uncrowded */
+/* 5. Ultra-narrow phones (320px–380px): keep topbar & letter cells balanced */
 @media (max-width: 380px) {
   .brand-scope,
   .mobile-strip-romaji {
@@ -2144,7 +2330,16 @@ ruby.docs-ruby rt {
   }
 
   .docs-main {
-    padding: 14px 12px 64px;
+    padding: 16px 12px 60px;
+  }
+
+  .kana-table,
+  .kana-row {
+    gap: 5px;
+  }
+
+  .kanji-grid {
+    gap: 7px;
   }
 
   .topbar-mobile-strip {
@@ -2161,4 +2356,55 @@ ruby.docs-ruby rt {
     padding: 4px 7px;
     font-size: 10.5px;
   }
+}
+
+
+/* Clickable Kanji On/Kun Reading Pills & Inline Trap Romaji */
+.kanji-reading-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.kanji-reading-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  line-height: 1.25;
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kanji-reading-pill:hover {
+  border-color: var(--duo-blue);
+  background: var(--duo-blue-soft);
+  color: var(--duo-blue-text);
+}
+
+.kanji-reading-pill:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.kanji-reading-rom {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.trap-romaji {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.85;
 }

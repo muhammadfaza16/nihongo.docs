@@ -8,6 +8,7 @@ import {
   type KanaRow,
 } from '../content/kana';
 import type { ActiveRoute } from '../content/schema';
+import { speakJapanese } from '../lib/speech';
 import { DocPager, PersonalNote, type PagerLink } from './StudyTools';
 
 type KanaDisplay = 'hiragana' | 'katakana' | 'both';
@@ -60,8 +61,10 @@ function KanaGridTable({
                 cell={cell}
                 display={display}
                 showReading={showReading}
-                interactive={recallMode}
-                onClick={recallMode ? () => onTogglePeek(cellKey) : undefined}
+                onClick={() => {
+                  speakJapanese(cell.h, 0.9);
+                  if (recallMode) onTogglePeek(cellKey);
+                }}
               />
             );
           })}
@@ -75,14 +78,12 @@ function KanaCellButton({
   cell,
   display,
   showReading,
-  interactive,
   onClick,
 }: {
   cell: KanaCell;
   display: KanaDisplay;
   showReading: boolean;
-  interactive: boolean;
-  onClick?: () => void;
+  onClick: () => void;
 }) {
   const glyphNode =
     display === 'hiragana' ? (
@@ -97,27 +98,18 @@ function KanaCellButton({
       </span>
     );
 
-  if (interactive) {
-    return (
-      <button
-        type="button"
-        className={`kana-cell is-interactive${cell.irregular ? ' is-irregular' : ''}`}
-        onClick={onClick}
-        title="Klik untuk melihat bunyi"
-      >
-        {glyphNode}
-        <span className={`kana-romaji${showReading ? '' : ' is-hidden'}`}>
-          {showReading ? cell.r : '·'}
-        </span>
-      </button>
-    );
-  }
-
   return (
-    <div className={`kana-cell${cell.irregular ? ' is-irregular' : ''}`}>
+    <button
+      type="button"
+      className={`kana-cell is-interactive${cell.irregular ? ' is-irregular' : ''}`}
+      onClick={onClick}
+      title={`Klik untuk dengar bunyi "${cell.h}" (${cell.r})`}
+    >
       {glyphNode}
-      <span className="kana-romaji">{cell.r}</span>
-    </div>
+      <span className={`kana-romaji${showReading ? '' : ' is-hidden'}`}>
+        {showReading ? cell.r : '·'}
+      </span>
+    </button>
   );
 }
 

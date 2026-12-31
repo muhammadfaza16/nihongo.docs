@@ -394,6 +394,7 @@ export default function App() {
       <GuideView
         entry={entry}
         furiganaMode={furiganaMode}
+        showRomaji={showRomaji}
         note={notes[noteKey] ?? ''}
         onSaveNote={(val) => saveNote(noteKey, val)}
         prev={activeTunnel ? tunnelPrev : defaultPrev}
@@ -514,7 +515,14 @@ export default function App() {
       { slotId: 'dijg', ref: 'DIJG · [46] Conversational Strategies', status: 'active' as const },
     ];
   } else if (route.section === 'kanji') {
-    mainNode = <KanjiGraphView data={data} initialChar={route.char} recallMode={recallMode} />;
+    mainNode = (
+      <KanjiGraphView
+        data={data}
+        initialChar={route.char}
+        showRomaji={showRomaji}
+        recallMode={recallMode}
+      />
+    );
     metaLevel = 'N5–N3';
     metaBindings = [
       { slotId: 'kanjidic-open', status: 'active' as const },
@@ -525,6 +533,7 @@ export default function App() {
       <VocabView
         data={data}
         furiganaMode={furiganaMode}
+        showRomaji={showRomaji}
         recallMode={recallMode}
         initialClusterId={route.clusterId}
       />
