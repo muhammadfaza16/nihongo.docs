@@ -1,0 +1,85 @@
+import type { VocabCluster } from './schema';
+
+/**
+ * Real-life Japanese survival vocabulary (JFT-Basic A2 & Workplace Core):
+ * Shopping/Banking/Post, Apartment/Utilities/Disasters, Clinic/Pharmacy, and Company/Contracts.
+ */
+export const VOCAB_JAPAN_LIFE: VocabCluster[] = [
+  {
+    id: 'wp-shopping-bank-post',
+    title: 'Belanja, Bank, ATM & Paket (JFT-Basic)',
+    description: 'Istilah transaksi kasir, rekening bank, mesin ATM, dan pengiriman barang (kurir/pos) di Jepang.',
+    levelScope: 'N5–N4',
+    domain: 'workplace',
+    sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
+    items: [
+      { id: 'vsp-01', wordJp: '値段[ねだん|N4] / 無料[むりょう|N3] ↔ 有料[ゆうりょう|N3]', reading: 'ねだん / むりょう ↔ ゆうりょう', meaningId: 'harga / gratis ↔ berbayar', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: 'レジ袋[ぶくろ|N4]は 1枚[いちまい|N5] 3円[さんえん|N5]で 有料[ゆうりょう|N3]に なっています。', exampleId: 'Kantong plastik kasir berbayar seharga 3 yen per lembar.' },
+      { id: 'vsp-02', wordJp: '割引[わりびき|N3] / 半額[はんがく|N3]', reading: 'わりびき / はんがく', meaningId: 'diskon potongan harga / setengah harga (50% off)', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '夜[よる|N5] 8時[はちじ|N5] 過[す|N4]ぎに スーパーの お弁当[べんとう|N4]が 半額[はんがく|N3]に なります。', exampleId: 'Lewat jam 8 malam, bento supermarket turun menjadi setengah harga.' },
+      { id: 'vsp-03', wordJp: '税込[ぜいこ|N3]み ↔ 税抜[ぜいぬ|N3]き', reading: 'ぜいこみ ↔ ぜいぬき', meaningId: 'harga sudah termasuk pajak ↔ harga belum termasuk pajak', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '値札[ねふだ|N3]の 大[おお|N5]きい 数字[すうじ|N3]が 税抜[ぜいぬ|N3]きか 税込[ぜいこ|N3]みか 確[たし|N4]かめます。', exampleId: 'Memastikan apakah angka besar di label harga sudah termasuk pajak atau belum.' },
+      { id: 'vsp-04', wordJp: '現金[げんきん|N3] / チャージする', reading: 'げんきん / ちゃーじする', meaningId: 'uang tunai / mengisi saldo (kartu IC kereta・e-money)', pos: 'n / v-suru', level: 'N4', pareto: 'core', exampleJp: '駅[えき|N5]の 券売機[けんばいき|N3]で ICカードに 2,000円[にせんえん|N5] チャージしました。', exampleId: 'Saya mengisi saldo 2.000 yen ke kartu IC di mesin tiket stasiun.' },
+      { id: 'vsp-05', wordJp: '売[う|N4]り切[き|N5]れ / 試着[しちゃく|N3]する', reading: 'うりきれ / しちゃくする', meaningId: 'habis terjual (sold out) / mencoba pakaian di kamar pas', pos: 'n / v-suru', level: 'N4', pareto: 'high-yield', exampleJp: 'すみません、この 作業着[さぎょうぎ|N3]を 試着[しちゃく|N3]しても いいですか。', exampleId: 'Permisi, bolehkah saya mencoba memakai baju kerja ini?' },
+      { id: 'vsp-06', wordJp: '暗証番号[あんしょうばんごう|N3] / キャッシュカード', reading: 'あんしょうばんごう / きゃっしゅかーど', meaningId: 'nomor PIN / kartu ATM bank', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '暗証番号[あんしょうばんごう|N3]を 3回[さんかい|N4] 間違[まちが|N4]えると カードが 使[つか|N5]えなくなります。', exampleId: 'Kalau salah memasukkan PIN 3 kali, kartunya menjadi tidak bisa dipakai.' },
+      { id: 'vsp-07', wordJp: '引[ひ|N4]き出[だ|N5]す ↔ 預[あず|N3]ける', reading: 'ひきだす ↔ あずける', meaningId: 'menarik uang dari ATM ↔ menyetor・menitipkan uang/barang', pos: 'v-godan / v-ichidan', level: 'N4', pareto: 'core', exampleJp: 'ATMで お金[かね|N5]を 引[ひ|N4]き出[だ|N5]すのに 手数料[てすうりょう|N3]が かかりました。', exampleId: 'Menarik uang di ATM dikenai biaya administrasi.' },
+      { id: 'vsp-08', wordJp: '両替[りょうがえ|N3]する / 手数料[てすうりょう|N3]', reading: 'りょうがえする / てすうりょう', meaningId: 'menukar mata uang (atau menukar uang receh) / biaya admin transaksi', pos: 'v-suru / n', level: 'N4', pareto: 'high-yield', exampleJp: '空港[くうこう|N4]で ルピアを 日本円[にほんえん|N5]に 両替[りょうがえ|N3]しました。', exampleId: 'Saya menukar Rupiah ke Yen Jepang di bandara.' },
+      { id: 'vsp-09', wordJp: '宅配便[たくはいびん|N3] / 不在票[ふざいひょう|N3] / 再配達[さいはいたつ|N3]', reading: 'たくはいびん / ふざいひょう / さいはいたつ', meaningId: 'kurir paket ekspedisi / slip pemberitahuan gagal antar (saat tidak di rumah) / pengantaran ulang', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: 'ポストに 不在票[ふざいひょう|N3]が 入[はい|N5]っていたので、夜[よる|N5]の 再配達[さいはいたつ|N3]を 申[もう|N4]し込[こ|N3]みました。', exampleId: 'Karena ada slip paket gagal antar di kotak surat, saya mengajukan pengantaran ulang malam hari.' },
+      { id: 'vsp-10', wordJp: '宛先[あてさき|N3] / 郵便番号[ゆうびんばんごう|N3] / 印鑑[いんかん|N3]', reading: 'あてさき / ゆうびんばんごう / いんかん', meaningId: 'alamat & nama penerima / kode pos / stempel nama (hanko)', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '契約書[けいやくしょ|N3]に 名前[なまえ|N5]を 書[か|N5]いて 印鑑[いんかん|N3]を 押[お|N4]します。', exampleId: 'Menulis nama pada dokumen kontrak lalu membubuhkan stempel hanko.' },
+    ],
+  },
+  {
+    id: 'wp-apartment-utilities-disaster',
+    title: 'Apartemen, Tagihan Utilitas & Bencana',
+    description: 'Kosakata sewa tempat tinggal, listrik-air-gas, aturan tetangga, dan peringatan bencana Jepang.',
+    levelScope: 'N4–N3',
+    domain: 'workplace',
+    sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
+    items: [
+      { id: 'vau-01', wordJp: '寮[りょう|N4] / 一人暮[ひとりぐ|N4]らし / 大家[おおや|N3]さん', reading: 'りょう / ひとりぐらし / おおやさん', meaningId: 'asrama perusahaan / tinggal mandiri sendirian / pemilik kos・apartemen', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '会社[かいしゃ|N5]の 寮[りょう|N4]から 出[で|N5]て 一人暮[ひとりぐ|N4]らしを 始[はじ|N4]めました。', exampleId: 'Saya keluar dari asrama perusahaan dan mulai tinggal mandiri.' },
+      { id: 'vau-02', wordJp: '敷金[しききん|N3] / 礼金[れいきん|N3] / 管理費[かんりひ|N3]', reading: 'しききん / れいきん / かんりひ', meaningId: 'uang jaminan deposit sewa / uang tanda terima kasih awal / biaya perawatan gedung bulanan', pos: 'noun', level: 'N3', pareto: 'high-yield', exampleJp: 'この アパートは 礼金[れいきん|N3]が 0円[ぜろえん|N5]なので 初期費用[しょきひよう|N3]が 安[やす|N5]いです。', exampleId: 'Apartemen ini biaya awalnya murah karena uang reikin-nya 0 yen.' },
+      { id: 'vau-03', wordJp: '水道[すいどう|N4] / ガス / 光熱費[こうねつひ|N3]', reading: 'すいどう / がす / こうねつひ', meaningId: 'saluran air PAM / gas / biaya tagihan listrik-gas-air', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: 'エアコンを つけっぱなしに すると 光熱費[こうねつひ|N3]が 高[たか|N5]くなります。', exampleId: 'Kalau membiarkan AC menyala terus, tagihan utilitas jadi mahal.' },
+      { id: 'vau-04', wordJp: '停電[ていでん|N3] / 断水[だんすい|N3] / ガス漏[も|N3]れ', reading: 'ていでん / だんすい / がすもれ', meaningId: 'mati lampu / air PAM mati sementara / kebocoran gas', pos: 'n / v-suru', level: 'N3', pareto: 'core', exampleJp: '工事[こうじ|N4]のため、明日[あした|N5]の 午後[ごご|N5]は 2時間[にじかん|N5] 断水[だんすい|N3]します。', exampleId: 'Karena ada perbaikan pipa, besok siang aliran air dihentikan selama 2 jam.' },
+      { id: 'vau-05', wordJp: '騒音[そうおん|N3] / 禁煙[きんえん|N3]', reading: 'そうおん / きんえん', meaningId: 'suara bising yang mengganggu tetangga / dilarang merokok (bebas asap rokok)', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '壁[かべ|N4]が 薄[うす|N4]いので 夜中[よなか|N4]の 騒音[そうおん|N3]に 気[き|N5]をつけます。', exampleId: 'Karena dindingnya tipis, saya berhati-hati soal kebisingan tengah malam.' },
+      { id: 'vau-06', wordJp: '燃[も|N4]えないゴミ / 粗大[そだい|N3]ゴミ / 収集日[しゅうしゅうび|N3]', reading: 'もえないごみ / そだいごみ / しゅうしゅうび', meaningId: 'sampah tak dapat dibakar (logam/kaca) / sampah perabot besar / hari pengangkutan sampah', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '壊[こわ|N4]れた 自転車[じてんしゃ|N5]を 粗大[そだい|N3]ゴミとして 出[だ|N5]すには シールが 要[い|N4]ります。', exampleId: 'Untuk membuang sepeda rusak sebagai sampah besar, diperlukan stiker khusus berbayar.' },
+      { id: 'vau-07', wordJp: '地震[じしん|N4] / 津波[つなみ|N3] / 警報[けいほう|N3]', reading: 'じしん / つなみ / けいほう', meaningId: 'gempa bumi / tsunami / peringatan bahaya resmi (alarm cuaca/bencana)', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '大[おお|N5]きい 地震[じしん|N4]が 起[お|N5]きたら、まず 机[つくえ|N5]の 下[した|N5]で 頭[あたま|N5]を 守[まも|N3]ります。', exampleId: 'Jika terjadi gempa besar, pertama-tama lindungi kepala di kolong meja.' },
+      { id: 'vau-08', wordJp: '救急車[きゅうきゅうしゃ|N3] (119番) / 警察[けいさつ|N4] (110番)', reading: 'きゅうきゅうしゃ / けいさつ', meaningId: 'ambulans (telepon 119 — juga pemadam kebakaran!) / polisi (telepon 110)', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: '意識[いしき|N3]が ない 人[ひと|N5]が いたら、すぐ 119番[ひゃくじゅうきゅうばん|N5]で 救急車[きゅうきゅうしゃ|N3]を 呼[よ|N5]びます。', exampleId: 'Jika ada orang tak sadarkan diri, segera panggil ambulans lewat nomor 119.' },
+    ],
+  },
+  {
+    id: 'wp-clinic-pharmacy-detail',
+    title: 'Rumah Sakit, Poli Klinik & Obat-obatan',
+    description: 'Kosakata wajib saat berobat sendiri di Jepang: memilih poli dokter, mengisi formulir gejala, dan jenis obat.',
+    levelScope: 'N4–N3',
+    domain: 'workplace',
+    sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
+    items: [
+      { id: 'vcp-01', wordJp: '内科[ないか|N3] / 外科[げか|N3] / 歯科[しか|N3] / 眼科[がんか|N3]', reading: 'ないか / げか / しか / がんか', meaningId: 'poli penyakit dalam (demam/flu/perut) / poli bedah・luka / dokter gigi / dokter mata', pos: 'noun', level: 'N3', pareto: 'core', note: 'Kulit/ruam = 皮膚科 (ひふか) · THT = 耳鼻科 (じびか)', exampleJp: 'お腹[なか|N5]が 痛[いた|N4]くて 熱[ねつ|N4]も あるので 内科[ないか|N3]を 受診[じゅしん|N3]しました。', exampleId: 'Karena sakit perut dan demam, saya periksa ke klinik penyakit dalam.' },
+      { id: 'vcp-02', wordJp: '健康保険証[けんこうほけんしょう|N3] / 問診票[もんしんひょう|N3]', reading: 'けんこうほけんしょう / もんしんひょう', meaningId: 'kartu asuransi kesehatan (bayar cuma 30%!) / lembar kuesioner keluhan pasien baru', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '受付[うけつけ|N4]に 健康保険証[けんこうほけんしょう|N3]を 出[だ|N5]して 問診票[もんしんひょう|N3]を 記入[きにゅう|N3]します。', exampleId: 'Serahkan kartu asuransi di resepsionis lalu isi lembar kuesioner gejala.' },
+      { id: 'vcp-03', wordJp: '症状[しょうじょう|N3] / 具合[ぐあい|N4]が悪[わる|N5]い', reading: 'しょうじょう / ぐあいがわるい', meaningId: 'gejala penyakit / tidak enak badan (juga untuk mesin kurang beres)', pos: 'n / phrase', level: 'N4', pareto: 'core', exampleJp: 'いつから その 症状[しょうじょう|N3]が ありますか。', exampleId: 'Sejak kapan gejala tersebut muncul?' },
+      { id: 'vcp-04', wordJp: '熱[ねつ|N4]を測[はか|N3]る / 体温計[たいおんけい|N3]', reading: 'ねつをはかる / たいおんけい', meaningId: 'mengukur suhu demam / termometer badan', pos: 'phrase / n', level: 'N4', pareto: 'core', exampleJp: '体温計[たいおんけい|N3]で 熱[ねつ|N4]を 測[はか|N3]ったら 37度[ど|N4]8分[ぶ|N4] ありました。', exampleId: 'Begitu mengukur demam dengan termometer, suhunya 37,8 derajat.' },
+      { id: 'vcp-05', wordJp: '頭痛[ずつう|N3] / 腹痛[ふくつう|N3] / 下痢[げり|N3]', reading: 'ずつう / ふくつう / げり', meaningId: 'sakit kepala / sakit perut / diare', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '冷[つめ|N5]たい ものを 飲[の|N5]みすぎて 下痢[げり|N3]に なってしまいました。', exampleId: 'Gara-gara kebanyakan minum yang dingin, saya terkena diare.' },
+      { id: 'vcp-06', wordJp: '鼻水[はなみず|N3] / くしゃみ / 花粉症[かふんしょう|N3]', reading: 'はなみず / くしゃみ / かふんしょう', meaningId: 'ingus・pilek / bersin / alergi serbuk sari musim semi Jepang', pos: 'noun', level: 'N3', pareto: 'high-yield', exampleJp: '春[はる|N5]に なると 花粉症[かふんしょう|N3]で くしゃみと 鼻水[はなみず|N3]が 止[と|N5]まりません。', exampleId: 'Begitu masuk musim semi, bersin dan pilek tak berhenti karena alergi serbuk bunga.' },
+      { id: 'vcp-07', wordJp: '血[ち|N4]が出[で|N5]る / 骨折[こっせつ|N3]する / 腫[は|N3]れる', reading: 'ちがでる / こっせつする / はれる', meaningId: 'berdarah / patah tulang / membengkak', pos: 'phrase / verb', level: 'N3', pareto: 'core', exampleJp: '転[ころ|N4]んで 足首[あしくび|N3]が 赤[あか|N5]く 腫[は|N3]れてしまいました。', exampleId: 'Saya terjatuh hingga pergelangan kaki membengkak merah.' },
+      { id: 'vcp-08', wordJp: '処方箋[しょほうせん|N3] / 薬局[やっきょく|N3]', reading: 'しょほうせん / やっきょく', meaningId: 'resep obat dari dokter / apotek penebusan obat', pos: 'noun', level: 'N3', pareto: 'core', note: 'Di Jepang klinik hanya memberi 処方箋; obat ditebus di 薬局 di luar klinik!', exampleJp: '病院[びょういん|N5]で もらった 処方箋[しょほうせん|N3]を 隣[となり|N5]の 薬局[やっきょく|N3]へ 持[も|N5]っていきます。', exampleId: 'Membawa resep dari rumah sakit ke apotek di sebelahnya.' },
+      { id: 'vcp-09', wordJp: '飲[の|N5]み薬[ぐすり|N5] / 塗[ぬ|N4]り薬[ぐすり|N5] / 目薬[めぐすり|N3] / 湿布[しっぷ|N3]', reading: 'のみぐすり / ぬりぐすり / めぐすり / しっぷ', meaningId: 'obat minum / salep oles / obat tetes mata / koyo tempel pereda nyeri otot', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '腰[こし|N3]が 痛[いた|N4]い ところに 湿布[しっぷ|N3]を 貼[は|N4]って 寝[ね|N5]ます。', exampleId: 'Menempelkan koyo di bagian pinggang yang nyeri lalu tidur.' },
+      { id: 'vcp-10', wordJp: '薬[くすり|N5]が効[き|N3]く / お大事[だいじ|N4]に', reading: 'くすりがきく / おだいじに', meaningId: 'obatnya manjur bekerja / "Semoga lekas sembuh" (ucapan wajib ke orang sakit)', pos: 'phrase', level: 'N4', pareto: 'core', exampleJp: '痛[いた|N4]み止[ど|N5]めの 薬[くすり|N5]が 効[き|N3]いて だいぶ 楽[らく|N3]に なりました。', exampleId: 'Obat pereda nyerinya manjur sehingga badan terasa jauh lebih ringan.' },
+    ],
+  },
+  {
+    id: 'wp-company-contract-career',
+    title: 'Perusahaan, Kontrak Kerja, Pajak & Rekruitmen',
+    description: 'Istilah jabatan perusahaan Jepang, lamaran/CV, isi kontrak kerja (雇用契約書), tunjangan, dan asuransi sosial.',
+    levelScope: 'N4–N3',
+    domain: 'workplace',
+    sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
+    items: [
+      { id: 'vcc-01', wordJp: '本社[ほんしゃ|N3] / 支店[してん|N4] / 現場[げんば|N3] / 事務所[じむしょ|N4]', reading: 'ほんしゃ / してん / げんば / じむしょ', meaningId: 'kantor pusat / kantor・toko cabang / lokasi kerja lapangan / ruang kantor administrasi', pos: 'noun', level: 'N4', pareto: 'core', exampleJp: 'ヘルメットを 事務所[じむしょ|N4]で 受[う|N4]け取[と|N5]ってから 現場[げんば|N3]に 入[はい|N5]ります。', exampleId: 'Ambil helm di ruang kantor dulu sebelum masuk ke area lapangan.' },
+      { id: 'vcc-02', wordJp: '社長[しゃちょう|N4] / 部長[ぶちょう|N4] / 課長[かちょう|N4] / 主任[しゅにん|N3]', reading: 'しゃちょう / ぶちょう / かちょう / しゅにん', meaningId: 'direktur utama / kepala divisi / manajer seksi / supervisor lapangan (Shunin)', pos: 'noun', level: 'N4', pareto: 'core', note: 'Panggil langsung dengan jabatan atau Nama + Jabatan (佐藤主任), jangan *社長さん!', exampleJp: 'まず 直属[ちょくぞく|N3]の 主任[しゅにん|N3]に 報告[ほうこく|N3]するのが ルールです。', exampleId: 'Aturannya adalah melapor lebih dulu ke supervisor langsung (Shunin).' },
+      { id: 'vcc-03', wordJp: '正社員[せいしゃいん|N3] / 特定技能[とくていぎのう|N3] / アルバイト', reading: 'せいしゃいん / とくていぎのう / あるばいと', meaningId: 'karyawan tetap / pekerja berketerampilan spesifik (SSW) / pekerja paruh waktu', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '特定技能[とくていぎのう|N3]1号[いちごう|N3]として 食品工場[しょくひんこうじょう|N3]で 働[はたら|N4]いています。', exampleId: 'Saya bekerja di pabrik makanan dengan status Tokutei Ginou 1.' },
+      { id: 'vcc-04', wordJp: '履歴書[りれきしょ|N3] / 面接[めんせつ|N3] / 採用[さいよう|N3]・内定[ないてい|N3]', reading: 'りれきしょ / めんせつ / さいよう・ないてい', meaningId: 'CV lamaran standar Jepang / wawancara kerja / diterima kerja・surat tawaran lolos (naitei)', pos: 'noun / v-suru', level: 'N3', pareto: 'core', exampleJp: '履歴書[りれきしょ|N3]を 送[おく|N4]って 2回[にかい|N4] 面接[めんせつ|N3]を 受[う|N4]け、無事[ぶじ|N3]に 内定[ないてい|N3]を もらいました。', exampleId: 'Setelah mengirim CV dan ikut wawancara 2 kali, saya berhasil mendapat tawaran kerja.' },
+      { id: 'vcc-05', wordJp: '雇用契約書[こようけいやくしょ|N3] / 勤務時間[きんむじかん|N3]', reading: 'こようけいやくしょ / きんむじかん', meaningId: 'surat perjanjian kontrak kerja / jam kerja resmi', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: 'サインする 前[まえ|N5]に 雇用契約書[こようけいやくしょ|N3]の 給料[きゅうりょう|N3]と 休日[きゅうじつ|N3]を よく 読[よ|N5]みます。', exampleId: 'Sebelum menandatangani, baca baik-baik gaji dan hari libur di kontrak kerja.' },
+      { id: 'vcc-06', wordJp: '時給[じきゅう|N3] / 月給[げっきゅう|N3] / 昇給[しょうきゅう|N3] / 賞与[しょうよ|N3]', reading: 'じきゅう / げっきゅう / しょうきゅう / しょうよ', meaningId: 'upah per jam / gaji bulanan / kenaikan gaji / bonus tahunan (ボーナス)', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: 'N3に 合格[ごうかく|N3]すると 毎月[まいつき|N5] 資格手当[しかくてあて|N3]が ついて 昇給[しょうきゅう|N3]します。', exampleId: 'Kalau lulus JLPT N3, tiap bulan dapat tunjangan sertifikat dan naik gaji.' },
+      { id: 'vcc-07', wordJp: '交通費[こうつうひ|N3] / 住宅手当[じゅうたくてあて|N3] / 深夜手当[しんやてあて|N3]', reading: 'こうつうひ / じゅうたくてあて / しんやてあて', meaningId: 'uang pengganti transport / tunjangan tempat tinggal / tunjangan kerja larut malam (>22:00)', pos: 'noun', level: 'N3', pareto: 'high-yield', exampleJp: '交通費[こうつうひ|N3]は 毎月[まいつき|N5] 会社[かいしゃ|N5]から 全額[ぜんがく|N3] 支給[しきゅう|N3]されます。', exampleId: 'Biaya transportasi tiap bulan dibayarkan penuh oleh perusahaan.' },
+      { id: 'vcc-08', wordJp: '税金[ぜいきん|N3] / 厚生年金[こうせいねんきん|N3] / 雇用保険[こようほけん|N3]', reading: 'ぜいきん / こうせいねんきん / こようほけん', meaningId: 'pajak (penghasilan & penduduk) / dana pensiun karyawan (bisa klaim Lump-sum saat pulang!) / asuransi ketenagakerjaan', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '帰国[きこく|N3]した あと、払[はら|N4]った 厚生年金[こうせいねんきん|N3]の 一部[いちぶ|N3]が 戻[もど|N3]ってきます。', exampleId: 'Setelah pulang ke tanah air, sebagian dana pensiun yang dibayarkan bisa dicairkan kembali.' },
+      { id: 'vcc-09', wordJp: '朝礼[ちょうれい|N3] / 打[う|N4]ち合[あ|N4]わせ / 身[み|N4]だしなみ', reading: 'ちょうれい / うちあわせ / みだしなみ', meaningId: 'apel briefing pagi / rapat koordinasi singkat / kerapian penampilan & seragam kerja', pos: 'noun', level: 'N3', pareto: 'core', exampleJp: '朝礼[ちょうれい|N3]の 前[まえ|N5]に 爪[つめ|N3]や 制服[せいふく|N3]などの 身[み|N4]だしなみを チェックします。', exampleId: 'Sebelum briefing pagi, kami mengecek kerapian diri seperti kuku dan seragam.' },
+    ],
+  },
+];

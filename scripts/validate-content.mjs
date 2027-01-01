@@ -168,15 +168,28 @@ for (const m of tunnelsSrc.matchAll(/section:\s*'([^']+)'(?:,\s*id:\s*'([^']+)')
 }
 
 // 6. Validate vocab uniqueness & kanjiOpenData quality gates
-const vocabFiles = ['vocab.ts', 'vocabFoundation.ts', 'vocabWorkplace.ts', 'vocabSectors.ts'];
+const vocabFiles = [
+  'vocab.ts',
+  'vocabFoundation.ts',
+  'vocabMnnCore1.ts',
+  'vocabMnnCore2.ts',
+  'vocabLexiconN5.ts',
+  'vocabLexiconN4.ts',
+  'vocabWorkplace.ts',
+  'vocabJapanLife.ts',
+  'vocabSectors.ts',
+  'vocabSswN3Core.ts',
+  'vocabLexiconN3.ts',
+];
 const vocabIds = new Set();
 let vocabCount = 0;
 for (const vf of vocabFiles) {
   const s = fs.readFileSync(path.join(contentDir, vf), 'utf8');
-  for (const m of s.matchAll(/^ {6,8}id:\s*'([^']+)'/gm)) {
+  for (const m of s.matchAll(/(?:id:\s*'((?:vc|vf|va|v4|vw|vk|vl|vs|vtc|vpf|vhd|vfc|vtw|vm1|vm2|vqa|vsp|vau|vcp|vcc|vso|vna|vnd)-[a-z0-9-]+)'|\['(ln[345]-\d{3})',)/g)) {
+    const vid = m[1] || m[2];
     vocabCount++;
-    if (vocabIds.has(m[1])) errors.push(`[${vf}] Duplicate vocab ID: ${m[1]}`);
-    vocabIds.add(m[1]);
+    if (vocabIds.has(vid)) errors.push(`[${vf}] Duplicate vocab ID: ${vid}`);
+    vocabIds.add(vid);
   }
 }
 

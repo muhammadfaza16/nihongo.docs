@@ -1,9 +1,32 @@
 import { Check, Copy, Eye, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { stripRuby } from '../content/rubyParser';
-import type { ExampleSentence, FuriganaMode } from '../content/schema';
+import type { ExampleSentence, FuriganaMode, Register } from '../content/schema';
 import { isSpeechSupported, speakJapanese } from '../lib/speech';
 import { RubyText } from './RubyText';
+
+const REGISTER_META: Record<Register, { label: string; hint: string }> = {
+  plain: {
+    label: 'Gaya biasa (〜る/〜だ)',
+    hint: 'Bentuk kamus/netral — dipakai di tulisan, esai, catatan, dan anak kalimat.',
+  },
+  polite: {
+    label: 'Gaya sopan (〜です/〜ます)',
+    hint: 'Bentuk sopan standar — aman untuk rekan kerja, senior, dan percakapan harian.',
+  },
+  casual: {
+    label: 'Gaya akrab / lisan',
+    hint: 'Bahasa santai untuk teman dekat atau keluarga (hindari ke atasan).',
+  },
+  formal: {
+    label: 'Gaya resmi / Keigo',
+    hint: 'Bahasa hormat untuk atasan, klien, dokumen resmi, dan wawancara Mensetsu.',
+  },
+  written: {
+    label: 'Gaya tertulis baku',
+    hint: 'Gaya artikel, laporan, esai, atau papan aturan tertulis.',
+  },
+};
 
 interface ExampleCardProps {
   example: ExampleSentence;
@@ -26,6 +49,7 @@ export function ExampleCard({
   const effectiveMode: FuriganaMode = localNoFurigana ? 'off' : furiganaMode;
   const isOverlay = example.source?.startsWith('overlay:');
   const translationVisible = !recallMode || peeked;
+  const regMeta = REGISTER_META[example.register];
 
   const handleCopy = async () => {
     try {
@@ -41,7 +65,7 @@ export function ExampleCard({
     <div className="example-block">
       <div className="example-head">
         <span className="example-meta">
-          <span>{example.register}</span>
+          <span title={regMeta.hint}>{regMeta.label}</span>
           {isOverlay && <span className="status-tag is-ok">{example.source}</span>}
         </span>
         <div className="example-head-actions">

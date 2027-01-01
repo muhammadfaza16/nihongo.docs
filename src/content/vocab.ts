@@ -1,6 +1,13 @@
 import type { VocabCluster } from './schema';
 import { VOCAB_FOUNDATION_CLUSTERS } from './vocabFoundation';
+import { VOCAB_JAPAN_LIFE } from './vocabJapanLife';
+import { VOCAB_LEXICON_N3 } from './vocabLexiconN3';
+import { VOCAB_LEXICON_N4 } from './vocabLexiconN4';
+import { VOCAB_LEXICON_N5 } from './vocabLexiconN5';
+import { VOCAB_MNN_CORE_1 } from './vocabMnnCore1';
+import { VOCAB_MNN_CORE_2 } from './vocabMnnCore2';
 import { VOCAB_SECTOR_CLUSTERS } from './vocabSectors';
+import { VOCAB_SSW_N3_CORE } from './vocabSswN3Core';
 import { VOCAB_WORKPLACE_CLUSTERS } from './vocabWorkplace';
 
 const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
@@ -429,7 +436,14 @@ const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
 export const VOCAB_CLUSTERS: VocabCluster[] = [
   ...CORE_VOCAB_CLUSTERS.filter((c) => (c.domain ?? 'foundation') === 'foundation'),
   ...VOCAB_FOUNDATION_CLUSTERS,
+  ...VOCAB_MNN_CORE_1,
+  ...VOCAB_MNN_CORE_2,
+  ...VOCAB_LEXICON_N5,
+  ...VOCAB_LEXICON_N4,
   ...VOCAB_WORKPLACE_CLUSTERS,
+  ...VOCAB_JAPAN_LIFE,
   ...VOCAB_SECTOR_CLUSTERS,
+  ...VOCAB_SSW_N3_CORE,
   ...CORE_VOCAB_CLUSTERS.filter((c) => c.domain === 'sectors'),
+  ...VOCAB_LEXICON_N3,
 ];

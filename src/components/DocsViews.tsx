@@ -1498,7 +1498,7 @@ export function VocabView({
     initialCluster?.domain ?? 'foundation'
   );
   const [selectedId, setSelectedId] = useState<string>(
-    initialClusterId ?? data.vocabClusters[0]?.id ?? 'ALL_IN_DOMAIN'
+    initialClusterId ?? 'ALL_IN_DOMAIN'
   );
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
   const [query, setQuery] = useState('');
@@ -1554,15 +1554,20 @@ export function VocabView({
     [data.vocabClusters]
   );
 
+  const domainVocabCount = useMemo(
+    () => clustersInDomain.reduce((acc, c) => acc + c.items.length, 0),
+    [clustersInDomain]
+  );
+
   const shownItems = filteredItems.slice(0, visibleLimit);
 
   return (
     <article className="article-wide">
       <div className="breadcrumb">kosakata</div>
       <header className="doc-header">
-        <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Kata)</h1>
+        <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Entri · 1.150+ Kata)</h1>
         <p className="doc-subtitle">
-          Terkurasi untuk kelulusan <strong>JFT-Basic A2 / JLPT N4–N3</strong> & tempat kerja Jepang — dikelompokkan dalam 3 domain utama lengkap dengan partikel wajib dan contoh audio.
+          Terkurasi penuh setara <strong>Minna no Nihongo 1–2, JFT-Basic A2, SSW, hingga JLPT N3</strong> — dikelompokkan dalam 3 domain utama lengkap dengan kolokasi partikel alami dan contoh audio.
         </p>
       </header>
 
@@ -1579,10 +1584,7 @@ export function VocabView({
               className={`domain-tab-btn${domain === tab.id ? ' is-active' : ''}`}
               onClick={() => {
                 setDomain(tab.id);
-                const nextClusters = data.vocabClusters.filter(
-                  (c) => tab.id === 'ALL' || (c.domain ?? 'foundation') === tab.id
-                );
-                setSelectedId(nextClusters[0]?.id ?? 'ALL_IN_DOMAIN');
+                setSelectedId('ALL_IN_DOMAIN');
                 setVisibleLimit(25);
               }}
             >
@@ -1597,7 +1599,7 @@ export function VocabView({
         <input
           type="text"
           className="kanji-search-input"
-          style={{ flex: '1 1 240px' }}
+          style={{ flex: '1 1 220px' }}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -1606,6 +1608,34 @@ export function VocabView({
           placeholder="Cari kata Jepang, kana/romaji, atau arti Indonesia..."
           aria-label="Cari kosakata"
         />
+        {clustersInDomain.length > 1 && (
+          <select
+            className="lab-select"
+            style={{
+              flex: '1 1 230px',
+              maxWidth: 360,
+              padding: '0 12px',
+              fontSize: 13,
+              color: 'var(--text)',
+              cursor: 'pointer',
+            }}
+            aria-label="Filter topik kosakata"
+            value={selectedId === 'ALL_IN_DOMAIN' ? 'ALL_IN_DOMAIN' : (activeCluster?.id ?? 'ALL_IN_DOMAIN')}
+            onChange={(e) => {
+              setSelectedId(e.target.value);
+              setVisibleLimit(25);
+            }}
+          >
+            <option value="ALL_IN_DOMAIN">
+              Semua topik di tab ini ({clustersInDomain.length} topik · {domainVocabCount} entri)
+            </option>
+            {clustersInDomain.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.title} ({c.items.length})
+              </option>
+            ))}
+          </select>
+        )}
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {(['ALL', 'N5', 'N4', 'N3'] as const).map((lvl) => (
             <button
@@ -1622,34 +1652,6 @@ export function VocabView({
           ))}
         </div>
       </div>
-
-      {!query.trim() && clustersInDomain.length > 1 && (
-        <div className="pill-bar">
-          {clustersInDomain.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`chip-btn${activeCluster?.id === c.id && selectedId !== 'ALL_IN_DOMAIN' ? ' is-active' : ''}`}
-              onClick={() => {
-                setSelectedId(c.id);
-                setVisibleLimit(25);
-              }}
-            >
-              {c.title} ({c.items.length})
-            </button>
-          ))}
-          <button
-            type="button"
-            className={`chip-btn${selectedId === 'ALL_IN_DOMAIN' ? ' is-active' : ''}`}
-            onClick={() => {
-              setSelectedId('ALL_IN_DOMAIN');
-              setVisibleLimit(25);
-            }}
-          >
-            Semua di tab ini
-          </button>
-        </div>
-      )}
 
       <section className="section-block">
         {activeCluster && !query.trim() && selectedId !== 'ALL_IN_DOMAIN' && (

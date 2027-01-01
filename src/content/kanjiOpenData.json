@@ -381,7 +381,7 @@
       {
         "word": "中々",
         "reading": "なかなか",
-        "meaning": "sangat",
+        "meaning": "cukup / lumayan; tidak mudah (+ negatif)",
         "level": "N4"
       }
     ]
@@ -572,7 +572,7 @@
     "compounds": [
       {
         "word": "行く",
-        "reading": "いく; ゆく",
+        "reading": "いく",
         "meaning": "pergi",
         "level": "N5"
       },
@@ -1063,7 +1063,7 @@
       },
       {
         "word": "お金持ち",
-        "reading": "かねもち; おかねもち",
+        "reading": "おかねもち",
         "meaning": "orang kaya",
         "level": "N4"
       }
@@ -1578,7 +1578,7 @@
       {
         "word": "小説",
         "reading": "しょうせつ",
-        "meaning": "baru",
+        "meaning": "novel (karya fiksi)",
         "level": "N4"
       }
     ]
@@ -1736,7 +1736,7 @@
       {
         "word": "彼女",
         "reading": "かのじょ",
-        "meaning": "pacar",
+        "meaning": "dia (perempuan), pacar perempuan",
         "level": "N4"
       }
     ]
@@ -2060,7 +2060,7 @@
       {
         "word": "水道",
         "reading": "すいどう",
-        "meaning": "layanan air, saluran air",
+        "meaning": "saluran air bersih (PAM)",
         "level": "N4"
       },
       {
@@ -2251,7 +2251,7 @@
       {
         "word": "中学校",
         "reading": "ちゅうがっこう",
-        "meaning": "murid sekolah menengah pertama",
+        "meaning": "SMP (sekolah menengah pertama)",
         "level": "N4"
       }
     ]
@@ -2625,7 +2625,7 @@
       },
       {
         "word": "毎月",
-        "reading": "まいげつ; まいつき",
+        "reading": "まいつき",
         "meaning": "setiap bulan",
         "level": "N5"
       },
@@ -2783,7 +2783,7 @@
       {
         "word": "火事",
         "reading": "かじ",
-        "meaning": "api",
+        "meaning": "kebakaran",
         "level": "N4"
       },
       {
@@ -3314,8 +3314,8 @@
       },
       {
         "word": "出発",
-        "reading": "しゅっぱつする",
-        "meaning": "keberangkatan",
+        "reading": "しゅっぱつ",
+        "meaning": "keberangkatan, berangkat",
         "level": "N4"
       },
       {
@@ -3556,7 +3556,7 @@
       {
         "word": "会場",
         "reading": "かいじょう",
-        "meaning": "tempat, tempat pertemuan",
+        "meaning": "lokasi acara, aula pertemuan",
         "level": "N4"
       }
     ]
@@ -3586,7 +3586,7 @@
       {
         "word": "店員",
         "reading": "てんいん",
-        "meaning": "petugas",
+        "meaning": "pegawai toko, pramuniaga",
         "level": "N4"
       },
       {
@@ -3709,7 +3709,7 @@
       {
         "word": "切手",
         "reading": "きって",
-        "meaning": "perangko pos",
+        "meaning": "prangko",
         "level": "N5"
       },
       {
@@ -3823,7 +3823,7 @@
       {
         "word": "時代",
         "reading": "じだい",
-        "meaning": "umur, titik",
+        "meaning": "zaman, era",
         "level": "N4"
       },
       {
@@ -3915,8 +3915,8 @@
       },
       {
         "word": "運動",
-        "reading": "うんどうする",
-        "meaning": "latihan",
+        "reading": "うんどう",
+        "meaning": "olahraga, gerak badan",
         "level": "N4"
       }
     ]
@@ -3985,7 +3985,7 @@
       {
         "word": "～目",
         "reading": "～め",
-        "meaning": "nomor ~ urutan, ~nd",
+        "meaning": "urutan ke-~ (1番目, 2つ目)",
         "level": "N4"
       },
       {
@@ -4587,7 +4587,7 @@
       },
       {
         "word": "お金持ち",
-        "reading": "かねもち; おかねもち",
+        "reading": "おかねもち",
         "meaning": "orang kaya",
         "level": "N4"
       }
@@ -4779,8 +4779,8 @@
       },
       {
         "word": "世話",
-        "reading": "せわする",
-        "meaning": "menjaga",
+        "reading": "せわ",
+        "meaning": "perawatan, bantuan mengurus",
         "level": "N4"
       },
       {
@@ -4936,14 +4936,14 @@
       },
       {
         "word": "退院",
-        "reading": "たいいんする",
-        "meaning": "meninggalkan rumah sakit",
+        "reading": "たいいん",
+        "meaning": "keluar dari rawat inap rumah sakit",
         "level": "N4"
       },
       {
         "word": "入院",
-        "reading": "にゅういんする",
-        "meaning": "rawat inap",
+        "reading": "にゅういん",
+        "meaning": "masuk rawat inap rumah sakit",
         "level": "N4"
       }
     ]
@@ -4974,8 +4974,8 @@
       },
       {
         "word": "心配",
-        "reading": "しんぱいする",
-        "meaning": "khawatir, kekhawatiran",
+        "reading": "しんぱい",
+        "meaning": "khawatir, cemas",
         "level": "N4"
       },
       {
@@ -5041,7 +5041,7 @@
       {
         "word": "教室",
         "reading": "きょうしつ",
-        "meaning": "kelas",
+        "meaning": "ruang kelas",
         "level": "N5"
       },
       {
@@ -5411,8 +5411,8 @@
       },
       {
         "word": "承知",
-        "reading": "しょうちする",
-        "meaning": "persetujuan, penerimaan",
+        "reading": "しょうち",
+        "meaning": "mengerti / menyanggupi (sopan)",
         "level": "N4"
       }
     ]
@@ -5447,7 +5447,7 @@
       {
         "word": "水道",
         "reading": "すいどう",
-        "meaning": "layanan air, saluran air",
+        "meaning": "saluran air bersih (PAM)",
         "level": "N4"
       },
       {
@@ -5682,8 +5682,8 @@
       },
       {
         "word": "計画",
-        "reading": "けいかくする",
-        "meaning": "rencana, proyek",
+        "reading": "けいかく",
+        "meaning": "rencana",
         "level": "N4"
       },
       {
@@ -5904,14 +5904,14 @@
     "compounds": [
       {
         "word": "運動",
-        "reading": "うんどうする",
-        "meaning": "latihan",
+        "reading": "うんどう",
+        "meaning": "olahraga, gerak badan",
         "level": "N4"
       },
       {
         "word": "運転",
-        "reading": "うんてんする",
-        "meaning": "mengemudi",
+        "reading": "うんてん",
+        "meaning": "mengemudi, pengoperasian mesin",
         "level": "N4"
       },
       {
@@ -5945,7 +5945,7 @@
     ],
     "compounds": [
       {
-        "word": "終る",
+        "word": "終わる",
         "reading": "おわる",
         "meaning": "selesai, berakhir",
         "level": "N5"
@@ -6537,8 +6537,8 @@
       },
       {
         "word": "放送",
-        "reading": "ほうそうする",
-        "meaning": "penyiaran",
+        "reading": "ほうそう",
+        "meaning": "siaran, pengumuman pengeras suara",
         "level": "N4"
       },
       {
@@ -6573,7 +6573,7 @@
       {
         "word": "切手",
         "reading": "きって",
-        "meaning": "perangko pos",
+        "meaning": "prangko",
         "level": "N5"
       },
       {
@@ -6618,8 +6618,8 @@
       },
       {
         "word": "運転",
-        "reading": "うんてんする",
-        "meaning": "mengemudi",
+        "reading": "うんてん",
+        "meaning": "mengemudi, pengoperasian mesin",
         "level": "N4"
       },
       {
@@ -6927,7 +6927,7 @@
       {
         "word": "店員",
         "reading": "てんいん",
-        "meaning": "petugas",
+        "meaning": "pegawai toko, pramuniaga",
         "level": "N4"
       },
       {
@@ -7088,7 +7088,7 @@
       },
       {
         "word": "招待",
-        "reading": "しょうたいする",
+        "reading": "しょうたい",
         "meaning": "undangan",
         "level": "N4"
       },
@@ -7343,7 +7343,7 @@
       },
       {
         "word": "経験",
-        "reading": "けいけんする",
+        "reading": "けいけん",
         "meaning": "pengalaman",
         "level": "N4"
       },
@@ -7814,13 +7814,13 @@
       {
         "word": "帰り",
         "reading": "かえり",
-        "meaning": "kembali",
+        "meaning": "kepulangan, perjalanan pulang",
         "level": "N4"
       },
       {
         "word": "帰す",
         "reading": "かえす",
-        "meaning": "kirim kembali",
+        "meaning": "memulangkan",
         "level": "N3"
       }
     ]
@@ -8072,13 +8072,13 @@
       {
         "word": "教室",
         "reading": "きょうしつ",
-        "meaning": "kelas",
+        "meaning": "ruang kelas",
         "level": "N5"
       },
       {
         "word": "会議室",
         "reading": "かいぎしつ",
-        "meaning": "ruang konferensi",
+        "meaning": "ruang rapat",
         "level": "N4"
       },
       {
@@ -8154,7 +8154,7 @@
       {
         "word": "風邪",
         "reading": "かぜ",
-        "meaning": "dingin, flu",
+        "meaning": "masuk angin, flu ringan",
         "level": "N5"
       },
       {
@@ -8554,7 +8554,7 @@
       {
         "word": "秋",
         "reading": "あき",
-        "meaning": "jatuh",
+        "meaning": "musim gugur",
         "level": "N5"
       }
     ]
@@ -9616,7 +9616,7 @@
       {
         "word": "会議室",
         "reading": "かいぎしつ",
-        "meaning": "ruang konferensi",
+        "meaning": "ruang rapat",
         "level": "N4"
       },
       {
@@ -9901,8 +9901,8 @@
       },
       {
         "word": "案内",
-        "reading": "あんないする",
-        "meaning": "informasi, bimbingan",
+        "reading": "あんない",
+        "meaning": "panduan, memandu",
         "level": "N4"
       }
     ]
@@ -9928,8 +9928,8 @@
     "compounds": [
       {
         "word": "相談",
-        "reading": "そうだんする",
-        "meaning": "konsultasi",
+        "reading": "そうだん",
+        "meaning": "konsultasi, diskusi",
         "level": "N4"
       },
       {
@@ -10159,7 +10159,7 @@
       {
         "word": "玄関",
         "reading": "げんかん",
-        "meaning": "pintu masuk",
+        "meaning": "area pintu masuk rumah Jepang (tempat lepas sepatu)",
         "level": "N5"
       },
       {
@@ -10370,7 +10370,7 @@
       },
       {
         "word": "経験",
-        "reading": "けいけんする",
+        "reading": "けいけん",
         "meaning": "pengalaman",
         "level": "N4"
       },
@@ -10501,7 +10501,7 @@
       {
         "word": "順調",
         "reading": "じゅんちょう",
-        "meaning": "baik-baik saja",
+        "meaning": "berjalan lancar",
         "level": "N3"
       }
     ]
@@ -11606,7 +11606,7 @@
       {
         "word": "指す",
         "reading": "さす",
-        "meaning": "titik",
+        "meaning": "menunjuk",
         "level": "N3"
       }
     ]
@@ -11634,7 +11634,7 @@
       {
         "word": "権利",
         "reading": "けんり",
-        "meaning": "benar, hak istimewa",
+        "meaning": "hak, wewenang",
         "level": "N3"
       }
     ]
@@ -11660,8 +11660,8 @@
     "compounds": [
       {
         "word": "支度",
-        "reading": "したくする",
-        "meaning": "persiapan",
+        "reading": "したく",
+        "meaning": "persiapan (berangkat / makan)",
         "level": "N4"
       },
       {
@@ -11702,7 +11702,7 @@
     "compounds": [
       {
         "word": "生産",
-        "reading": "せいさんする",
+        "reading": "せいさん",
         "meaning": "produksi",
         "level": "N4"
       },
@@ -11910,8 +11910,8 @@
     "compounds": [
       {
         "word": "生活",
-        "reading": "せいかつする",
-        "meaning": "hidup, kehidupan",
+        "reading": "せいかつ",
+        "meaning": "kehidupan sehari-hari",
         "level": "N4"
       },
       {
@@ -12593,7 +12593,7 @@
       {
         "word": "権利",
         "reading": "けんり",
-        "meaning": "benar, hak istimewa",
+        "meaning": "hak, wewenang",
         "level": "N3"
       }
     ]
@@ -12660,8 +12660,8 @@
     "compounds": [
       {
         "word": "案内",
-        "reading": "あんないする",
-        "meaning": "informasi, bimbingan",
+        "reading": "あんない",
+        "meaning": "panduan, memandu",
         "level": "N4"
       },
       {
@@ -13985,8 +13985,8 @@
     "compounds": [
       {
         "word": "相談",
-        "reading": "そうだんする",
-        "meaning": "konsultasi",
+        "reading": "そうだん",
+        "meaning": "konsultasi, diskusi",
         "level": "N4"
       },
       {
@@ -14410,8 +14410,8 @@
     "compounds": [
       {
         "word": "放送",
-        "reading": "ほうそうする",
-        "meaning": "penyiaran",
+        "reading": "ほうそう",
+        "meaning": "siaran, pengumuman pengeras suara",
         "level": "N4"
       },
       {
@@ -14639,7 +14639,7 @@
       {
         "word": "供",
         "reading": "とも",
-        "meaning": "menemani, petugas",
+        "meaning": "pendamping, pengiring",
         "level": "N3"
       }
     ]
@@ -14670,7 +14670,7 @@
       {
         "word": "役割",
         "reading": "やくわり",
-        "meaning": "menugaskan bagian, peran",
+        "meaning": "peran, pembagian tugas",
         "level": "N3"
       },
       {
@@ -14751,13 +14751,13 @@
       {
         "word": "割れる",
         "reading": "われる",
-        "meaning": "istirahat",
+        "meaning": "pecah, terbelah",
         "level": "N4"
       },
       {
         "word": "役割",
         "reading": "やくわり",
-        "meaning": "menugaskan bagian, peran",
+        "meaning": "peran, pembagian tugas",
         "level": "N3"
       }
     ]
@@ -14900,7 +14900,7 @@
       {
         "word": "小説",
         "reading": "しょうせつ",
-        "meaning": "baru",
+        "meaning": "novel (karya fiksi)",
         "level": "N4"
       },
       {
@@ -15346,7 +15346,7 @@
       {
         "word": "国境",
         "reading": "こっきょう",
-        "meaning": "batas negara atau negara",
+        "meaning": "perbatasan negara",
         "level": "N3"
       },
       {
@@ -15575,8 +15575,8 @@
       },
       {
         "word": "準備",
-        "reading": "じゅんびする",
-        "meaning": "mempersiapkan",
+        "reading": "じゅんび",
+        "meaning": "persiapan",
         "level": "N4"
       },
       {
@@ -15679,8 +15679,8 @@
     "compounds": [
       {
         "word": "心配",
-        "reading": "しんぱいする",
-        "meaning": "khawatir, kekhawatiran",
+        "reading": "しんぱい",
+        "meaning": "khawatir, cemas",
         "level": "N4"
       },
       {
@@ -15886,8 +15886,8 @@
     "compounds": [
       {
         "word": "出席",
-        "reading": "しゅっせきする",
-        "meaning": "kehadiran",
+        "reading": "しゅっせき",
+        "meaning": "kehadiran, hadir",
         "level": "N4"
       },
       {
@@ -16381,7 +16381,7 @@
       {
         "word": "頑張る",
         "reading": "がんばる",
-        "meaning": "mencoba yang terbaik, berusaha keras",
+        "meaning": "berusaha sebaik mungkin, semangat",
         "level": "N4"
       },
       {
@@ -16695,7 +16695,7 @@
       {
         "word": "命令形",
         "reading": "めいれいけい",
-        "meaning": "bentuk imperatif",
+        "meaning": "bentuk perintah langsung",
         "level": "N4"
       }
     ]
@@ -16727,7 +16727,7 @@
       {
         "word": "景気",
         "reading": "けいき",
-        "meaning": "kondisi, negara bagian",
+        "meaning": "kondisi ekonomi",
         "level": "N3"
       },
       {
@@ -16761,15 +16761,15 @@
     ],
     "compounds": [
       {
-        "word": "落る",
+        "word": "落ちる",
         "reading": "おちる",
-        "meaning": "jatuh",
+        "meaning": "jatuh, rontok, gagal ujian",
         "level": "N4"
       },
       {
-        "word": "落す",
+        "word": "落とす",
         "reading": "おとす",
-        "meaning": "jatuh, kalah",
+        "meaning": "menjatuhkan, kehilangan (dompet/barang)",
         "level": "N4"
       },
       {
@@ -16870,8 +16870,8 @@
     "compounds": [
       {
         "word": "退院",
-        "reading": "たいいんする",
-        "meaning": "meninggalkan rumah sakit",
+        "reading": "たいいん",
+        "meaning": "keluar dari rawat inap rumah sakit",
         "level": "N4"
       },
       {
@@ -16917,8 +16917,8 @@
       },
       {
         "word": "準備",
-        "reading": "じゅんびする",
-        "meaning": "mempersiapkan",
+        "reading": "じゅんび",
+        "meaning": "persiapan",
         "level": "N4"
       },
       {
@@ -19632,8 +19632,8 @@
     "compounds": [
       {
         "word": "故障",
-        "reading": "こしょうする",
-        "meaning": "kerusakan",
+        "reading": "こしょう",
+        "meaning": "kerusakan (mesin / alat)",
         "level": "N4"
       },
       {
@@ -19829,7 +19829,7 @@
       {
         "word": "具合",
         "reading": "ぐあい",
-        "meaning": "kondisi, negara bagian",
+        "meaning": "kondisi (kesehatan / mesin)",
         "level": "N4"
       },
       {
@@ -19870,7 +19870,7 @@
       {
         "word": "辞典",
         "reading": "じてん",
-        "meaning": "ensiklopedia, buku referensi",
+        "meaning": "kamus, ensiklopedia",
         "level": "N4"
       },
       {
@@ -20045,13 +20045,13 @@
       {
         "word": "彼女",
         "reading": "かのじょ",
-        "meaning": "pacar",
+        "meaning": "dia (perempuan), pacar perempuan",
         "level": "N4"
       },
       {
         "word": "彼",
         "reading": "かれ",
-        "meaning": "dia, pacar",
+        "meaning": "dia (laki-laki), pacar laki-laki",
         "level": "N4"
       }
     ]
@@ -20184,7 +20184,7 @@
       {
         "word": "冷たい",
         "reading": "つめたい",
-        "meaning": "dingin",
+        "meaning": "dingin (benda / minuman / sikap)",
         "level": "N5"
       },
       {
@@ -20536,7 +20536,7 @@
       {
         "word": "禁止形",
         "reading": "きんしけい",
-        "meaning": "bentuk terlarang",
+        "meaning": "bentuk larangan (V-る + な)",
         "level": "N4"
       }
     ]
@@ -20739,7 +20739,7 @@
       {
         "word": "背中",
         "reading": "せなか",
-        "meaning": "kembali",
+        "meaning": "punggung",
         "level": "N4"
       },
       {
@@ -20773,7 +20773,7 @@
       {
         "word": "熱い",
         "reading": "あつい",
-        "meaning": "panas",
+        "meaning": "panas (benda / air)",
         "level": "N5"
       },
       {
@@ -22298,7 +22298,7 @@
       {
         "word": "命令形",
         "reading": "めいれいけい",
-        "meaning": "bentuk imperatif",
+        "meaning": "bentuk perintah langsung",
         "level": "N4"
       }
     ]
@@ -22778,7 +22778,7 @@
     "compounds": [
       {
         "word": "招待",
-        "reading": "しょうたいする",
+        "reading": "しょうたい",
         "meaning": "undangan",
         "level": "N4"
       },
@@ -23311,8 +23311,8 @@
       },
       {
         "word": "遠慮",
-        "reading": "えんりょする",
-        "meaning": "menahan diri, cadangan",
+        "reading": "えんりょ",
+        "meaning": "sungkan, menahan diri",
         "level": "N4"
       },
       {
@@ -23659,7 +23659,7 @@
       {
         "word": "～枚",
         "reading": "～まい",
-        "meaning": "satuan hal-hal datar",
+        "meaning": "satuan benda tipis datar (kertas, piring, baju)",
         "level": "N5"
       }
     ]
@@ -23864,7 +23864,7 @@
       {
         "word": "札",
         "reading": "さつ",
-        "meaning": "tagihan, catatan",
+        "meaning": "uang kertas (lembaran)",
         "level": "N3"
       }
     ]
@@ -23929,7 +23929,7 @@
       {
         "word": "列車",
         "reading": "れっしゃ",
-        "meaning": "melatih",
+        "meaning": "kereta api",
         "level": "N3"
       },
       {
@@ -25202,7 +25202,7 @@
       {
         "word": "泉",
         "reading": "いずみ",
-        "meaning": "musim semi, air mancur",
+        "meaning": "mata air",
         "level": "N3"
       }
     ]
@@ -26138,7 +26138,7 @@
       {
         "word": "鳴く",
         "reading": "なく",
-        "meaning": "membuat suara",
+        "meaning": "berbunyi / bersuara (hewan, burung)",
         "level": "N5"
       },
       {
@@ -26553,7 +26553,7 @@
     "compounds": [
       {
         "word": "刷る",
-        "reading": "する",
+        "reading": "",
         "meaning": "mencetak",
         "level": "N3"
       },
@@ -26762,7 +26762,7 @@
       {
         "word": "暑い",
         "reading": "あつい",
-        "meaning": "panas, hangat",
+        "meaning": "panas (cuaca / suhu udara)",
         "level": "N5"
       },
       {
@@ -26795,8 +26795,8 @@
     "compounds": [
       {
         "word": "拝見",
-        "reading": "はいけんする",
-        "meaning": "melihat, lihat",
+        "reading": "はいけん",
+        "meaning": "melihat / memeriksa (merendah・謙譲語)",
         "level": "N4"
       }
     ]
@@ -26821,7 +26821,7 @@
       {
         "word": "寒い",
         "reading": "さむい",
-        "meaning": "dingin",
+        "meaning": "dingin (suhu udara / cuaca)",
         "level": "N5"
       }
     ]
@@ -27236,7 +27236,7 @@
       {
         "word": "辛い",
         "reading": "からい",
-        "meaning": "panas dan pedas",
+        "meaning": "pedas",
         "level": "N5"
       }
     ]
@@ -27262,7 +27262,7 @@
       {
         "word": "風邪",
         "reading": "かぜ",
-        "meaning": "dingin, flu",
+        "meaning": "masuk angin, flu ringan",
         "level": "N5"
       },
       {
@@ -27822,8 +27822,8 @@
     "compounds": [
       {
         "word": "挨拶",
-        "reading": "あいさつする",
-        "meaning": "salam",
+        "reading": "あいさつ",
+        "meaning": "salam, sapaan",
         "level": "N4"
       }
     ]
@@ -27935,8 +27935,8 @@
     "compounds": [
       {
         "word": "挨拶",
-        "reading": "あいさつする",
-        "meaning": "salam",
+        "reading": "あいさつ",
+        "meaning": "salam, sapaan",
         "level": "N4"
       }
     ]
