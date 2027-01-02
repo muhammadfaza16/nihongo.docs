@@ -442,10 +442,22 @@ export function GuideView({
                 <div key={idx} className="signature-box">
                   {block.codeLines.map((line, i) => (
                     <div key={i} className="signature-line">
-                      <span className="status-tag" style={{ marginRight: 8 }}>{line.label}</span>
-                      <span className="jp" style={{ fontSize: 15.5 }}>
-                        <RubyText text={line.jp} mode={furiganaMode} />
-                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <span className="status-tag">{line.label}</span>
+                        <span className="jp" style={{ fontSize: 15.5 }}>
+                          <RubyText text={line.jp} mode={furiganaMode} />
+                        </span>
+                        {isSpeechSupported() && /[\u3040-\u30ff\u4e00-\u9faf]/.test(line.jp) && (
+                          <button
+                            type="button"
+                            className="text-action"
+                            onClick={() => speakJapanese(line.jp)}
+                            title="Dengarkan pelafalan (ja-JP)"
+                          >
+                            <Volume2 size={12} /> dengar
+                          </button>
+                        )}
+                      </div>
                       {line.note && (
                         <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                           {line.note}
@@ -466,11 +478,28 @@ export function GuideView({
                     <tbody>
                       {block.rows.map((row, rIdx) => (
                         <tr key={rIdx}>
-                          {row.map((cell, cIdx) => (
-                            <td key={cIdx}>
-                              <RubyText text={cell} mode={furiganaMode} />
-                            </td>
-                          ))}
+                          {row.map((cell, cIdx) => {
+                            const hasJpSentence =
+                              isSpeechSupported() &&
+                              /[\u3040-\u30ff\u4e00-\u9faf]{3,}/.test(stripRuby(cell)) &&
+                              /[。？?！!]|ます|です|ください/.test(stripRuby(cell));
+                            return (
+                              <td key={cIdx}>
+                                <RubyText text={cell} mode={furiganaMode} />
+                                {hasJpSentence && (
+                                  <button
+                                    type="button"
+                                    className="text-action"
+                                    style={{ marginLeft: 6 }}
+                                    onClick={() => speakJapanese(cell)}
+                                    title="Dengarkan kalimat ini (ja-JP)"
+                                  >
+                                    <Volume2 size={11} /> dengar
+                                  </button>
+                                )}
+                              </td>
+                            );
+                          })}
                         </tr>
                       ))}
                     </tbody>
@@ -828,6 +857,11 @@ export function PitfallView({
         <div className="meta-inline">
           <span className={`level-pill is-${entry.level.toLowerCase()}`}>{entry.level}</span>
         </div>
+        {entry.summary && (
+          <p className="prose-p" style={{ marginTop: 10, marginBottom: 0 }}>
+            {entry.summary}
+          </p>
+        )}
       </header>
 
       <div className="callout tone-tip">
@@ -970,16 +1004,16 @@ export function SpokenView({
   mastered,
   onToggleMastered,
 }: SharedViewProps) {
-  const [cat, setCat] = useState<'all' | 'contraction' | 'ending-particle' | 'omission'>('all');
+  const [cat, setCat] = useState<'all' | 'contraction' | 'ending-particle' | 'omission' | 'strategy' | 'dialect'>('all');
   const rows = cat === 'all' ? data.spoken : data.spoken.filter((s) => s.category === cat);
 
   return (
     <article className="article-wide">
       <div className="breadcrumb">bahasa-lisan</div>
       <header className="doc-header">
-        <h1 className="doc-title">Bahasa Lisan & Kontraksi</h1>
+        <h1 className="doc-title">Bahasa Lisan, Kontraksi, Aizuchi & Dialek Kerja ({data.spoken.length})</h1>
         <p className="doc-subtitle">
-          Bentuk singkat yang umum muncul di percakapan, manga, dan siaran santai beserta padanan formalnya.
+          Bentuk singkat percakapan harian, strategi sopan kantor (Aizuchi & penolakan halus), serta dialek kerja Kansai/Tokai beserta padanan formalnya.
         </p>
       </header>
 
@@ -989,6 +1023,8 @@ export function SpokenView({
           ['contraction', 'Kontraksi'],
           ['ending-particle', 'Partikel Akhir'],
           ['omission', 'Elisi Partikel'],
+          ['strategy', 'Strategi & Aizuchi'],
+          ['dialect', 'Dialek Kerja'],
         ] as const).map(([key, label]) => (
           <button
             key={key}
@@ -1007,7 +1043,7 @@ export function SpokenView({
             <tr>
               <th>Lisan</th>
               <th>Formal</th>
-              <th>Makna & Contoh</th>
+              <th>Makna & Perbandingan Kalimat</th>
               <th>Register</th>
             </tr>
           </thead>
@@ -1022,28 +1058,47 @@ export function SpokenView({
                     <span className={`level-pill is-${item.level.toLowerCase()}`}>{item.level}</span>
                   </div>
                 </td>
-                <td data-label="Formal" className="jp" style={{ color: 'var(--text-secondary)' }}>{item.formal}</td>
+                <td data-label="Formal" className="jp" style={{ color: 'var(--text-secondary)' }}>
+                  <RubyText text={item.formal} mode={furiganaMode} />
+                </td>
                 <td data-label="Makna & Contoh">
-                  <div style={{ marginBottom: 5 }}>{item.nuance}</div>
+                  <div style={{ marginBottom: 6 }}>{item.nuance}</div>
                   <div className="jp" style={{ fontSize: 15.5, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span className="status-tag">Lisan</span>
                     <RubyText text={item.exampleJp} mode={furiganaMode} />
                     {isSpeechSupported() && (
                       <button
                         type="button"
                         className="text-action"
                         onClick={() => speakJapanese(item.exampleJp)}
-                        title="Dengarkan contoh (ja-JP)"
+                        title="Dengarkan versi lisan (ja-JP)"
                       >
                         <Volume2 size={12} /> dengar
                       </button>
                     )}
                   </div>
+                  {item.exampleFormalJp && (
+                    <div className="jp" style={{ fontSize: 13.5, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 3 }}>
+                      <span className="status-tag">Baku</span>
+                      <RubyText text={item.exampleFormalJp} mode={furiganaMode} />
+                      {isSpeechSupported() && (
+                        <button
+                          type="button"
+                          className="text-action"
+                          onClick={() => speakJapanese(item.exampleFormalJp)}
+                          title="Dengarkan versi baku/formal (ja-JP)"
+                        >
+                          <Volume2 size={11} /> dengar
+                        </button>
+                      )}
+                    </div>
+                  )}
                   {showRomaji && (
                     <div className="example-romaji" style={{ marginTop: 2 }}>
                       {kanaToRomaji(toReadingText(item.exampleJp))}
                     </div>
                   )}
-                  <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 3 }}>
                     <RecallText key={`${item.id}-${recallMode}`} text={item.exampleId} recallMode={recallMode} />
                   </div>
                 </td>
@@ -1068,11 +1123,15 @@ export function KanjiGraphView({
   initialChar,
   showRomaji,
   recallMode,
+  mastered,
+  onToggleMastered,
 }: {
   data: MergedDocsData;
   initialChar?: string;
   showRomaji: boolean;
   recallMode: boolean;
+  mastered: string[];
+  onToggleMastered: (key: string) => void;
 }) {
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
   const [comp, setComp] = useState('ALL');
@@ -1468,6 +1527,11 @@ export function KanjiGraphView({
           {renderDetailContent(true)}
         </div>
       </div>
+
+      <MasteryToggle
+        mastered={mastered.includes('kanji')}
+        onToggle={() => onToggleMastered('kanji')}
+      />
     </article>
   );
 }
@@ -1476,7 +1540,8 @@ export function KanjiGraphView({
 const VOCAB_DOMAINS: Array<{ id: 'ALL' | VocabDomain; label: string }> = [
   { id: 'foundation', label: 'Fondasi Ujian (N5–N4)' },
   { id: 'workplace', label: 'Kerja & Hidup di Jepang' },
-  { id: 'sectors', label: 'Sektor SSW & N3' },
+  { id: 'sectors', label: 'Sektor Teknis SSW' },
+  { id: 'n3-lexicon', label: 'Wacana & Leksikon N3' },
   { id: 'ALL', label: 'Semua' },
 ];
 
@@ -1486,12 +1551,16 @@ export function VocabView({
   showRomaji,
   recallMode,
   initialClusterId,
+  mastered,
+  onToggleMastered,
 }: {
   data: MergedDocsData;
   furiganaMode: FuriganaMode;
   showRomaji: boolean;
   recallMode: boolean;
   initialClusterId?: string;
+  mastered: string[];
+  onToggleMastered: (key: string) => void;
 }) {
   const initialCluster = data.vocabClusters.find((c) => c.id === initialClusterId);
   const [domain, setDomain] = useState<'ALL' | VocabDomain>(
@@ -1565,9 +1634,9 @@ export function VocabView({
     <article className="article-wide">
       <div className="breadcrumb">kosakata</div>
       <header className="doc-header">
-        <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Entri · 1.150+ Kata)</h1>
+        <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Entri)</h1>
         <p className="doc-subtitle">
-          Terkurasi penuh setara <strong>Minna no Nihongo 1–2, JFT-Basic A2, SSW, hingga JLPT N3</strong> — dikelompokkan dalam 3 domain utama lengkap dengan kolokasi partikel alami dan contoh audio.
+          Terkurasi penuh setara <strong>Minna no Nihongo 1–2, JFT-Basic A2, SSW, hingga JLPT N3</strong> — dipisahkan rapi ke dalam 4 domain terfokus lengkap dengan kolokasi partikel dan audio.
         </p>
       </header>
 
@@ -1761,6 +1830,11 @@ export function VocabView({
           </div>
         )}
       </section>
+
+      <MasteryToggle
+        mastered={mastered.includes(activeCluster ? `vocab:${activeCluster.id}` : 'vocab')}
+        onToggle={() => onToggleMastered(activeCluster ? `vocab:${activeCluster.id}` : 'vocab')}
+      />
     </article>
   );
 }

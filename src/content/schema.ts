@@ -121,7 +121,6 @@ export interface GrammarEntry {
   /** Optional zero-guilt diagnostic & audio-first checks (collapsed by default on grammar pages). */
   quickChecks?: ContrastCheck[];
   nuances: NuancePoint[];
-  edgeCases?: string[];
   compareWith?: Array<{ targetId: string; kind: 'pitfall' | 'grammar'; reason: string }>;
   examples: ExampleSentence[];
   tags: string[];
@@ -208,7 +207,7 @@ export interface SpokenContraction {
   spoken: string;
   formal: string;
   level: JLPTLevel;
-  category: 'contraction' | 'ending-particle' | 'omission';
+  category: 'contraction' | 'ending-particle' | 'omission' | 'strategy' | 'dialect';
   nuance: string;
   exampleJp: string;
   exampleFormalJp: string;
@@ -255,7 +254,7 @@ export interface VocabItem {
   tangoSlot?: string;
 }
 
-export type VocabDomain = 'foundation' | 'workplace' | 'sectors';
+export type VocabDomain = 'foundation' | 'workplace' | 'sectors' | 'n3-lexicon';
 
 export interface VocabCluster {
   id: string;

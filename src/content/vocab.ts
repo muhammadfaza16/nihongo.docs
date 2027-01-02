@@ -6,6 +6,7 @@ import { VOCAB_LEXICON_N4 } from './vocabLexiconN4';
 import { VOCAB_LEXICON_N5 } from './vocabLexiconN5';
 import { VOCAB_MNN_CORE_1 } from './vocabMnnCore1';
 import { VOCAB_MNN_CORE_2 } from './vocabMnnCore2';
+import { VOCAB_N3_SSW_FINAL } from './vocabN3SswFinal';
 import { VOCAB_SECTOR_CLUSTERS } from './vocabSectors';
 import { VOCAB_SSW_N3_CORE } from './vocabSswN3Core';
 import { VOCAB_WORKPLACE_CLUSTERS } from './vocabWorkplace';
@@ -168,7 +169,7 @@ const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
     title: 'Konektor Logika (N3)',
     description: 'Kata penghubung penentu arah argumen dalam artikel dan esai.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -235,7 +236,7 @@ const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
     title: 'Aksi Kognitif & Keputusan (N3)',
     description: 'Kata kerja yang sering muncul pada diskusi, catatan, dan tulisan analitis.',
     levelScope: 'N4–N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [
       { slotId: 'jmdict-open', status: 'active' },
     ],
@@ -259,7 +260,7 @@ const CORE_VOCAB_CLUSTERS: VocabCluster[] = [
         pos: 'v-suru',
         level: 'N3',
         pareto: 'core',
-        exampleJp: 'データを見てから 判断[はんだん|N3]したい。',
+        exampleJp: 'データを 見[み|N5]てから 判断[はんだん|N3]したい。',
         exampleId: 'Saya ingin menilai setelah melihat datanya.',
       },
       {
@@ -443,7 +444,10 @@ export const VOCAB_CLUSTERS: VocabCluster[] = [
   ...VOCAB_WORKPLACE_CLUSTERS,
   ...VOCAB_JAPAN_LIFE,
   ...VOCAB_SECTOR_CLUSTERS,
-  ...VOCAB_SSW_N3_CORE,
-  ...CORE_VOCAB_CLUSTERS.filter((c) => c.domain === 'sectors'),
+  ...VOCAB_SSW_N3_CORE.filter((c) => c.domain === 'sectors'),
+  ...VOCAB_N3_SSW_FINAL.filter((c) => c.domain === 'sectors'),
+  ...CORE_VOCAB_CLUSTERS.filter((c) => c.domain === 'n3-lexicon'),
+  ...VOCAB_SSW_N3_CORE.filter((c) => c.domain === 'n3-lexicon'),
   ...VOCAB_LEXICON_N3,
+  ...VOCAB_N3_SSW_FINAL.filter((c) => c.domain === 'n3-lexicon'),
 ];

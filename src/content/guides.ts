@@ -312,12 +312,12 @@ const CORE_GUIDES: GuideEntry[] = [
   },
   {
     id: 'pareto-roadmap',
-    title: 'Urutan Belajar N5 → N3',
-    subtitle: 'Pembagian cakupan realistis agar cepat bisa membaca teks tanpa menumpuk teori.',
-    order: 3,
+    title: 'Peta 4 Tahap & Strategi Ujian',
+    subtitle: 'Pembagian cakupan 4 Tahap (Nol → N5 → JFT/N4 → Siap Kerja → N3) serta struktur & strategi lulus CBT JFT-Basic dan JLPT.',
+    order: 4,
     levelScope: 'N5–N3',
     summary:
-      'Prioritaskan tata bahasa inti, sekitar 600–650 kanji frekuensi tinggi, dan latihan membaca langsung dengan furigana bertahap.',
+      'Prioritaskan 106 pola tata bahasa inti, 765 kanji terstruktur (N5–N3), dan latihan membaca/mendengar langsung dengan furigana bertahap.',
     sourceBindings: [
       { slotId: 'original-docs', status: 'active' },
       { slotId: 'klc', expectedKey: 'pareto-order', status: 'slot-ready' },
@@ -326,30 +326,52 @@ const CORE_GUIDES: GuideEntry[] = [
     sections: [
       {
         id: 'phases',
-        heading: '1. Tiga tahap cakupan',
+        heading: '1. Empat tahap cakupan kurikulum',
         blocks: [
           {
             type: 'table',
-            headers: ['Tahap', 'Fokus Materi', 'Mode Furigana', 'Kemampuan Baca'],
+            headers: ['Tahap', 'Fokus Materi', 'Mode Furigana', 'Target Kemampuan'],
             rows: [
-              ['N5', 'Partikel dasar (は/が/を/に/で), bentuk plain/て/ない/た, ~100 kanji dasar', 'Hover atau All', 'Kalimat sederhana tanpa romaji.'],
-              ['N4', 'Klausa relatif, kondisional, memberi/menerima, pasif/kausatif, ~300 kanji', '>N5', 'Dialog harian dan Graded Reader level 1–2.'],
-              ['N3', 'Modalitas (わけ/はず/べき), konektor wacana, kontraksi lisan, ~600–650 kanji', '>N4 → Hover', 'Artikel pendek, blog, dan takarir.'],
+              ['Tahap 1 · Nol → N5', 'Kana, 24 pola dasar MNN 1 (です/ます, partikel, 〜て/〜た), ~125 kanji N5', 'All → Hover', 'Baca kalimat dasar & rambu tanpa Romaji.'],
+              ['Tahap 2 · JFT/N4', '35 pola MNN 2 & Irodori A2 (klausa relatif, kondisional, pasif/kausatif), ~280 kanji N5–N4', '>N5', 'Lulus CBT JFT-Basic A2 / JLPT N4.'],
+              ['Tahap 3 · Kerja & SSW', 'Hou-Ren-Sou, rambu K3, 5S, slip gaji, dokumen balai kota, Playbook Mensetsu, Bahasa Lisan', '>N5 → >N4', 'Lolos wawancara user Jepang & siap kerja mandiri.'],
+              ['Tahap 4 · JLPT N3', '47 pola N3 (100% SKM N3 + non-SKM), 765 kanji total, Dokkai Chuubun/Choubun/Jouhou Kensaku', '>N4 → Hover', 'Membaca memo kantor, berita, & lulus JLPT N3.'],
             ],
           },
         ],
       },
       {
+        id: 'exam-strategy',
+        heading: '2. Format & Strategi Ujian CBT JFT-Basic A2 vs JLPT N4–N3',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Aspek', 'JFT-Basic A2 (Prometric CBT)', 'JLPT N4 / N3 (Kertas)'],
+            rows: [
+              ['Struktur Seksi', '4 seksi: Moji-Goi · Kaiwa-Hyougen · Choukai (Audio) · Dokkai (~50 soal, 60 menit)', '3 seksi: Moji-Goi · Bunpou-Dokkai · Choukai (total 115–140 menit)'],
+              ['Batas Lulus', 'Minimal 200 / 250 poin (tidak ada nilai mati per seksi, tetapi Choukai & Kaiwa berbobot tinggi)', 'N4: 90/180 · N3: 95/180 (WAJIB lolos skor minimum 19/60 di SETIAP seksi!)'],
+              ['Kunci Lulus Cepat', 'Fokus situasi hidup nyata (klinik, jadwal, papan pengumuman, percakapan sopan harian)', 'Kuasai manajemen waktu Dokkai: kerjakan Jouhou Kensaku (poster/tabel) & Tanbun dulu sebelum Choubun'],
+            ],
+          },
+          {
+            type: 'callout',
+            tone: 'tip',
+            heading: 'Taktik 60 Menit CBT JFT-Basic',
+            text: 'Di CBT Prometric, seksi Moji-Goi dan Kaiwa dapat diselesaikan dalam 15–18 menit jika kanji & ungkapan harian sudah otomatis. Sisakan waktu lega untuk seksi Dokkai (membaca brosur/jadwal/pesan chat) dan fokus penuh saat audio Choukai diputar (audio hanya diputar 2x di JFT dan 1x di JLPT!).',
+          },
+        ],
+      },
+      {
         id: 'principles',
-        heading: '2. Prinsip pemakaian',
+        heading: '3. Prinsip belajar mandiri efektif',
         blocks: [
           {
             type: 'list',
             items: [
-              'Matikan romaji sedini mungkin supaya mata langsung memproses kana dan kanji.',
-              'Naikkan mode furigana ke Hover atau >N5 saat kanji dasar mulai familiar.',
-              'Buka halaman Perbandingan ketika dua pola terasa tertukar di teks nyata.',
-              'Tambahkan catatan atau indeks halaman buku pribadi lewat overlay JSON di halaman Sources jika diperlukan.',
+              'Matikan Romaji sedini mungkin supaya mata langsung memproses Kana dan Kanji.',
+              'Naikkan mode furigana ke >N5 lalu >N4 saat kanji dasar mulai familiar.',
+              'Gunakan tombol Uji Arti (R) saat mengulang kosakata, kanji, dan contoh kalimat.',
+              'Buka halaman Perbandingan (13 matriks) setiap kali dua pola terasa tertukar di soal.',
             ],
           },
         ],
@@ -359,8 +381,8 @@ const CORE_GUIDES: GuideEntry[] = [
   {
     id: 'reading-strategy',
     title: 'Membaca Kalimat Panjang N3',
-    subtitle: 'Cara memotong klausa relatif, membaca konektor logika, dan melacak kata tunjuk.',
-    order: 4,
+    subtitle: 'Cara memotong klausa relatif, harmoni subjek–predikat, konektor logika, dan gaya berita.',
+    order: 5,
     levelScope: 'N4–N3',
     summary:
       'Hambatan utama di teks N3 biasanya berasal dari klausa penjelas panjang yang menempatkan kata kerja utama di paling akhir.',
@@ -438,6 +460,40 @@ const CORE_GUIDES: GuideEntry[] = [
               ['だ / である (Esai)', '〜だ · 〜である · 〜する · 〜ない', 'Esai opini, artikel berita, laporan, buku teks'],
               ['です / ます (Sopan)', '〜です · 〜ます · 〜でしょう', 'Email kerja, surat, pengumuman publik, blog'],
               ['敬語 (Hormat)', '〜いたします · 〜いただけますか · 〜ございます', 'Email bisnis eksternal, pemberitahuan resmi perusahaan'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'head-tail-harmony',
+        heading: '5. Kesesuaian Awal & Akhir Kalimat (文の頭と終わり · SKM N3 第3部 1課)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Dalam soal susun kalimat dan rumpang N3, subjek di awal kalimat mengunci bentuk predikat di ujung kalimat. Memasangkan awal dan akhir yang tidak serasi adalah kesalahan paling umum:',
+          },
+          {
+            type: 'table',
+            headers: ['Awal Kalimat (Subjek)', 'Ujung Wajib (Predikat)', 'Contoh Alami'],
+            rows: [
+              ['理由[りゆう|N3]は / 原因[げんいん|N3]は …', '… からだ / … ためだ', '遅[おく|N4]れた 理由[りゆう|N3]は、電車[でんしゃ|N5]が 止[と|N5]まったからだ。'],
+              ['夢[ゆめ|N3]は / 目標[もくひょう|N3]は / 趣味[しゅみ|N4]は …', '… ことだ (wajib nominalisasi!)', '私[わたし|N5]の 目標[もくひょう|N3]は、今年[ことし|N5] N3に 合格[ごうかく|N3]することだ。'],
+              ['〜というのは …', '… ということだ / … という意味[いみ|N4]だ', '報連相[ほうれんそう|N3]というのは、報告[ほうこく|N3]・連絡[れんらく|N4]・相談[そうだん|N3]のことだ。'],
+              ['もし / たとえ / いくら …', '… たら・ば / … ても', 'たとえ 失敗[しっぱい|N4]しても、あきらめない。'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'newspaper-style',
+        heading: '6. Ciri Tata Bahasa Berita & Pengumuman Ringkas (新聞の文法)',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Pemotongan する di tajuk berita: 「新工場建設」 berarti 新しい工場を建設する (membaca blok 4–6 kanji berurutan sebagai frasa kata benda).',
+              'Bentuk sambung formal V-ます stem sebagai pengganti 〜て: 「雨が降り、風も強い」 setara 「雨が降って、風も強い」.',
+              'Kutipan sumber resmi di berita: 「〜と発表した」(mengumumkan bahwa...), 「〜ことが分かった」(diketahui bahwa...), 「〜見込みだ」(diperkirakan...).',
             ],
           },
         ],

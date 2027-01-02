@@ -1,6 +1,7 @@
+import { EXTRA_PITFALLS } from './pitfallsExtra';
 import type { PitfallEntry } from './schema';
 
-export const PITFALLS: PitfallEntry[] = [
+const CORE_PITFALLS: PitfallEntry[] = [
   {
     id: 'wa-vs-ga',
     title: 'は vs が',
@@ -52,9 +53,9 @@ export const PITFALLS: PitfallEntry[] = [
     decisionMatrix: {
       headers: ['Situasi', 'Pakai', 'Alasan'],
       rows: [
-        ['Menjawab "誰が来たの？"', '田中さんが来た。', 'Fokus pada "siapa" → kiri partikel.'],
-        ['Menjawab "田中さんはどう？"', '田中さんは優しい。', 'Topik sudah jelas → fokus di "baik hati".'],
-        ['Dalam klausa relatif', '私が書いた本', 'が menjaga subjek tetap terkunci di dalam blok modifier.'],
+        ['Menjawab "誰[だれ]が来[き]たの？"', '田中[たなか]さんが 来[き]た。', 'Fokus pada "siapa" → kiri partikel.'],
+        ['Menjawab "田中[たなか]さんはどう？"', '田中[たなか]さんは 優[やさ]しい。', 'Topik sudah jelas → fokus di "baik hati".'],
+        ['Dalam klausa relatif', '私[わたし]が 書[か]いた 本[ほん]', 'が menjaga subjek tetap terkunci di dalam blok modifier.'],
         ['Kontras dua objek', 'コーヒーは飲[の]むが、紅茶[こうちゃ]は飲[の]まない。', 'は secara alami memunculkan kontras.'],
       ],
     },
@@ -62,14 +63,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「誰[だれ]（　）この資料[しりょう]を作[つく]りましたか。」',
         promptId: '"Siapa yang membuat dokumen ini?"',
-        options: ['は', 'が'],
+        options: ['は', 'が', 'を', 'に'],
         answerIndex: 1,
         why: 'Setelah kata tanya subjek (誰, 何, どれ) wajib memakai が, bukan は.',
       },
       {
         promptJp: '「私[わたし]（　）日本語[にほんご]（　）少[すこ]し分[わ]かります。」',
         promptId: '"Saya mengerti bahasa Jepang sedikit."',
-        options: ['が … は', 'は … が'],
+        options: ['が … は', 'は … が', 'を … は', 'に … が'],
         answerIndex: 1,
         why: '私 adalah topik (は), sedangkan objek dari 分かる wajib ditandai が.',
       },
@@ -146,9 +147,9 @@ export const PITFALLS: PitfallEntry[] = [
     decisionMatrix: {
       headers: ['Kalimat', 'Partikel', 'Catatan'],
       rows: [
-        ['Tinggal di Jakarta', 'ジャカルタに住む (に)', 'Status keberadaan permanen.'],
-        ['Menulis dengan laptop', 'ノートPCで書く (で)', 'Alat / instrumen aksi.'],
-        ['Ada pesta di taman', '公園でパーティーがある (で)', 'Acara (event), bukan objek fisik diam.'],
+        ['Tinggal di Jakarta', 'ジャカルタに 住[す]む (に)', 'Status keberadaan permanen.'],
+        ['Menulis dengan laptop', 'ノートPCで 書[か]く (で)', 'Alat / instrumen aksi.'],
+        ['Ada pesta di taman', '公園[こうえん]で パーティーが ある (で)', 'Acara (event), bukan objek fisik diam.'],
         ['Ada kucing di taman', '公園[こうえん]に猫[ねこ]がいる (に)', 'Keberadaan makhluk hidup statis.'],
       ],
     },
@@ -156,14 +157,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「図書館[としょかん]（　）レポートを書[か]いています。」',
         promptId: '"Saya sedang menulis laporan di perpustakaan."',
-        options: ['に', 'で'],
+        options: ['に', 'で', 'を', 'へ'],
         answerIndex: 1,
         why: '書く adalah aktivitas dinamis yang berlangsung di suatu arena → wajib で.',
       },
       {
         promptJp: '「来年[らいねん]から大阪[おおさか]（　）住[す]む予定[よてい]です。」',
         promptId: '"Mulai tahun depan saya berencana tinggal di Osaka."',
-        options: ['に', 'で'],
+        options: ['に', 'で', 'を', 'へ'],
         answerIndex: 0,
         why: '住む (tinggal menetap) adalah keberadaan statis → memakai に.',
       },
@@ -263,14 +264,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「駅[えき]に（　）、すぐ電話[でんわ]してください。」',
         promptId: '"Kalau sudah sampai di stasiun, tolong langsung telepon."',
-        options: ['着[つ]くと', '着[つ]いたら'],
+        options: ['着[つ]くと', '着[つ]いたら', '着[つ]くなら', '着[つ]けば'],
         answerIndex: 1,
         why: '〜と DILARANG diikuti kalimat perintah (〜てください) atau ajakan — pakai 〜たら.',
       },
       {
-        promptJp: '「北海道[ほっかいどう]へ（　）、厚[あつ]いコートを持っていったほうがいいよ。」',
+        promptJp: '「北海道[ほっかいどう]へ（　）、厚[あつ]いコートを 持[も]っていったほうがいいよ。」',
         promptId: '"Kalau (memang mau) pergi ke Hokkaido, sebaiknya bawa mantel tebal lho."',
-        options: ['行[い]くなら', '行[い]ったら'],
+        options: ['行[い]くなら', '行[い]ったら', '行[い]くと', '行[い]っても'],
         answerIndex: 0,
         why: 'Aksi bawa mantel dilakukan SEBELUM berangkat → urutan waktu terbalik wajib pakai 〜なら.',
       },
@@ -364,14 +365,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「彼[かれ]は日本[にほん]に10年[ねん]住[す]んでいた。日本語[にほんご]が上手[じょうず]な（　）だ。」',
         promptId: '"Dia tinggal di Jepang 10 tahun. Pantas saja bahasa Jepangnya jago!" (fakta sudah terlihat)',
-        options: ['わけ', 'べき'],
+        options: ['わけ', 'べき', 'つもり', 'ところ'],
         answerIndex: 0,
         why: 'Menarik kesimpulan wajar atas fakta yang sudah tampak memakai わけだ, bukan norma べきだ.',
       },
       {
         promptJp: '「約束[やくそく]の時間[じかん]はきちんと守[まも]る（　）だ。」',
         promptId: '"Waktu janji semestinya ditepati dengan baik."',
-        options: ['はず', 'べき'],
+        options: ['はず', 'べき', 'ばかり', 'まま'],
         answerIndex: 1,
         why: 'Standar moral / kewajiban profesional ("semestinya") memakai べきだ.',
       },
@@ -463,14 +464,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「強[つよ]い風[かぜ]で窓[まど]が（　）しまった。」',
         promptId: '"Karena angin kencang, jendelanya tertutup sendiri."',
-        options: ['閉[し]まって', '閉[し]めて'],
+        options: ['閉[し]まって', '閉[し]めて', '閉[し]まれて', '閉[し]ませて'],
         answerIndex: 0,
         why: 'Partikel が menandai benda sebagai subjek yang berubah sendiri → 自動詞 閉まる.',
       },
       {
         promptJp: '「部屋[へや]を出[で]るとき、電気[でんき]を（　）ください。」',
         promptId: '"Saat keluar kamar, tolong matikan lampunya."',
-        options: ['消[き]えて', '消[け]して'],
+        options: ['消[き]えて', '消[け]して', '消[き]されて', '消[け]されて'],
         answerIndex: 1,
         why: 'Ada objek langsung を + pelaku aktif → 他動詞 消す.',
       },
@@ -566,14 +567,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「このケーキ、とても（　）ですね！」（baru melihat di etalase）',
         promptId: '"Kue ini kelihatannya enak sekali ya!"',
-        options: ['おいしそう', 'おいしいそう'],
+        options: ['おいしそう', 'おいしいそう', 'おいしくそう', 'おいしいよう'],
         answerIndex: 0,
         why: 'Kesan visual langsung = buang い → おいしそう (pakai い berarti "katanya enak").',
       },
       {
         promptJp: '「ニュースによると、明日[あした]は台風[たいふう]が来[く]る（　）。」',
         promptId: '"Menurut berita, katanya besok topan akan datang."',
-        options: ['そうだ', 'ようだ'],
+        options: ['そうだ', 'ようだ', 'みたいだ', 'はずだ'],
         answerIndex: 0,
         why: 'Mengutip berita/sumber eksplisit (〜によると) dipasangkan dengan Plain + そうだ.',
       },
@@ -649,9 +650,9 @@ export const PITFALLS: PitfallEntry[] = [
     decisionMatrix: {
       headers: ['Maksud', 'Pola Tepat', 'Arti Literal'],
       rows: [
-        ['Boleh datang', '来てもいい', 'Datang pun baik'],
-        ['Dilarang datang', '来てはいけない', 'Jika datang, tidak boleh'],
-        ['Tidak perlu datang', '来なくてもいい', 'Tidak datang pun baik'],
+        ['Boleh datang', '来[き]てもいい', 'Datang pun baik'],
+        ['Dilarang datang', '来[き]てはいけない', 'Jika datang, tidak boleh'],
+        ['Tidak perlu datang', '来[こ]なくてもいい', 'Tidak datang pun baik'],
         ['Harus datang', '来[こ]なければならない', 'Jika tidak datang, tidak jadi'],
       ],
     },
@@ -659,14 +660,14 @@ export const PITFALLS: PitfallEntry[] = [
       {
         promptJp: '「明日[あした]は祝日[しゅくじつ]だから、会社[かいしゃ]へ（　）よ。」',
         promptId: '"Besok hari libur nasional, jadi tidak perlu ke kantor kok."',
-        options: ['行[い]ってはいけない', '行[い]かなくてもいい'],
+        options: ['行[い]ってはいけない', '行[い]かなくてもいい', '行[い]かなければならない', '行[い]ってもいい'],
         answerIndex: 1,
         why: '"Tidak perlu" = 〜なくてもいい (bebas); 〜てはいけない artinya "dilarang".',
       },
       {
         promptJp: '「ここでタバコを（　）。」',
         promptId: '"Dilarang merokok di sini."',
-        options: ['吸[す]ってはいけません', '吸[す]わなくてもいいです'],
+        options: ['吸[す]ってはいけません', '吸[す]わなくてもいいです', '吸[す]ってもいいです', '吸[す]わなければなりません'],
         answerIndex: 0,
         why: 'Larangan keras memakai 〜てはいけません.',
       },
@@ -674,9 +675,17 @@ export const PITFALLS: PitfallEntry[] = [
     examples: [
       {
         id: 'pit-deo-1',
-        jp: '靴[くつ|N5]は脱[ぬ|N4]がなくてもいいですが、走[はし|N5]ってはいけません。',
+        jp: '靴[くつ|N5]は 脱[ぬ|N4]がなくてもいいですが、走[はし|N5]ってはいけません。',
         romaji: 'Kutsu wa nuganakute mo ii desu ga, hashitte wa ikemasen.',
         idTranslation: 'Sepatu tidak perlu dilepas, tetapi dilarang berlari.',
+        register: 'polite',
+        source: 'original-docs',
+      },
+      {
+        id: 'pit-deo-2',
+        jp: '安全[あんぜん|N4]のため、ヘルメットは 必[かなら|N4]ず かぶらなければなりません。',
+        romaji: 'Anzen no tame, herumetto wa kanarazu kaburanakereba narimasen.',
+        idTranslation: 'Demi keselamatan, helm wajib selalu dipakai.',
         register: 'polite',
         source: 'original-docs',
       },
@@ -684,3 +693,5 @@ export const PITFALLS: PitfallEntry[] = [
     relatedGrammarIds: ['permission-prohibition', 'obligation-noneed', 'beki-da'],
   },
 ];
+
+export const PITFALLS: PitfallEntry[] = [...CORE_PITFALLS, ...EXTRA_PITFALLS];

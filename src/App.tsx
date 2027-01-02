@@ -400,6 +400,9 @@ export default function App() {
       { id: 'youon', label: '3. Kombinasi Youon' },
       { id: 'sound-rules', label: '4. Aturan Bunyi Penting' },
       { id: 'confusables', label: '5. Huruf Sering Tertukar' },
+      { id: 'extended-katakana', label: '6. Katakana Serapan Asing' },
+      { id: 'mora-pitch', label: '7. Ritme Mora & Pitch' },
+      { id: 'quick-check', label: '8. Cek Huruf Mirip' },
     ];
     metaLevel = 'N5';
   } else if (route.section === 'guides') {
@@ -510,12 +513,25 @@ export default function App() {
     tocItems = [
       { id: 'comparison', label: 'Perbandingan' },
       { id: 'matrix', label: 'Tabel Keputusan' },
+      ...(entry.quickChecks?.length ? [{ id: 'quick-check', label: 'Cek Insting Cepat' }] : []),
       { id: 'examples', label: 'Contoh' },
     ];
     metaLevel = entry.level;
     metaPareto = entry.pareto;
     metaBindings = entry.sourceBindings;
   } else if (route.section === 'reading') {
+    const rIdx = Math.max(
+      0,
+      route.id ? data.readings.findIndex((r) => r.id === route.id) : 0
+    );
+    const defaultReadingPrev: PagerLink | undefined =
+      rIdx > 0
+        ? { label: data.readings[rIdx - 1].title, route: { section: 'reading', id: data.readings[rIdx - 1].id } }
+        : undefined;
+    const defaultReadingNext: PagerLink | undefined =
+      rIdx < data.readings.length - 1
+        ? { label: data.readings[rIdx + 1].title, route: { section: 'reading', id: data.readings[rIdx + 1].id } }
+        : undefined;
     mainNode = (
       <ReadingView
         key={route.id ?? 'reading-default'}
@@ -530,8 +546,8 @@ export default function App() {
         onToggleMastered={toggleMastered}
         notes={notes}
         onSaveNote={saveNote}
-        prev={activeTunnel ? tunnelPrev : undefined}
-        next={activeTunnel ? tunnelNext : undefined}
+        prev={activeTunnel ? tunnelPrev : defaultReadingPrev}
+        next={activeTunnel ? tunnelNext : defaultReadingNext}
       />
     );
     metaLevel = 'N5–N3';
@@ -554,6 +570,8 @@ export default function App() {
         initialChar={route.char}
         showRomaji={showRomaji}
         recallMode={recallMode}
+        mastered={mastered}
+        onToggleMastered={toggleMastered}
       />
     );
     metaLevel = 'N5–N3';
@@ -569,6 +587,8 @@ export default function App() {
         showRomaji={showRomaji}
         recallMode={recallMode}
         initialClusterId={route.clusterId}
+        mastered={mastered}
+        onToggleMastered={toggleMastered}
       />
     );
     metaLevel = 'N5–N3';

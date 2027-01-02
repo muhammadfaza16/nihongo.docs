@@ -28,7 +28,7 @@ export const VOCAB_SSW_N3_CORE: VocabCluster[] = [
     title: 'Kata Benda Abstrak & Analisis Wacana (JLPT N3)',
     description: 'Kata benda konseptual yang mendominasi teks bacaan (Dokkai) dan soal kosakata JLPT N3.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: [
       { id: 'vna-01', wordJp: '影響[えいきょう|N3] (を与[あた|N3]える / を受[う|N4]ける)', reading: 'えいきょう', meaningId: 'pengaruh・dampak (memberi dampak / terkena dampak)', pos: 'n / v-suru', level: 'N3', pareto: 'core', exampleJp: '睡眠不足[すいみんぶそく|N3]は 作業[さぎょう|N3]の 安全[あんぜん|N4]に 悪[わる|N5]い 影響[えいきょう|N3]を 与[あた|N3]えます。', exampleId: 'Kurang tidur memberikan dampak buruk bagi keselamatan kerja.' },
@@ -45,7 +45,7 @@ export const VOCAB_SSW_N3_CORE: VocabCluster[] = [
     title: 'Verba Argumentasi, Solusi & Sikap Kerja (JLPT N3)',
     description: 'Kata kerja level menengah N3 untuk menyelesaikan masalah, menyampaikan opini, dan mengelola tugas.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: [
       { id: 'vnd-01', wordJp: '解決[かいけつ|N3]する / 対応[たいおう|N3]する', reading: 'かいけつする / たいおうする', meaningId: 'menyelesaikan masalah hingga tuntas / menangani・merespons situasi (に)', pos: 'v-suru', level: 'N3', pareto: 'core', exampleJp: 'みんなで 協力[きょうりょく|N3]して トラブルを 早[はや|N5]く 解決[かいけつ|N3]できました。', exampleId: 'Berkat kerja sama semuanya, masalahnya dapat cepat diselesaikan.' },

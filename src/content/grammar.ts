@@ -1,3 +1,5 @@
+import { GRAMMAR_CHECKS_FINAL } from './grammarChecksFinal';
+import { ensureGrammarDepth } from './grammarDepthFinal';
 import { GRAMMAR_ENRICHMENT } from './grammarEnrichment';
 import { GRAMMAR_EXTRA_ENTRIES } from './grammarExtra';
 import { GRAMMAR_EXTRA_EXAMPLES } from './grammarExtraExamples';
@@ -6,6 +8,7 @@ import { GRAMMAR_MNN_ENTRIES } from './grammarMnn';
 import { GRAMMAR_SKM_N3_ENTRIES } from './grammarSkmN3';
 import { GRAMMAR_QUICK_CHECKS, GRAMMAR_STUDY_ORDER } from './grammarStudyMeta';
 import { GRAMMAR_V3_ENTRIES } from './grammarV3';
+import { GRAMMAR_V4_FINAL_ENTRIES } from './grammarV4Final';
 import type { GrammarCategory, GrammarEntry } from './schema';
 
 export const GRAMMAR_CATEGORIES: Array<{
@@ -1177,16 +1180,6 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
   },
 ];
 
-const LEVEL_ORDER: Record<GrammarEntry['level'], number> = { N5: 0, N4: 1, N3: 2 };
-const CATEGORY_ORDER: Record<GrammarCategory, number> = {
-  particles: 0,
-  'aspect-time': 1,
-  'deontic-ability': 2,
-  'logic-clauses': 3,
-  'epistemic-quote': 4,
-  'voice-keigo': 5,
-};
-
 export const GRAMMAR_ENTRIES: GrammarEntry[] = [
   ...GRAMMAR_FOUNDATION_MNN,
   ...CORE_GRAMMAR_BASE,
@@ -1194,12 +1187,13 @@ export const GRAMMAR_ENTRIES: GrammarEntry[] = [
   ...GRAMMAR_MNN_ENTRIES,
   ...GRAMMAR_SKM_N3_ENTRIES,
   ...GRAMMAR_V3_ENTRIES,
+  ...GRAMMAR_V4_FINAL_ENTRIES,
 ]
   .map((entry) => {
     const extra = GRAMMAR_ENRICHMENT[entry.id];
     const moreExamples = GRAMMAR_EXTRA_EXAMPLES[entry.id];
-    const extraChecks = GRAMMAR_QUICK_CHECKS[entry.id];
-    return {
+    const extraChecks = GRAMMAR_QUICK_CHECKS[entry.id] ?? GRAMMAR_CHECKS_FINAL[entry.id];
+    return ensureGrammarDepth({
       ...entry,
       studyOrder: entry.studyOrder ?? GRAMMAR_STUDY_ORDER[entry.id],
       quickChecks: entry.quickChecks ?? extraChecks,
@@ -1208,12 +1202,6 @@ export const GRAMMAR_ENTRIES: GrammarEntry[] = [
       formationTable: entry.formationTable ?? extra?.formationTable,
       illegalTraps: entry.illegalTraps ?? extra?.illegalTraps,
       miniDiff: entry.miniDiff ?? extra?.miniDiff,
-    };
+    });
   })
-  .sort((a, b) => {
-    const catDiff = CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category];
-    if (catDiff !== 0) return catDiff;
-    const lvlDiff = LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level];
-    if (lvlDiff !== 0) return lvlDiff;
-    return (a.studyOrder ?? 999) - (b.studyOrder ?? 999);
-  });
+  .sort((a, b) => (a.studyOrder ?? 999) - (b.studyOrder ?? 999));

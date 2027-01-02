@@ -328,3 +328,120 @@ export const CONFUSABLE_GROUPS: ConfusableGroup[] = [
     ],
   },
 ];
+
+export interface ExtendedKatakanaRow {
+  group: string;
+  items: Array<{ k: string; r: string; example: string; meaning: string }>;
+}
+
+/**
+ * Extended Katakana combinations (外来語専用音) required for foreign names,
+ * workplace tools, and loanwords (DIJG Appendix 1).
+ */
+export const EXTENDED_KATAKANA_ROWS: ExtendedKatakanaRow[] = [
+  {
+    group: 'F (ファ行)',
+    items: [
+      { k: 'ファ', r: 'fa', example: 'ファイル', meaning: 'file / map dokumen' },
+      { k: 'フィ', r: 'fi', example: 'フィルム', meaning: 'film / plastik pembungkus' },
+      { k: 'フェ', r: 'fe', example: 'カフェ', meaning: 'kafe' },
+      { k: 'フォ', r: 'fo', example: 'フォークリフト', meaning: 'forklift (gudang/pabrik)' },
+    ],
+  },
+  {
+    group: 'T / D (ティ・ディ)',
+    items: [
+      { k: 'ティ', r: 'ti', example: 'パーティー', meaning: 'pesta / perayaan' },
+      { k: 'ディ', r: 'di', example: 'ディレクター', meaning: 'direktur / pengarah' },
+      { k: 'トゥ', r: 'tu', example: 'タトゥー', meaning: 'tato' },
+      { k: 'ドゥ', r: 'du', example: 'ドゥー', meaning: 'bunyi "du" (nama asing)' },
+    ],
+  },
+  {
+    group: 'SH / J / CH (シェ・チェ)',
+    items: [
+      { k: 'シェ', r: 'she', example: 'シェア', meaning: 'berbagi (share)' },
+      { k: 'ジェ', r: 'je', example: 'ジェット', meaning: 'jet / semburan' },
+      { k: 'チェ', r: 'che', example: 'チェック', meaning: 'pengecekan (check K3)' },
+    ],
+  },
+  {
+    group: 'W / V (ウィ・ヴ)',
+    items: [
+      { k: 'ウィ', r: 'wi', example: 'ウイルス', meaning: 'virus' },
+      { k: 'ウェ', r: 'we', example: 'ウェブサイト', meaning: 'situs web' },
+      { k: 'ウォ', r: 'wo', example: 'ウォーター', meaning: 'air minum (water)' },
+      { k: 'ヴ', r: 'vu / v', example: 'ヴァイオリン', meaning: 'biola (bunyi v)' },
+    ],
+  },
+  {
+    group: 'TS (ツァ行)',
+    items: [
+      { k: 'ツァ', r: 'tsa', example: 'モーツァルト', meaning: 'Mozart' },
+      { k: 'ツェ', r: 'tse', example: 'ツェルト', meaning: 'tenda darurat' },
+      { k: 'ツォ', r: 'tso', example: 'カンツォーネ', meaning: 'canzone' },
+    ],
+  },
+];
+
+export const PITCH_MORA_EXAMPLES = [
+  {
+    pair: 'びょういん (4 ketuk) vs びよういん (5 ketuk)',
+    beats: 'びょ・う・い・ん  vs  び・よ・う・い・ん',
+    sayA: 'びょういん',
+    sayB: 'びよういん',
+    meaning: 'Rumah sakit (病院) vs Salon kecantikan (美容院) — huruf ょ kecil menyatu jadi 1 ketukan!',
+  },
+  {
+    pair: 'はし (H-L) vs はし (L-H)',
+    beats: 'HA-shi (turun)  vs  ha-SHI (naik)',
+    sayA: 'はし',
+    sayB: 'はし',
+    meaning: 'Sumpit (箸: HA-shi) vs Jembatan (橋: ha-SHI).',
+  },
+  {
+    pair: 'あめ (H-L) vs あめ (L-H)',
+    beats: 'A-me (turun)  vs  a-ME (naik)',
+    sayA: 'あめ',
+    sayB: 'あめ',
+    meaning: 'Hujan (雨: A-me) vs Permen (飴: a-ME).',
+  },
+  {
+    pair: 'きって (3 ketuk) vs きて (2 ketuk)',
+    beats: 'き・っ・て  vs  き・て',
+    sayA: 'きって',
+    sayB: 'きて',
+    meaning: 'Prangko (切手) vs Datanglah (来て) — っ kecil tetap dihitung 1 ketukan diam penuh.',
+  },
+];
+
+export const KANA_CONFUSABLE_CHECKS = [
+  {
+    promptJp: '「（　）フト」— Bacaan yang benar untuk "shift kerja" (shifuto) adalah...',
+    promptId: 'Bedakan シ (shi) vs ツ (tsu) vs ソ (so) vs ン (n).',
+    options: ['シ (シフト)', 'ツ (ツフト)', 'ソ (ソフト)', 'ン (ンフト)'],
+    answerIndex: 0,
+    why: 'シ (shi) punya 2 titik bertumpuk vertikal dan garis menyapu ke atas → シフト (shifuto).',
+  },
+  {
+    promptJp: '「パソコ（　）」— Huruf penutup yang benar untuk "pasokon" (PC) adalah...',
+    promptId: 'Bedakan ン (n) vs ソ (so) di akhir kata.',
+    options: ['ン (パソコン)', 'ソ (パソコソ)', 'シ (パソコシ)', 'ツ (パソコツ)'],
+    answerIndex: 0,
+    why: 'ン (n) titiknya lebih mendatar dan garis panjangnya menyapu dari kiri bawah ke kanan atas.',
+  },
+  {
+    promptJp: '「チェ（　）ク」— Cara menuliskan bunyi jeda konsonan pada "chekku" (cek) adalah...',
+    promptId: 'Pilih sokuon Katakana yang tepat (ツ kecil vs besar).',
+    options: ['ッ (チェック)', 'ツ (チェツク)', 'シ (チェシク)', 'ー (チェーク)'],
+    answerIndex: 0,
+    why: 'Jeda konsonan ganda (kk) di Katakana ditulis dengan ッ berukuran kecil: チェック.',
+  },
+  {
+    promptJp: '「わ・れ・ね」— Huruf Hiragana yang dibaca "ne" (memiliki simpul bulat di kanan bawah) adalah...',
+    promptId: 'Fokus pada ujung kanan bawah huruf.',
+    options: ['ね', 'れ', 'わ', 'ぬ'],
+    answerIndex: 0,
+    why: 'ね (ne) berakhir dengan simpul kecil di kanan bawah; れ (re) mencuat ke luar; わ (wa) melengkung halus ke dalam.',
+  },
+];

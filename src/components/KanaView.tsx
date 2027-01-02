@@ -2,14 +2,17 @@ import { useState } from 'react';
 import {
   CONFUSABLE_GROUPS,
   DAKUTEN_ROWS,
+  EXTENDED_KATAKANA_ROWS,
   GOJUON_ROWS,
+  KANA_CONFUSABLE_CHECKS,
+  PITCH_MORA_EXAMPLES,
   YOUON_ROWS,
   type KanaCell,
   type KanaRow,
 } from '../content/kana';
 import type { ActiveRoute } from '../content/schema';
-import { speakJapanese } from '../lib/speech';
-import { DocPager, MasteryToggle, PersonalNote, type PagerLink } from './StudyTools';
+import { isSpeechSupported, speakJapanese } from '../lib/speech';
+import { ContrastCheckSection, DocPager, MasteryToggle, PersonalNote, type PagerLink } from './StudyTools';
 
 type KanaDisplay = 'hiragana' | 'katakana' | 'both';
 
@@ -320,6 +323,102 @@ export function KanaView({
           ))}
         </div>
       </section>
+
+      <section id="extended-katakana" className="section-block">
+        <h2 className="section-heading">6. Katakana Serapan Asing (外来語専用音)</h2>
+        <p className="prose-p">
+          Kombinasi vokal kecil (<code>ァ・ィ・ゥ・ェ・ォ</code>) dipakai untuk menuliskan bunyi asing seperti <code>fa / ti / di / che / wi / v</code> — sangat penting untuk menulis nama Indonesia dan membaca istilah kerja lapangan. Klik setiap kombinasi untuk mendengar pelafalannya.
+        </p>
+        <div className="table-wrap">
+          <table className="docs-table">
+            <thead>
+              <tr>
+                <th>Kelompok</th>
+                <th>Kombinasi & Bunyi</th>
+                <th>Contoh Istilah Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EXTENDED_KATAKANA_ROWS.map((row) => (
+                <tr key={row.group}>
+                  <td><strong>{row.group}</strong></td>
+                  <td>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {row.items.map((it) => (
+                        <button
+                          key={it.k}
+                          type="button"
+                          className="chip-btn jp"
+                          onClick={() => speakJapanese(it.example, 0.9)}
+                          title={`Dengar contoh ${it.example}`}
+                        >
+                          <strong>{it.k}</strong> <span className="mono" style={{ fontSize: 11 }}>{it.r}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </td>
+                  <td style={{ fontSize: 13 }}>
+                    {row.items.map((it, idx) => (
+                      <span key={it.k}>
+                        {idx > 0 && ' · '}
+                        <span className="jp" style={{ fontWeight: 600 }}>{it.example}</span> ({it.meaning})
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="mora-pitch" className="section-block">
+        <h2 className="section-heading">7. Ritme Ketukan (Mora) & Intonasi Dasar (Pitch Accent)</h2>
+        <p className="prose-p">
+          Bahasa Jepang berbasis <strong>ketukan rata (mora)</strong>, bukan tekanan keras seperti bahasa Inggris. Setiap 1 kana normal, <code>っ</code> kecil, <code>ー</code> panjang, dan <code>ん</code> bernilai tepat <strong>1 ketukan penuh</strong>; sedangkan kombinasi <em>youon</em> (<code>びょ</code>, <code>しゃ</code>) menyatu menjadi 1 ketukan.
+        </p>
+        <div className="table-wrap">
+          <table className="docs-table">
+            <thead>
+              <tr>
+                <th>Pasangan Kritis</th>
+                <th>Pola Ketukan / Nada</th>
+                <th>Perbedaan Makna</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PITCH_MORA_EXAMPLES.map((m, idx) => (
+                <tr key={idx}>
+                  <td className="jp">
+                    <strong>{m.pair}</strong>
+                    {isSpeechSupported() && (
+                      <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
+                        <button type="button" className="text-action" onClick={() => speakJapanese(m.sayA, 0.85)}>
+                          dengar A
+                        </button>
+                        <button type="button" className="text-action" onClick={() => speakJapanese(m.sayB, 0.85)}>
+                          dengar B
+                        </button>
+                      </div>
+                    )}
+                  </td>
+                  <td className="mono" style={{ fontSize: 12.5 }}>{m.beats}</td>
+                  <td>{m.meaning}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <ContrastCheckSection
+        checks={KANA_CONFUSABLE_CHECKS}
+        furiganaMode="off"
+        showRomaji={false}
+        title="8. Cek Cepat Huruf Mirip & Katakana Kerja"
+        collapsible
+        defaultOpen={false}
+      />
 
       <MasteryToggle mastered={isMastered} onToggle={onToggleMastered} />
       <PersonalNote key="kana" note={note} onSave={onSaveNote} />

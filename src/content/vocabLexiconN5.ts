@@ -75,7 +75,7 @@ export const VOCAB_LEXICON_N5: VocabCluster[] = [
       ['ln5-044', '歌[うた|N5]', 'うた', 'lagu', 'noun', '日本[にほん|N5]の 歌[うた|N5]を 歌[うた|N5]います。', 'Menyanyikan lagu Jepang.'],
       ['ln5-045', '旅行[りょこう|N5]', 'りょこう', 'perjalanan wisata', 'n / v-suru', '連休[れんきゅう|N3]に 京都[きょうと|N5]へ 旅行[りょこう|N5]します。', 'Berwisata ke Kyoto saat libur panjang.'],
       ['ln5-046', '料理[りょうり|N5]', 'りょうり', 'masakan / memasak', 'n / v-suru', '週末[しゅうまつ|N4]は 自分[じぶん|N4]で 料理[りょうり|N5]します。', 'Saat akhir pekan saya memasak sendiri.'],
-      ['ln5-047', '紙[かみ|N5]', 'かみ', 'kertas', 'noun', '白い 紙[かみ|N5]に メモを 書[か|N5]きます。', 'Menulis catatan di kertas putih.'],
+      ['ln5-047', '紙[かみ|N5]', 'かみ', 'kertas', 'noun', '白[しろ|N5]い 紙[かみ|N5]に メモを 書[か|N5]きます。', 'Menulis catatan di kertas putih.'],
       ['ln5-048', '色[いろ|N5]', 'いろ', 'warna', 'noun', 'ヘルメットの色[いろ|N5]で 役割[やくわり|N3]が 違[ちが|N5]います。', 'Peran kerjanya berbeda tergantung warna helm.'],
       ['ln5-049', '声[こえ|N5]', 'こえ', 'suara (manusia/hewan)', 'noun', '挨拶[あいさつ|N4]は 大[おお|N5]きい 声[こえ|N5]で 言[い|N5]います。', 'Ucapkan salam dengan suara lantang.'],
       ['ln5-050', '音[おと|N5]', 'おと', 'bunyi / suara benda', 'noun', 'ドアが 閉[し|N5]まる 音[おと|N5]が しました。', 'Terdengar bunyi pintu tertutup.'],

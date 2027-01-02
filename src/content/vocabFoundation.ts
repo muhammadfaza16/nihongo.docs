@@ -141,7 +141,7 @@ export const VOCAB_FOUNDATION_CLUSTERS: VocabCluster[] = [
         level: 'N5',
         pareto: 'core',
         note: 'Wajib partikel に (友達に会う · bukan *を!)',
-        exampleJp: '日曜日[にちようび|N5]に 駅[えき|N5]で 同じ 国[くに|N5]の 友達[ともだち|N5]に 会[あ|N5]いました。',
+        exampleJp: '日曜日[にちようび|N5]に 駅[えき|N5]で 同[おな|N5]じ 国[くに|N5]の 友達[ともだち|N5]に 会[あ|N5]いました。',
         exampleId: 'Hari Minggu saya bertemu teman senegara di stasiun.',
       },
     ],

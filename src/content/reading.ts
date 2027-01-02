@@ -1,3 +1,4 @@
+import { CORE_READING_QUESTIONS, EXTRA_READING_PASSAGES } from './readingExtraFinal';
 import { WORKPLACE_READING_PASSAGES } from './readingWorkplace';
 import type { ReadingPassage } from './schema';
 
@@ -6,52 +7,52 @@ const CORE_READING_PASSAGES: ReadingPassage[] = [
   {
     id: 'n5-morning-routine',
     title: 'Rutinitas Pagi di Stasiun',
-    titleJp: '朝[あさ|N5]の習慣[しゅうかん|N3]',
+    titleJp: '朝[あさ|N5]の 習慣[しゅうかん|N3]',
     level: 'N5',
     topic: 'Kehidupan Harian',
-    summary: 'Teks pendek untuk melatih partikel inti (は/が/を/に/で) dan urutan waktu (〜て / 〜前に).',
+    summary: 'Teks pendek 100% tata bahasa N5 untuk melatih partikel inti (は/が/を/に/で/から〜まで) dan bentuk sopan 〜ます.',
     readingFocus: [
-      'Bedakan に (titik waktu 7時に) dan で (alat/lokasi).',
+      'Bedakan に (titik waktu 7時に) dan で (lokasi aktivitas 電車で).',
       'Perhatikan subjek "saya" yang dihilangkan secara alami di seluruh paragraf.',
     ],
     sourceBindings: [{ slotId: 'original-docs', status: 'active' }],
     sentences: [
       {
         id: 'r-n5-1',
-        jp: '毎日[まいにち|N5]7時[じ|N5]に起[お|N5]きて、すぐコーヒーを飲[の|N5]む。',
-        chunkedJp: '毎日[まいにち|N5]7時[じ|N5]に起[お|N5]きて、／ すぐコーヒーを飲[の|N5]む。',
-        romaji: 'Mainichi shichiji ni okite, sugu koohii o nomu.',
-        idTranslation: 'Setiap hari saya bangun jam 7, lalu langsung minum kopi.',
-        grammarRefs: ['ni-particle', 'o-particle'],
+        jp: '毎日[まいにち|N5] 7時[しちじ|N5]に 起[お|N5]きます。すぐ コーヒーを 飲[の|N5]みます。',
+        chunkedJp: '毎日[まいにち|N5] 7時[しちじ|N5]に 起[お|N5]きます。／ すぐ コーヒーを 飲[の|N5]みます。',
+        romaji: 'Mainichi shichiji ni okimasu. Sugu koohii o nomimasu.',
+        idTranslation: 'Setiap hari saya bangun jam 7. Lalu langsung minum kopi.',
+        grammarRefs: ['ni-particle', 'o-particle', 'verb-masu-tense'],
       },
       {
         id: 'r-n5-2',
-        jp: '家[いえ|N5]を出[で|N5]る前[まえ|N5]に、天気[てんき|N5]を確認[かくにん|N3]する。',
-        chunkedJp: '[家[いえ|N5]を出[で|N5]る] 前[まえ|N5]に、／ 天気[てんき|N5]を確認[かくにん|N3]する。',
-        romaji: 'Ie o deru mae ni, tenki o kakunin suru.',
-        idTranslation: 'Sebelum keluar rumah, saya mengecek cuaca.',
-        note: 'を pada 家を出る menandai titik yang ditinggalkan.',
+        jp: '7時[しちじ|N5]半[はん|N5]に 家[いえ|N5]を 出[で|N5]ます。駅[えき|N5]まで 歩[ある|N5]きます。',
+        chunkedJp: '7時[しちじ|N5]半[はん|N5]に 家[いえ|N5]を 出[で|N5]ます。／ 駅[えき|N5]まで 歩[ある|N5]きます。',
+        romaji: 'Shichijihan ni ie o demasu. Eki made arukimasu.',
+        idTranslation: 'Pukul 7:30 saya keluar rumah. Saya berjalan kaki sampai stasiun.',
+        note: 'を pada 家を出ます menandai titik yang ditinggalkan.',
         vocabGloss: [
-          { word: '確認する', reading: 'かくにんする', meaning: 'mengecek / memastikan' },
-          { word: '天気', reading: 'てんき', meaning: 'cuaca' },
+          { word: '家を出ます', reading: 'いえをでます', meaning: 'keluar/berangkat dari rumah' },
+          { word: '歩きます', reading: 'あるきます', meaning: 'berjalan kaki' },
         ],
-        grammarRefs: ['o-particle', 'nagara-time'],
+        grammarRefs: ['o-particle', 'basic-particles-pack'],
       },
       {
         id: 'r-n5-3',
-        jp: '駅[えき|N5]まで歩[ある|N5]きながら、日本語[にほんご|N5]のポッドキャストを聞[き|N5]いている。',
-        chunkedJp: '[駅[えき|N5]まで歩[ある|N5]きながら]、／ 日本語[にほんご|N5]のポッドキャストを聞[き|N5]いている。',
-        romaji: 'Eki made arukinagara, nihongo no poddokyasuto o kiite iru.',
-        idTranslation: 'Sambil berjalan ke stasiun, saya mendengarkan podcast bahasa Jepang.',
-        grammarRefs: ['nagara-time', 'te-iru'],
+        jp: '駅[えき|N5]から 会社[かいしゃ|N5]まで 電車[でんしゃ|N5]で 行[い|N5]きます。',
+        chunkedJp: '駅[えき|N5]から 会社[かいしゃ|N5]まで ／ 電車[でんしゃ|N5]で 行[い|N5]きます。',
+        romaji: 'Eki kara kaisha made densha de ikimasu.',
+        idTranslation: 'Dari stasiun sampai perusahaan saya pergi naik kereta.',
+        grammarRefs: ['basic-particles-pack', 'de-particle'],
       },
       {
         id: 'r-n5-4',
-        jp: '電車[でんしゃ|N5]の中[なか|N5]は静[しず|N4]かなので、10分[ぷん|N5]だけでも記事[きじ|N3]が読[よ|N5]める。',
-        chunkedJp: '電車[でんしゃ|N5]の中[なか|N5]は静[しず|N4]かなので、／ 10分[ぷん|N5]だけでも記事[きじ|N3]が読[よ|N5]める。',
-        romaji: 'Densha no naka wa shizuka na node, juppun dake demo kiji ga yomeru.',
-        idTranslation: 'Karena di dalam kereta tenang, 10 menit saja pun saya bisa membaca artikel.',
-        grammarRefs: ['kara-vs-node', 'potential-koto'],
+        jp: '電車[でんしゃ|N5]の 中[なか|N5]は 静[しず|N4]かです。10分[じゅっぷん|N5] 電車[でんしゃ|N5]で 本[ほん|N5]を 読[よ|N5]みます。',
+        chunkedJp: '電車[でんしゃ|N5]の 中[なか|N5]は 静[しず|N4]かです。／ 10分[じゅっぷん|N5] 電車[でんしゃ|N5]で 本[ほん|N5]を 読[よ|N5]みます。',
+        romaji: 'Densha no naka wa shizuka desu. Juppun densha de hon o yomimasu.',
+        idTranslation: 'Di dalam kereta tenang. Selama 10 menit saya membaca buku di kereta.',
+        grammarRefs: ['wa-particle', 'de-particle', 'verb-masu-tense'],
       },
     ],
   },
@@ -501,6 +502,10 @@ const CORE_READING_PASSAGES: ReadingPassage[] = [
 ];
 
 export const READING_PASSAGES: ReadingPassage[] = [
-  ...CORE_READING_PASSAGES,
+  ...CORE_READING_PASSAGES.map((p) => ({
+    ...p,
+    questions: p.questions ?? CORE_READING_QUESTIONS[p.id],
+  })),
   ...WORKPLACE_READING_PASSAGES,
+  ...EXTRA_READING_PASSAGES,
 ];

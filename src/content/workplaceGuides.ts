@@ -99,6 +99,41 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
           },
         ],
       },
+      {
+        id: 'cushion-words-chat',
+        heading: '4. クッション言葉 (Bantalan Sopan) & Etika Telepon/Chat Kerja',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Sebelum meminta tolong, menyela, atau menolak di kantor Jepang, letakkan "kata bantalan" (クッション言葉) di depan kalimat agar tidak terdengar kasar atau memerintah:',
+          },
+          {
+            type: 'table',
+            headers: ['Bantalan Sopan', 'Fungsi & Waktu Pakai', 'Contoh Penggunaan Nyata'],
+            rows: [
+              ['恐[おそ|N3]れ入[い|N5]りますが、…', 'Permisi/mohon maaf sebelum meminta tolong atau bertanya ke atasan/klien', '恐[おそ|N3]れ入[い|N5]りますが、もう一度[いちど|N5] お名前[なまえ|N5]を お願[ねが|N4]いできますか。'],
+              ['お手数[てすう|N3]をおかけしますが、…', 'Meminta lawan bicara melakukan tugas tambahan (isi formulir, cek file)', 'お手数[てすう|N3]ですが、こちらに サインを お願[ねが|N4]いいたします。'],
+              ['差[さ|N3]し支[つか|N3]えなければ、…', 'Bertanya hal agak pribadi/jadwal ("jika tidak keberatan...")', '差[さ|N3]し支[つか|N3]えなければ、ご都合[つごう|N4]の いい 日[ひ|N5]を 教[おし|N4]えていただけますか。'],
+              ['あいにく … / 申[もう|N3]し訳[わけ|N3]ございませんが、…', 'Menolak permintaan atau mengabari ketidakhadiran dengan lembut', 'あいにく 部長[ぶちょう|N4]は 只今[ただいま|N3] 席[せき|N3]を 外[はず|N3]しております。'],
+            ],
+          },
+          {
+            type: 'code-pattern',
+            codeLines: [
+              {
+                label: 'Angkat Telepon Kantor',
+                jp: 'お電話[でんわ|N5]ありがとうございます。〇〇会社[かいしゃ|N5]の [Nama] でございます。',
+                note: 'Jangan pernah pakai もしもし saat menerima telepon resmi perusahaan!',
+              },
+              {
+                label: 'Chat Kerja (LINE / Slack)',
+                jp: 'お疲[つか|N4]れ様[さま|N4]です。[Nama] です。明日[あした|N5]の シフトについて 確認[かくにん|N3]させてください。よろしく お願[ねが|N4]いいたします。',
+                note: 'Selalu buka dengan お疲れ様です + sebutkan nama + inti singkat + tutup dengan よろしくお願いいたします.',
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
@@ -207,7 +242,7 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
               },
               {
                 label: 'Minta Lebih Pelan',
-                jp: '恐[おそ|N3]れ入[い|N3]りますが、もう少し ゆっくり 話[はな|N5]していただけますか。',
+                jp: '恐[おそ|N3]れ入[い|N3]りますが、もう 少[すこ|N5]し ゆっくり 話[はな|N5]していただけますか。',
                 note: 'Mohon maaf, bolehkah berbicara sedikit lebih perlahan?',
               },
             ],

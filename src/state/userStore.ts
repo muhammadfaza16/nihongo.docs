@@ -27,6 +27,10 @@ export function routeToMasteryKey(route: ActiveRoute): string | null {
       return route.id ? `reading:${route.id}` : null;
     case 'spoken':
       return 'spoken';
+    case 'kanji':
+      return route.char ? `kanji:${route.char}` : 'kanji';
+    case 'vocab':
+      return route.clusterId ? `vocab:${route.clusterId}` : 'vocab';
     default:
       return null;
   }

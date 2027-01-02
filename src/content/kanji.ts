@@ -429,10 +429,113 @@ const COMP_NORM: Record<string, string> = {
   '亻': '人',
   '扌': '手',
   '忄': '心',
+  '刂': '刀',
+  '灬': '火',
+  '礻': '示',
+  '衤': '衣',
+  '飠': '食',
+  '犭': '犬',
+};
+
+const COMPONENT_GLOSS: Record<string, string> = {
+  人: 'orang',
+  口: 'mulut/ucapan',
+  日: 'matahari/waktu',
+  月: 'bulan/tubuh',
+  水: 'air/cairan',
+  木: 'pohon/kayu',
+  土: 'tanah/tempat',
+  心: 'hati/perasaan',
+  手: 'tangan/aksi',
+  言: 'kata/bahasa',
+  辶: 'jalan/gerak',
+  宀: 'atap/rumah',
+  目: 'mata/pandangan',
+  刀: 'pisau/potong',
+  女: 'wanita/relasi',
+  貝: 'kerang/nilai uang',
+  糸: 'benang/ikatan',
+  力: 'tenaga/usaha',
+  門: 'gerbang/pintu',
+  艹: 'rumput/tanaman',
+  田: 'sawah/bidang',
+  大: 'besar',
+  小: 'kecil',
+  火: 'api/panas',
+  立: 'berdiri',
+  白: 'putih/jelas',
+  米: 'beras/butir',
+  夕: 'senja/malam',
+  儿: 'kaki/orang',
+  攵: 'ketukan/tindakan',
+  巾: 'kain/bendera',
+  示: 'altar/tanda',
+  寸: 'ukuran/tangan',
+  金: 'logam/uang',
+  竹: 'bambu',
+  車: 'roda/kendaraan',
+  食: 'makanan',
+  广: 'bangunan/ruang',
+  阝: 'bukit/kota',
+  彳: 'langkah/jalan',
+  雨: 'hujan/cuaca',
+  山: 'gunung',
+  石: 'batu',
+  王: 'raja/permata',
+  禾: 'padi/tanaman',
+  衣: 'pakaian',
+  犬: 'anjing/hewan',
+  耳: 'telinga/dengar',
+  足: 'kaki/langkah',
+  頁: 'kepala/halaman',
+  馬: 'kuda',
+  鳥: 'burung',
+  魚: 'ikan',
+  虫: 'serangga',
+  疒: 'penyakit',
+  囗: 'batas/kurungan',
+  宀_alt: 'atap',
+  亠: 'tutup atas',
+  夂: 'melangkah',
+  冂: 'bingkai luar',
+  冖: 'penutup',
+  丷: 'terbelah',
+  十: 'sepuluh/penuh',
+  一: 'satu/garis',
+  二: 'dua',
+  八: 'delapan/terpisah',
+  工: 'kerja/kerajinan',
+  止: 'berhenti',
+  正: 'benar/lurus',
+  生: 'hidup/tumbuh',
+  見: 'melihat',
+  自: 'diri sendiri',
+  方: 'arah/cara',
+  文: 'tulisan/pola',
+  古: 'lama/tua',
+  中: 'tengah',
+  上: 'atas',
+  下: 'bawah',
 };
 
 const normalizeComps = (comps: string[]) =>
   Array.from(new Set(comps.map((c) => COMP_NORM[c] ?? c)));
+
+function buildSemanticNote(raw: RawOpenKanji, normComps: string[]): string {
+  const glossed = normComps
+    .filter((c) => c !== raw.char)
+    .map((c) => (COMPONENT_GLOSS[c] ? `${c} (${COMPONENT_GLOSS[c]})` : c));
+  const freqLabel = raw.freq < 9000 ? ` · frekuensi #${raw.freq}` : '';
+  const leadMeaning = raw.meaningId.split(',')[0].trim();
+
+  if (glossed.length >= 2) {
+    return `Gabungan ${glossed.slice(0, 3).join(' + ')} → membentuk makna "${leadMeaning}" (${raw.strokes} coretan${freqLabel}).`;
+  }
+  if (glossed.length === 1) {
+    return `Berakar pada unsur ${glossed[0]} untuk menandai konsep "${leadMeaning}" (${raw.strokes} coretan${freqLabel}).`;
+  }
+  return `Piktogram/bentuk dasar mandiri yang melambangkan "${leadMeaning}" (${raw.strokes} coretan${freqLabel}).`;
+}
 
 const curatedMap = new Map<string, KanjiEntry>(
   CURATED_KANJI_ENTRIES.map((k) => [
@@ -448,11 +551,13 @@ export const KANJI_ENTRIES: KanjiEntry[] = (() => {
   const seen = new Set<string>();
 
   for (const raw of kanjiOpenData as RawOpenKanji[]) {
+    const normComps = normalizeComps(raw.components);
     const curated = curatedMap.get(raw.char);
     if (curated) {
       merged.push({
         ...curated,
-        components: normalizeComps([...curated.components, ...raw.components]).slice(0, 5),
+        level: raw.level,
+        components: normalizeComps([...curated.components, ...normComps]).slice(0, 5),
       });
     } else {
       merged.push({
@@ -463,11 +568,8 @@ export const KANJI_ENTRIES: KanjiEntry[] = (() => {
         onyomi: raw.onyomi,
         kunyomi: raw.kunyomi,
         strokes: raw.strokes,
-        components: normalizeComps(raw.components),
-        structureNote:
-          raw.components.length > 1
-            ? `Tersusun dari komponen ${raw.components.join(' + ')} (${raw.strokes} coretan · frekuensi #${raw.freq < 9000 ? raw.freq : '—'}).`
-            : `Bentuk dasar mandiri (${raw.strokes} coretan · frekuensi #${raw.freq < 9000 ? raw.freq : '—'}).`,
+        components: normComps,
+        structureNote: buildSemanticNote(raw, normComps),
         compounds: raw.compounds,
         sourceBindings: [{ slotId: 'kanjidic-open', status: 'active' }],
       });
@@ -503,4 +605,20 @@ export const KANJI_COMPONENTS = [
   { key: '糸', label: '糸 benang' },
   { key: '力', label: '力 tenaga' },
   { key: '門', label: '門 gerbang' },
+  { key: '艹', label: '艹 tanaman' },
+  { key: '田', label: '田 sawah' },
+  { key: '大', label: '大 besar' },
+  { key: '小', label: '小 kecil' },
+  { key: '火', label: '火/灬 api' },
+  { key: '立', label: '立 berdiri' },
+  { key: '白', label: '白 putih' },
+  { key: '米', label: '米 beras' },
+  { key: '夕', label: '夕 senja' },
+  { key: '攵', label: '攵 aksi' },
+  { key: '巾', label: '巾 kain' },
+  { key: '示', label: '示/礻 tanda' },
+  { key: '寸', label: '寸 ukuran' },
+  { key: '阝', label: '阝 bukit/kota' },
+  { key: '彳', label: '彳 langkah' },
+  { key: '金', label: '金 logam' },
 ];

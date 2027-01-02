@@ -1992,6 +1992,18 @@
         "reading": "かわ",
         "meaning": "sungai",
         "level": "N5"
+      },
+      {
+        "word": "川口",
+        "reading": "かわぐち",
+        "meaning": "muara sungai",
+        "level": "N3"
+      },
+      {
+        "word": "河川",
+        "reading": "かせん",
+        "meaning": "sungai / aliran sungai",
+        "level": "N3"
       }
     ]
   },
@@ -2554,6 +2566,18 @@
     ],
     "compounds": [
       {
+        "word": "南口",
+        "reading": "みなみぐち",
+        "meaning": "pintu selatan stasiun",
+        "level": "N5"
+      },
+      {
+        "word": "東南",
+        "reading": "とうなん",
+        "meaning": "tenggara",
+        "level": "N4"
+      },
+      {
         "word": "南",
         "reading": "みなみ",
         "meaning": "selatan",
@@ -3050,7 +3074,7 @@
   },
   {
     "char": "会",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "bertemu, rapat, perkumpulan",
     "onyomi": [
@@ -3208,7 +3232,7 @@
   },
   {
     "char": "社",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "perusahaan, kuil, masyarakat",
     "onyomi": [
@@ -3246,7 +3270,7 @@
   },
   {
     "char": "分",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "menit, bagian, mengerti, membagi",
     "onyomi": [
@@ -3480,7 +3504,7 @@
   },
   {
     "char": "新",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "baru",
     "onyomi": [
@@ -3599,7 +3623,7 @@
   },
   {
     "char": "立",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "berdiri, mendirikan",
     "onyomi": [
@@ -3682,7 +3706,7 @@
   },
   {
     "char": "手",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "tangan",
     "onyomi": [
@@ -3722,7 +3746,7 @@
   },
   {
     "char": "力",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "tenaga, kekuatan, usaha",
     "onyomi": [
@@ -3842,7 +3866,7 @@
   },
   {
     "char": "明",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "terang, jelas, esok",
     "onyomi": [
@@ -3964,7 +3988,7 @@
   },
   {
     "char": "目",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "mata, butir, urutan",
     "onyomi": [
@@ -4047,7 +4071,7 @@
   },
   {
     "char": "言",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "berkata, ucapan, kata",
     "onyomi": [
@@ -4166,7 +4190,7 @@
   },
   {
     "char": "田",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "sawah",
     "onyomi": [
@@ -4356,7 +4380,7 @@
   },
   {
     "char": "作",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "membuat, karya, produksi",
     "onyomi": [
@@ -4515,7 +4539,7 @@
   },
   {
     "char": "公",
-    "level": "N4",
+    "level": "N3",
     "pareto": "core",
     "meaningId": "publik, umum, resmi",
     "onyomi": [
@@ -4553,7 +4577,7 @@
   },
   {
     "char": "持",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "membawa, memegang, punya",
     "onyomi": [
@@ -4673,7 +4697,7 @@
   },
   {
     "char": "思",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "berpikir, merasa",
     "onyomi": [
@@ -4793,7 +4817,7 @@
   },
   {
     "char": "多",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "banyak, sering",
     "onyomi": [
@@ -4872,7 +4896,7 @@
   },
   {
     "char": "安",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "murah, tenang, aman",
     "onyomi": [
@@ -4988,7 +5012,7 @@
   },
   {
     "char": "界",
-    "level": "N4",
+    "level": "N3",
     "pareto": "core",
     "meaningId": "dunia, batas, lingkungan",
     "onyomi": [
@@ -5301,7 +5325,7 @@
   },
   {
     "char": "海",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "laut",
     "onyomi": [
@@ -5378,7 +5402,7 @@
   },
   {
     "char": "知",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "tahu, mengenal, pengetahuan",
     "onyomi": [
@@ -5419,7 +5443,7 @@
   },
   {
     "char": "道",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "jalan, cara",
     "onyomi": [
@@ -5578,7 +5602,7 @@
   },
   {
     "char": "使",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "menggunakan, memakai, utusan",
     "onyomi": [
@@ -6006,7 +6030,7 @@
   },
   {
     "char": "広",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "luas, lebar",
     "onyomi": [
@@ -6045,7 +6069,7 @@
   },
   {
     "char": "住",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "tinggal, menetap",
     "onyomi": [
@@ -6166,7 +6190,7 @@
   },
   {
     "char": "口",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "mulut, pintu masuk",
     "onyomi": [
@@ -6204,7 +6228,7 @@
   },
   {
     "char": "少",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "sedikit",
     "onyomi": [
@@ -6390,7 +6414,7 @@
   },
   {
     "char": "空",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "langit, kosong",
     "onyomi": [
@@ -6665,7 +6689,7 @@
   },
   {
     "char": "足",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "kaki, cukup",
     "onyomi": [
@@ -6899,7 +6923,7 @@
   },
   {
     "char": "店",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "toko, kedai",
     "onyomi": [
@@ -7061,7 +7085,7 @@
   },
   {
     "char": "待",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "menunggu",
     "onyomi": [
@@ -7164,6 +7188,18 @@
         "reading": "かぞく",
         "meaning": "keluarga, anggota keluarga",
         "level": "N5"
+      },
+      {
+        "word": "民族",
+        "reading": "みんぞく",
+        "meaning": "suku bangsa / etnis",
+        "level": "N3"
+      },
+      {
+        "word": "水族館",
+        "reading": "すいぞくかん",
+        "meaning": "akuarium",
+        "level": "N4"
       }
     ]
   },
@@ -7201,7 +7237,7 @@
   },
   {
     "char": "早",
-    "level": "N4",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "cepat, awal, pagi-pagi",
     "onyomi": [
@@ -7350,7 +7386,7 @@
       {
         "word": "実験",
         "reading": "じっけん",
-        "meaning": "pekerjaan laboratorium",
+        "meaning": "eksperimen / percobaan",
         "level": "N3"
       }
     ]
@@ -7378,6 +7414,12 @@
         "reading": "えいご",
         "meaning": "bahasa inggris",
         "level": "N5"
+      },
+      {
+        "word": "英会話",
+        "reading": "えいかいわ",
+        "meaning": "percakapan bahasa Inggris",
+        "level": "N4"
       }
     ]
   },
@@ -7785,7 +7827,7 @@
   },
   {
     "char": "帰",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "pulang, kembali",
     "onyomi": [
@@ -7827,7 +7869,7 @@
   },
   {
     "char": "古",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "lama, kuno, tua",
     "onyomi": [
@@ -7901,7 +7943,7 @@
   },
   {
     "char": "買",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "membeli",
     "onyomi": [
@@ -8015,7 +8057,7 @@
   },
   {
     "char": "週",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "minggu (pekan)",
     "onyomi": [
@@ -8091,7 +8133,7 @@
   },
   {
     "char": "歩",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "berjalan kaki, langkah",
     "onyomi": [
@@ -8205,7 +8247,7 @@
   },
   {
     "char": "黒",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "hitam",
     "onyomi": [
@@ -8246,7 +8288,7 @@
   },
   {
     "char": "花",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "bunga",
     "onyomi": [
@@ -8302,6 +8344,18 @@
     ],
     "compounds": [
       {
+        "word": "春休み",
+        "reading": "はるやすみ",
+        "meaning": "liburan musim semi",
+        "level": "N5"
+      },
+      {
+        "word": "青春",
+        "reading": "せいしゅん",
+        "meaning": "masa muda",
+        "level": "N3"
+      },
+      {
         "word": "春",
         "reading": "はる",
         "meaning": "musim semi",
@@ -8311,7 +8365,7 @@
   },
   {
     "char": "赤",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "merah",
     "onyomi": [
@@ -8351,7 +8405,7 @@
   },
   {
     "char": "青",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "biru, hijau segar",
     "onyomi": [
@@ -8528,6 +8582,12 @@
         "reading": "はしる",
         "meaning": "lari",
         "level": "N5"
+      },
+      {
+        "word": "走行",
+        "reading": "そうこう",
+        "meaning": "melaju (kendaraan)",
+        "level": "N3"
       }
     ]
   },
@@ -8551,6 +8611,18 @@
       "火"
     ],
     "compounds": [
+      {
+        "word": "秋晴れ",
+        "reading": "あきばれ",
+        "meaning": "cuaca cerah musim gugur",
+        "level": "N3"
+      },
+      {
+        "word": "秋分",
+        "reading": "しゅうぶん",
+        "meaning": "ekuinoks musim gugur",
+        "level": "N3"
+      },
       {
         "word": "秋",
         "reading": "あき",
@@ -8642,7 +8714,7 @@
   },
   {
     "char": "駅",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "stasiun",
     "onyomi": [
@@ -8656,6 +8728,18 @@
       "尺"
     ],
     "compounds": [
+      {
+        "word": "駅前",
+        "reading": "えきまえ",
+        "meaning": "depan stasiun",
+        "level": "N5"
+      },
+      {
+        "word": "駅員",
+        "reading": "えきいん",
+        "meaning": "petugas stasiun",
+        "level": "N4"
+      },
       {
         "word": "駅",
         "reading": "えき",
@@ -8877,7 +8961,7 @@
   },
   {
     "char": "曜",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "hari dalam seminggu",
     "onyomi": [
@@ -8915,7 +8999,7 @@
   },
   {
     "char": "飲",
-    "level": "N4",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "minum",
     "onyomi": [
@@ -9142,6 +9226,12 @@
         "reading": "べんきょう (する)",
         "meaning": "belajar",
         "level": "N5"
+      },
+      {
+        "word": "勤勉",
+        "reading": "きんべん",
+        "meaning": "tekun / rajin bekerja",
+        "level": "N3"
       }
     ]
   },
@@ -9163,6 +9253,18 @@
       "⺀"
     ],
     "compounds": [
+      {
+        "word": "冬休み",
+        "reading": "ふゆやすみ",
+        "meaning": "liburan musim dingin",
+        "level": "N5"
+      },
+      {
+        "word": "真冬",
+        "reading": "まふゆ",
+        "meaning": "puncak musim dingin",
+        "level": "N3"
+      },
       {
         "word": "冬",
         "reading": "ふゆ",
@@ -9345,6 +9447,18 @@
     ],
     "compounds": [
       {
+        "word": "魚屋",
+        "reading": "さかなや",
+        "meaning": "toko ikan",
+        "level": "N5"
+      },
+      {
+        "word": "焼き魚",
+        "reading": "やきざかな",
+        "meaning": "ikan bakar",
+        "level": "N4"
+      },
+      {
         "word": "魚",
         "reading": "さかな",
         "meaning": "ikan",
@@ -9409,6 +9523,18 @@
       "犬"
     ],
     "compounds": [
+      {
+        "word": "子犬",
+        "reading": "こいぬ",
+        "meaning": "anak anjing",
+        "level": "N4"
+      },
+      {
+        "word": "番犬",
+        "reading": "ばんけん",
+        "meaning": "anjing penjaga",
+        "level": "N3"
+      },
       {
         "word": "犬",
         "reading": "いぬ",
@@ -9515,6 +9641,12 @@
         "reading": "かんじ",
         "meaning": "kanji",
         "level": "N5"
+      },
+      {
+        "word": "漢方薬",
+        "reading": "かんぽうやく",
+        "meaning": "obat herbal tradisional",
+        "level": "N3"
       }
     ]
   },
@@ -9629,7 +9761,7 @@
   },
   {
     "char": "民",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "rakyat, warga, bangsa",
     "onyomi": [
@@ -9789,7 +9921,7 @@
   },
   {
     "char": "合",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "cocok, bergabung, sesuai",
     "onyomi": [
@@ -9832,7 +9964,7 @@
   },
   {
     "char": "市",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "kota, pasar",
     "onyomi": [
@@ -9870,7 +10002,7 @@
   },
   {
     "char": "内",
-    "level": "N3",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "dalam, internal",
     "onyomi": [
@@ -10087,9 +10219,21 @@
     ],
     "compounds": [
       {
+        "word": "白米",
+        "reading": "はくまい",
+        "meaning": "beras putih",
+        "level": "N4"
+      },
+      {
+        "word": "米国",
+        "reading": "べいこく",
+        "meaning": "Amerika Serikat",
+        "level": "N3"
+      },
+      {
         "word": "米",
         "reading": "こめ",
-        "meaning": "nasi mentah",
+        "meaning": "beras",
         "level": "N4"
       }
     ]
@@ -10129,7 +10273,7 @@
       {
         "word": "実験",
         "reading": "じっけん",
-        "meaning": "pekerjaan laboratorium",
+        "meaning": "eksperimen / percobaan",
         "level": "N3"
       }
     ]
@@ -10171,7 +10315,7 @@
       {
         "word": "関心",
         "reading": "かんしん",
-        "meaning": "kekhawatiran, minat",
+        "meaning": "minat / perhatian",
         "level": "N3"
       }
     ]
@@ -10201,7 +10345,7 @@
       {
         "word": "決まる",
         "reading": "きまる",
-        "meaning": "diatur",
+        "meaning": "diputuskan / ditetapkan",
         "level": "N4"
       },
       {
@@ -10628,7 +10772,7 @@
   },
   {
     "char": "首",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "leher, kepala",
     "onyomi": [
@@ -11125,6 +11269,12 @@
         "reading": "へいわ",
         "meaning": "perdamaian",
         "level": "N3"
+      },
+      {
+        "word": "和食",
+        "reading": "わしょく",
+        "meaning": "masakan Jepang",
+        "level": "N4"
       }
     ]
   },
@@ -11334,7 +11484,7 @@
   },
   {
     "char": "進",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "maju, berkembang",
     "onyomi": [
@@ -11636,6 +11786,12 @@
         "reading": "けんり",
         "meaning": "hak, wewenang",
         "level": "N3"
+      },
+      {
+        "word": "人権",
+        "reading": "じんけん",
+        "meaning": "hak asasi manusia",
+        "level": "N3"
       }
     ]
   },
@@ -11680,7 +11836,7 @@
   },
   {
     "char": "産",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "menghasilkan, produk, melahirkan",
     "onyomi": [
@@ -12816,6 +12972,18 @@
         "reading": "～がわ",
         "meaning": "~ samping",
         "level": "N5"
+      },
+      {
+        "word": "右側",
+        "reading": "みぎがわ",
+        "meaning": "sisi kanan",
+        "level": "N4"
+      },
+      {
+        "word": "側面",
+        "reading": "そくめん",
+        "meaning": "sisi samping / aspek",
+        "level": "N3"
       }
     ]
   },
@@ -12932,7 +13100,7 @@
   },
   {
     "char": "所",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "tempat, bagian",
     "onyomi": [
@@ -13199,7 +13367,7 @@
   },
   {
     "char": "感",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "merasakan, perasaan, kesan",
     "onyomi": [
@@ -13277,7 +13445,7 @@
   },
   {
     "char": "投",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "melempar, menyetor, menginvestasikan",
     "onyomi": [
@@ -13389,7 +13557,7 @@
   },
   {
     "char": "打",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "memukul, mengetik",
     "onyomi": [
@@ -14599,6 +14767,12 @@
         "reading": "あたえる",
         "meaning": "memberi",
         "level": "N3"
+      },
+      {
+        "word": "給与",
+        "reading": "きゅうよ",
+        "meaning": "gaji / upah kerja",
+        "level": "N3"
       }
     ]
   },
@@ -14878,7 +15052,7 @@
   },
   {
     "char": "説",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "menjelaskan, teori, pendapat",
     "onyomi": [
@@ -15719,6 +15893,18 @@
         "reading": "ふくし",
         "meaning": "kata keterangan",
         "level": "N4"
+      },
+      {
+        "word": "副業",
+        "reading": "ふくぎょう",
+        "meaning": "pekerjaan sampingan",
+        "level": "N3"
+      },
+      {
+        "word": "副作用",
+        "reading": "ふくさよう",
+        "meaning": "efek samping",
+        "level": "N3"
       }
     ]
   },
@@ -15744,6 +15930,12 @@
         "reading": "しんかんせん",
         "meaning": "shinkansen",
         "level": "N4"
+      },
+      {
+        "word": "幹部",
+        "reading": "かんぶ",
+        "meaning": "pimpinan / eksekutif",
+        "level": "N3"
       }
     ]
   },
@@ -15940,7 +16132,7 @@
   },
   {
     "char": "乗",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "naik (kendaraan)",
     "onyomi": [
@@ -16197,6 +16389,12 @@
         "word": "地域",
         "reading": "ちいき",
         "meaning": "wilayah",
+        "level": "N3"
+      },
+      {
+        "word": "区域",
+        "reading": "くいき",
+        "meaning": "zona / area",
         "level": "N3"
       }
     ]
@@ -16463,6 +16661,12 @@
         "reading": "かんきょう",
         "meaning": "lingkungan, keadaan",
         "level": "N3"
+      },
+      {
+        "word": "循環",
+        "reading": "じゅんかん",
+        "meaning": "sirkulasi / daur ulang",
+        "level": "N3"
       }
     ]
   },
@@ -16620,7 +16824,7 @@
   },
   {
     "char": "働",
-    "level": "N3",
+    "level": "N5",
     "pareto": "core",
     "meaningId": "bekerja",
     "onyomi": [
@@ -16805,6 +17009,12 @@
         "reading": "たんとう",
         "meaning": "biaya",
         "level": "N3"
+      },
+      {
+        "word": "負担",
+        "reading": "ふたん",
+        "meaning": "beban / tanggungan",
+        "level": "N3"
       }
     ]
   },
@@ -16965,7 +17175,7 @@
   },
   {
     "char": "頭",
-    "level": "N3",
+    "level": "N4",
     "pareto": "core",
     "meaningId": "kepala",
     "onyomi": [
@@ -17332,6 +17542,12 @@
         "reading": "わかい",
         "meaning": "muda",
         "level": "N5"
+      },
+      {
+        "word": "若者",
+        "reading": "わかもの",
+        "meaning": "anak muda / pemuda",
+        "level": "N3"
       }
     ]
   },
@@ -18155,6 +18371,18 @@
         "reading": "よい",
         "meaning": "bagus",
         "level": "N3"
+      },
+      {
+        "word": "良好",
+        "reading": "りょうこう",
+        "meaning": "kondisi baik",
+        "level": "N3"
+      },
+      {
+        "word": "改良",
+        "reading": "かいりょう",
+        "meaning": "perbaikan / penyempurnaan",
+        "level": "N3"
       }
     ]
   },
@@ -18183,6 +18411,12 @@
         "reading": "えいきょう",
         "meaning": "pengaruh, efek",
         "level": "N3"
+      },
+      {
+        "word": "響く",
+        "reading": "ひびく",
+        "meaning": "bergema / berdampak",
+        "level": "N3"
       }
     ]
   },
@@ -18209,6 +18443,12 @@
         "reading": "おおさか",
         "meaning": "osaka",
         "level": "N4"
+      },
+      {
+        "word": "阪神",
+        "reading": "はんしん",
+        "meaning": "wilayah Osaka–Kobe",
+        "level": "N3"
       }
     ]
   },
@@ -18525,7 +18765,7 @@
   },
   {
     "char": "光",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "cahaya, sinar",
     "onyomi": [
@@ -18588,6 +18828,12 @@
         "word": "道路",
         "reading": "どうろ",
         "meaning": "jalan",
+        "level": "N3"
+      },
+      {
+        "word": "通路",
+        "reading": "つうろ",
+        "meaning": "lorong / jalur kerja",
         "level": "N3"
       }
     ]
@@ -18769,12 +19015,18 @@
         "reading": "しょり",
         "meaning": "pengolahan, pengobatan",
         "level": "N3"
+      },
+      {
+        "word": "対処",
+        "reading": "たいしょ",
+        "meaning": "tindak lanjut / penanganan",
+        "level": "N3"
       }
     ]
   },
   {
     "char": "太",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "gemuk, tebal, besar",
     "onyomi": [
@@ -19045,6 +19297,12 @@
         "word": "健康",
         "reading": "けんこう",
         "meaning": "kesehatan",
+        "level": "N3"
+      },
+      {
+        "word": "健診",
+        "reading": "けんしん",
+        "meaning": "pemeriksaan kesehatan (MCU)",
         "level": "N3"
       }
     ]
@@ -20013,6 +20271,12 @@
         "reading": "ほうふ",
         "meaning": "kelimpahan, banyak",
         "level": "N3"
+      },
+      {
+        "word": "富士山",
+        "reading": "ふじさん",
+        "meaning": "Gunung Fuji",
+        "level": "N5"
       }
     ]
   },
@@ -20081,6 +20345,12 @@
         "reading": "みらい",
         "meaning": "masa depan",
         "level": "N3"
+      },
+      {
+        "word": "未満",
+        "reading": "みまん",
+        "meaning": "kurang dari / di bawah",
+        "level": "N3"
       }
     ]
   },
@@ -20108,7 +20378,7 @@
       {
         "word": "お見舞い",
         "reading": "おみまい",
-        "meaning": "mengunjungi seseorang yang sedang sakit, menjenguknya",
+        "meaning": "menjenguk orang sakit",
         "level": "N4"
       },
       {
@@ -20420,6 +20690,12 @@
         "reading": "きんちょう",
         "meaning": "ketegangan, ketegangan mental",
         "level": "N3"
+      },
+      {
+        "word": "緊急",
+        "reading": "きんきゅう",
+        "meaning": "darurat / mendesak",
+        "level": "N3"
       }
     ]
   },
@@ -20658,7 +20934,7 @@
   },
   {
     "char": "短",
-    "level": "N3",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "pendek, singkat",
     "onyomi": [
@@ -20681,6 +20957,12 @@
         "reading": "みじかい",
         "meaning": "pendek",
         "level": "N5"
+      },
+      {
+        "word": "短所",
+        "reading": "たんしょ",
+        "meaning": "kekurangan / kelemahan",
+        "level": "N3"
       }
     ]
   },
@@ -20701,6 +20983,18 @@
       "女"
     ],
     "compounds": [
+      {
+        "word": "夫妻",
+        "reading": "ふさい",
+        "meaning": "pasangan suami istri",
+        "level": "N3"
+      },
+      {
+        "word": "妻子",
+        "reading": "さいし",
+        "meaning": "istri dan anak",
+        "level": "N3"
+      },
       {
         "word": "妻",
         "reading": "つま",
@@ -20834,7 +21128,7 @@
   },
   {
     "char": "薬",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "obat",
     "onyomi": [
@@ -20852,6 +21146,18 @@
       "木"
     ],
     "compounds": [
+      {
+        "word": "薬局",
+        "reading": "やっきょく",
+        "meaning": "apotek",
+        "level": "N4"
+      },
+      {
+        "word": "飲み薬",
+        "reading": "のみぐすり",
+        "meaning": "obat minum",
+        "level": "N4"
+      },
       {
         "word": "薬",
         "reading": "くすり",
@@ -21135,6 +21441,12 @@
         "reading": "ふむ",
         "meaning": "menginjak",
         "level": "N4"
+      },
+      {
+        "word": "踏切",
+        "reading": "ふみきり",
+        "meaning": "perlintasan rel kereta",
+        "level": "N3"
       }
     ]
   },
@@ -21242,7 +21554,7 @@
   },
   {
     "char": "便",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "praktis, pos, penerbangan",
     "onyomi": [
@@ -21457,6 +21769,12 @@
         "reading": "どりょく",
         "meaning": "usaha yang besar, pengerahan tenaga",
         "level": "N3"
+      },
+      {
+        "word": "努める",
+        "reading": "つとめる",
+        "meaning": "berupaya sungguh-sungguh",
+        "level": "N3"
       }
     ]
   },
@@ -21524,6 +21842,12 @@
         "reading": "きそく",
         "meaning": "aturan, regulasi",
         "level": "N4"
+      },
+      {
+        "word": "原則",
+        "reading": "げんそく",
+        "meaning": "prinsip dasar",
+        "level": "N3"
       }
     ]
   },
@@ -21589,6 +21913,12 @@
         "reading": "じょうし",
         "meaning": "atasan seseorang",
         "level": "N3"
+      },
+      {
+        "word": "司会",
+        "reading": "しかい",
+        "meaning": "pembawa acara (MC)",
+        "level": "N3"
       }
     ]
   },
@@ -21612,6 +21942,12 @@
         "word": "健康",
         "reading": "けんこう",
         "meaning": "kesehatan",
+        "level": "N3"
+      },
+      {
+        "word": "健康診断",
+        "reading": "けんこうしんだん",
+        "meaning": "pemeriksaan kesehatan (MCU)",
         "level": "N3"
       }
     ]
@@ -21755,6 +22091,12 @@
         "reading": "あつい",
         "meaning": "baik, hangat",
         "level": "N5"
+      },
+      {
+        "word": "厚生",
+        "reading": "こうせい",
+        "meaning": "kesejahteraan / jaminan sosial",
+        "level": "N3"
       }
     ]
   },
@@ -21818,6 +22160,12 @@
         "reading": "ねんれい",
         "meaning": "umur, tahun",
         "level": "N3"
+      },
+      {
+        "word": "高齢者",
+        "reading": "こうれいしゃ",
+        "meaning": "lanjut usia (lansia)",
+        "level": "N3"
       }
     ]
   },
@@ -21846,6 +22194,12 @@
         "reading": "そつぎょう",
         "meaning": "kelulusan",
         "level": "N4"
+      },
+      {
+        "word": "新卒",
+        "reading": "しんそつ",
+        "meaning": "lulusan baru",
+        "level": "N3"
       }
     ]
   },
@@ -21946,6 +22300,12 @@
         "reading": "ぬぐ",
         "meaning": "lepas landas",
         "level": "N5"
+      },
+      {
+        "word": "脱出",
+        "reading": "だっしゅつ",
+        "meaning": "keluar / menyelamatkan diri",
+        "level": "N3"
       }
     ]
   },
@@ -22124,6 +22484,12 @@
         "reading": "かるい",
         "meaning": "ringan, tidak serius",
         "level": "N5"
+      },
+      {
+        "word": "気軽",
+        "reading": "きがる",
+        "meaning": "santai / tanpa sungkan",
+        "level": "N3"
       }
     ]
   },
@@ -22196,6 +22562,12 @@
         "reading": "しめる",
         "meaning": "mengencangkan, mengikat, menutup",
         "level": "N5"
+      },
+      {
+        "word": "締切",
+        "reading": "しめきり",
+        "meaning": "batas waktu (deadline)",
+        "level": "N3"
       }
     ]
   },
@@ -22471,6 +22843,12 @@
         "reading": "せいと",
         "meaning": "pelajar",
         "level": "N5"
+      },
+      {
+        "word": "徒歩",
+        "reading": "とほ",
+        "meaning": "berjalan kaki",
+        "level": "N3"
       }
     ]
   },
@@ -22914,6 +23292,12 @@
         "reading": "せんたく",
         "meaning": "seleksi, pilihan",
         "level": "N3"
+      },
+      {
+        "word": "選択肢",
+        "reading": "せんたくし",
+        "meaning": "opsi jawaban",
+        "level": "N3"
       }
     ]
   },
@@ -23096,6 +23480,12 @@
         "word": "賛成",
         "reading": "さんせい",
         "meaning": "persetujuan",
+        "level": "N3"
+      },
+      {
+        "word": "絶賛",
+        "reading": "ぜっさん",
+        "meaning": "pujian tinggi",
         "level": "N3"
       }
     ]
@@ -23380,6 +23770,18 @@
     ],
     "compounds": [
       {
+        "word": "商店街",
+        "reading": "しょうてんがい",
+        "meaning": "kawasan pertokoan",
+        "level": "N3"
+      },
+      {
+        "word": "市街",
+        "reading": "しがい",
+        "meaning": "pusat kota",
+        "level": "N3"
+      },
+      {
         "word": "街",
         "reading": "まち",
         "meaning": "kota",
@@ -23661,6 +24063,18 @@
         "reading": "～まい",
         "meaning": "satuan benda tipis datar (kertas, piring, baju)",
         "level": "N5"
+      },
+      {
+        "word": "一枚",
+        "reading": "いちまい",
+        "meaning": "satu lembar",
+        "level": "N5"
+      },
+      {
+        "word": "枚数",
+        "reading": "まいすう",
+        "meaning": "jumlah lembar",
+        "level": "N3"
       }
     ]
   },
@@ -23965,6 +24379,12 @@
         "reading": "さがす",
         "meaning": "mencari",
         "level": "N4"
+      },
+      {
+        "word": "探検",
+        "reading": "たんけん",
+        "meaning": "eksplorasi / penjelajahan",
+        "level": "N3"
       }
     ]
   },
@@ -23993,6 +24413,12 @@
         "reading": "にげる",
         "meaning": "melarikan diri, kabur",
         "level": "N4"
+      },
+      {
+        "word": "逃す",
+        "reading": "のがす",
+        "meaning": "melewatkan peluang",
+        "level": "N3"
       }
     ]
   },
@@ -24239,6 +24665,12 @@
         "reading": "いっしょ",
         "meaning": "bersama-sama",
         "level": "N5"
+      },
+      {
+        "word": "由緒",
+        "reading": "ゆいしょ",
+        "meaning": "asal-usul / sejarah",
+        "level": "N3"
       }
     ]
   },
@@ -24337,6 +24769,18 @@
       "早"
     ],
     "compounds": [
+      {
+        "word": "雑草",
+        "reading": "ざっそう",
+        "meaning": "rumput liar",
+        "level": "N3"
+      },
+      {
+        "word": "草原",
+        "reading": "そうげん",
+        "meaning": "padang rumput",
+        "level": "N3"
+      },
       {
         "word": "草",
         "reading": "くさ",
@@ -24732,6 +25176,12 @@
         "reading": "とる",
         "meaning": "memotret, merekam video",
         "level": "N5"
+      },
+      {
+        "word": "撮影",
+        "reading": "さつえい",
+        "meaning": "pemotretan / syuting",
+        "level": "N3"
       }
     ]
   },
@@ -24836,6 +25286,12 @@
         "reading": "とうちゃく",
         "meaning": "kedatangan",
         "level": "N3"
+      },
+      {
+        "word": "到達",
+        "reading": "とうたつ",
+        "meaning": "pencapaian / sampai di",
+        "level": "N3"
       }
     ]
   },
@@ -24875,7 +25331,7 @@
   },
   {
     "char": "暗",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "gelap, menghafal",
     "onyomi": [
@@ -24928,6 +25384,12 @@
         "word": "余裕",
         "reading": "よゆう",
         "meaning": "kelebihan",
+        "level": "N3"
+      },
+      {
+        "word": "裕福",
+        "reading": "ゆうふく",
+        "meaning": "makmur / berkecukupan",
         "level": "N3"
       }
     ]
@@ -25068,6 +25530,12 @@
         "reading": "こきゃく",
         "meaning": "klien / pelanggan bisnis",
         "level": "N3"
+      },
+      {
+        "word": "顧問",
+        "reading": "こもん",
+        "meaning": "penasihat",
+        "level": "N3"
       }
     ]
   },
@@ -25167,6 +25635,18 @@
       "舛"
     ],
     "compounds": [
+      {
+        "word": "隣人",
+        "reading": "りんじん",
+        "meaning": "tetangga",
+        "level": "N3"
+      },
+      {
+        "word": "近隣",
+        "reading": "きんりん",
+        "meaning": "lingkungan sekitar",
+        "level": "N3"
+      },
       {
         "word": "隣",
         "reading": "となり",
@@ -25358,7 +25838,7 @@
   },
   {
     "char": "雪",
-    "level": "N3",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "salju",
     "onyomi": [
@@ -25374,6 +25854,18 @@
       "彐"
     ],
     "compounds": [
+      {
+        "word": "大雪",
+        "reading": "おおゆき",
+        "meaning": "hujan salju lebat",
+        "level": "N4"
+      },
+      {
+        "word": "除雪",
+        "reading": "じょせつ",
+        "meaning": "pembersihan salju",
+        "level": "N3"
+      },
       {
         "word": "雪",
         "reading": "ゆき",
@@ -25405,6 +25897,12 @@
         "reading": "ふく",
         "meaning": "pukulan",
         "level": "N5"
+      },
+      {
+        "word": "吹雪",
+        "reading": "ふぶき",
+        "meaning": "badai salju",
+        "level": "N3"
       }
     ]
   },
@@ -25428,6 +25926,18 @@
       "良"
     ],
     "compounds": [
+      {
+        "word": "一人娘",
+        "reading": "ひとりむすめ",
+        "meaning": "anak perempuan tunggal",
+        "level": "N3"
+      },
+      {
+        "word": "愛娘",
+        "reading": "まなむすめ",
+        "meaning": "putri kesayangan",
+        "level": "N3"
+      },
       {
         "word": "娘",
         "reading": "むすめ",
@@ -25472,7 +25982,7 @@
   },
   {
     "char": "洗",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "mencuci",
     "onyomi": [
@@ -25608,6 +26118,12 @@
         "word": "詳しい",
         "reading": "くわしい",
         "meaning": "rinci",
+        "level": "N3"
+      },
+      {
+        "word": "詳細",
+        "reading": "しょうさい",
+        "meaning": "detail / rincian",
         "level": "N3"
       }
     ]
@@ -25754,6 +26270,18 @@
     ],
     "compounds": [
       {
+        "word": "窓口",
+        "reading": "まどぐち",
+        "meaning": "loket pelayanan",
+        "level": "N4"
+      },
+      {
+        "word": "窓側",
+        "reading": "まどがわ",
+        "meaning": "sisi dekat jendela",
+        "level": "N4"
+      },
+      {
         "word": "窓",
         "reading": "まど",
         "meaning": "jendela",
@@ -25779,6 +26307,18 @@
       "日"
     ],
     "compounds": [
+      {
+        "word": "昔話",
+        "reading": "むかしばなし",
+        "meaning": "dongeng / cerita rakyat",
+        "level": "N4"
+      },
+      {
+        "word": "今昔",
+        "reading": "こんじゃく",
+        "meaning": "masa lalu dan kini",
+        "level": "N3"
+      },
       {
         "word": "昔",
         "reading": "むかし",
@@ -25811,6 +26351,18 @@
         "word": "貧しい",
         "reading": "まずしい",
         "meaning": "miskin, membutuhkan",
+        "level": "N3"
+      },
+      {
+        "word": "貧乏",
+        "reading": "びんぼう",
+        "meaning": "miskin / kekurangan",
+        "level": "N3"
+      },
+      {
+        "word": "貧血",
+        "reading": "ひんけつ",
+        "meaning": "anemia / kurang darah",
         "level": "N3"
       }
     ]
@@ -25985,6 +26537,12 @@
         "reading": "にもつ",
         "meaning": "bagasi",
         "level": "N5"
+      },
+      {
+        "word": "出荷",
+        "reading": "しゅっか",
+        "meaning": "pengiriman barang (ekspedisi)",
+        "level": "N3"
       }
     ]
   },
@@ -26111,6 +26669,12 @@
         "word": "沈む",
         "reading": "しずむ",
         "meaning": "tenggelam",
+        "level": "N3"
+      },
+      {
+        "word": "沈黙",
+        "reading": "ちんもく",
+        "meaning": "keheningan / diam",
         "level": "N3"
       }
     ]
@@ -26251,6 +26815,12 @@
         "reading": "こうちゃ",
         "meaning": "teh hitam",
         "level": "N5"
+      },
+      {
+        "word": "紅葉",
+        "reading": "こうよう",
+        "meaning": "daun merah musim gugur",
+        "level": "N3"
       }
     ]
   },
@@ -26310,6 +26880,18 @@
         "reading": "～さつ",
         "meaning": "satuan jilid buku / majalah",
         "level": "N5"
+      },
+      {
+        "word": "一冊",
+        "reading": "いっさつ",
+        "meaning": "satu jilid buku",
+        "level": "N5"
+      },
+      {
+        "word": "冊子",
+        "reading": "さっし",
+        "meaning": "buklet / brosur",
+        "level": "N3"
       }
     ]
   },
@@ -26422,7 +27004,7 @@
   },
   {
     "char": "菜",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "sayuran",
     "onyomi": [
@@ -26445,12 +27027,18 @@
         "reading": "やさい",
         "meaning": "sayuran",
         "level": "N5"
+      },
+      {
+        "word": "総菜",
+        "reading": "そうざい",
+        "meaning": "lauk siap saji",
+        "level": "N3"
       }
     ]
   },
   {
     "char": "耳",
-    "level": "N3",
+    "level": "N5",
     "pareto": "high-yield",
     "meaningId": "telinga",
     "onyomi": [
@@ -26465,6 +27053,18 @@
       "耳"
     ],
     "compounds": [
+      {
+        "word": "耳栓",
+        "reading": "みみせん",
+        "meaning": "penyumbat telinga (K3)",
+        "level": "N3"
+      },
+      {
+        "word": "耳鼻科",
+        "reading": "じびか",
+        "meaning": "klinik THT",
+        "level": "N3"
+      },
       {
         "word": "耳",
         "reading": "みみ",
@@ -26501,6 +27101,12 @@
         "reading": "せまい",
         "meaning": "sempit",
         "level": "N5"
+      },
+      {
+        "word": "狭める",
+        "reading": "せばめる",
+        "meaning": "mempersempit",
+        "level": "N3"
       }
     ]
   },
@@ -26529,6 +27135,12 @@
         "reading": "ちょうじょう",
         "meaning": "atas, puncak",
         "level": "N3"
+      },
+      {
+        "word": "頂く",
+        "reading": "いただく",
+        "meaning": "menerima / makan (rendah hati)",
+        "level": "N4"
       }
     ]
   },
@@ -26553,7 +27165,7 @@
     "compounds": [
       {
         "word": "刷る",
-        "reading": "",
+        "reading": "する",
         "meaning": "mencetak",
         "level": "N3"
       },
@@ -26585,6 +27197,18 @@
       "相"
     ],
     "compounds": [
+      {
+        "word": "ゴミ箱",
+        "reading": "ごみばこ",
+        "meaning": "tempat sampah",
+        "level": "N5"
+      },
+      {
+        "word": "道具箱",
+        "reading": "どうぐばこ",
+        "meaning": "kotak perkakas",
+        "level": "N4"
+      },
       {
         "word": "箱",
         "reading": "はこ",
@@ -26742,7 +27366,7 @@
   },
   {
     "char": "暑",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "panas (cuaca)",
     "onyomi": [
@@ -26798,12 +27422,18 @@
         "reading": "はいけん",
         "meaning": "melihat / memeriksa (merendah・謙譲語)",
         "level": "N4"
+      },
+      {
+        "word": "拝啓",
+        "reading": "はいけい",
+        "meaning": "dengan hormat (pembuka surat)",
+        "level": "N3"
       }
     ]
   },
   {
     "char": "寒",
-    "level": "N3",
+    "level": "N4",
     "pareto": "high-yield",
     "meaningId": "dingin (cuaca)",
     "onyomi": [
@@ -26823,6 +27453,12 @@
         "reading": "さむい",
         "meaning": "dingin (suhu udara / cuaca)",
         "level": "N5"
+      },
+      {
+        "word": "防寒",
+        "reading": "ぼうかん",
+        "meaning": "pelindung dingin",
+        "level": "N3"
       }
     ]
   },
@@ -26886,6 +27522,12 @@
         "reading": "ほんやく",
         "meaning": "terjemahan",
         "level": "N4"
+      },
+      {
+        "word": "翻る",
+        "reading": "ひるがえる",
+        "meaning": "berkibar / berbalik",
+        "level": "N3"
       }
     ]
   },
@@ -26949,6 +27591,12 @@
         "reading": "いそがしい",
         "meaning": "sibuk",
         "level": "N5"
+      },
+      {
+        "word": "繁忙期",
+        "reading": "はんぼうき",
+        "meaning": "musim sibuk kerja",
+        "level": "N3"
       }
     ]
   },
@@ -26974,6 +27622,12 @@
         "reading": "ぶんみゃく",
         "meaning": "konteks",
         "level": "N3"
+      },
+      {
+        "word": "脈拍",
+        "reading": "みゃくはく",
+        "meaning": "denyut nadi",
+        "level": "N3"
       }
     ]
   },
@@ -26996,6 +27650,12 @@
         "word": "才能",
         "reading": "さいのう",
         "meaning": "bakat, kemampuan",
+        "level": "N3"
+      },
+      {
+        "word": "天才",
+        "reading": "てんさい",
+        "meaning": "jenius",
         "level": "N3"
       }
     ]
@@ -27024,6 +27684,12 @@
         "reading": "むだ",
         "meaning": "kesia-siaan, ketidakbergunaan",
         "level": "N3"
+      },
+      {
+        "word": "駄目",
+        "reading": "だめ",
+        "meaning": "tidak boleh / gagal",
+        "level": "N4"
       }
     ]
   },
@@ -27051,6 +27717,18 @@
         "word": "展覧会",
         "reading": "てんらんかい",
         "meaning": "pameran",
+        "level": "N4"
+      },
+      {
+        "word": "一覧",
+        "reading": "いちらん",
+        "meaning": "daftar ringkas / ikhtisar",
+        "level": "N3"
+      },
+      {
+        "word": "ご覧になる",
+        "reading": "ごらんになる",
+        "meaning": "melihat (hormat)",
         "level": "N4"
       }
     ]
@@ -27147,6 +27825,12 @@
         "reading": "はずかしい",
         "meaning": "malu",
         "level": "N4"
+      },
+      {
+        "word": "恥をかく",
+        "reading": "はじをかく",
+        "meaning": "mendapat malu",
+        "level": "N3"
       }
     ]
   },
@@ -27173,6 +27857,12 @@
         "reading": "けんじょうご",
         "meaning": "bahasa yang rendah hati",
         "level": "N4"
+      },
+      {
+        "word": "謙遜",
+        "reading": "けんそん",
+        "meaning": "rendah hati",
+        "level": "N3"
       }
     ]
   },
@@ -27238,6 +27928,12 @@
         "reading": "からい",
         "meaning": "pedas",
         "level": "N5"
+      },
+      {
+        "word": "辛抱",
+        "reading": "しんぼう",
+        "meaning": "kesabaran / bertahan",
+        "level": "N3"
       }
     ]
   },
@@ -27335,6 +28031,12 @@
         "reading": "いだい",
         "meaning": "kehebatan",
         "level": "N3"
+      },
+      {
+        "word": "偉い",
+        "reading": "えらい",
+        "meaning": "hebat / berkedudukan tinggi",
+        "level": "N4"
       }
     ]
   },
@@ -27355,6 +28057,18 @@
       "木"
     ],
     "compounds": [
+      {
+        "word": "学習机",
+        "reading": "がくしゅうづくえ",
+        "meaning": "meja belajar",
+        "level": "N4"
+      },
+      {
+        "word": "机上",
+        "reading": "きじょう",
+        "meaning": "di atas meja / teoretis",
+        "level": "N3"
+      },
       {
         "word": "机",
         "reading": "つくえ",
@@ -27380,6 +28094,18 @@
       "人"
     ],
     "compounds": [
+      {
+        "word": "折り畳み傘",
+        "reading": "おりたたみがさ",
+        "meaning": "payung lipat",
+        "level": "N4"
+      },
+      {
+        "word": "雨傘",
+        "reading": "あまがさ",
+        "meaning": "payung hujan",
+        "level": "N4"
+      },
       {
         "word": "傘",
         "reading": "かさ",
@@ -27441,6 +28167,18 @@
       "苗"
     ],
     "compounds": [
+      {
+        "word": "子猫",
+        "reading": "こねこ",
+        "meaning": "anak kucing",
+        "level": "N4"
+      },
+      {
+        "word": "飼い猫",
+        "reading": "かいねこ",
+        "meaning": "kucing peliharaan",
+        "level": "N3"
+      },
       {
         "word": "猫",
         "reading": "ねこ",
@@ -27510,6 +28248,12 @@
         "reading": "きゅうけい",
         "meaning": "istirahat",
         "level": "N3"
+      },
+      {
+        "word": "休憩室",
+        "reading": "きゅうけいしつ",
+        "meaning": "ruang istirahat",
+        "level": "N4"
       }
     ]
   },
@@ -27568,6 +28312,12 @@
         "reading": "へいしゃ",
         "meaning": "perusahaan kami",
         "level": "N3"
+      },
+      {
+        "word": "弊害",
+        "reading": "へいがい",
+        "meaning": "dampak buruk / efek negatif",
+        "level": "N3"
       }
     ]
   },
@@ -27598,6 +28348,12 @@
         "reading": "すずしい",
         "meaning": "keren, menyegarkan",
         "level": "N5"
+      },
+      {
+        "word": "清涼飲料",
+        "reading": "せいりょういんりょう",
+        "meaning": "minuman ringan",
+        "level": "N3"
       }
     ]
   },
@@ -27687,6 +28443,18 @@
     ],
     "compounds": [
       {
+        "word": "合鍵",
+        "reading": "あいかぎ",
+        "meaning": "kunci duplikat",
+        "level": "N3"
+      },
+      {
+        "word": "鍵穴",
+        "reading": "かぎあな",
+        "meaning": "lubang kunci",
+        "level": "N3"
+      },
+      {
         "word": "鍵",
         "reading": "かぎ",
         "meaning": "kunci",
@@ -27719,6 +28487,12 @@
         "reading": "ほめる",
         "meaning": "pujian",
         "level": "N4"
+      },
+      {
+        "word": "褒美",
+        "reading": "ほうび",
+        "meaning": "hadiah / imbalan",
+        "level": "N3"
       }
     ]
   },
@@ -27745,6 +28519,12 @@
         "reading": "うかがう",
         "meaning": "bertanya / berkunjung (謙譲語)",
         "level": "N4"
+      },
+      {
+        "word": "お伺い",
+        "reading": "おうかがい",
+        "meaning": "pertanyaan / kunjungan sopan",
+        "level": "N3"
       }
     ]
   },
@@ -27771,6 +28551,12 @@
         "reading": "いす",
         "meaning": "kursi",
         "level": "N5"
+      },
+      {
+        "word": "車椅子",
+        "reading": "くるまいす",
+        "meaning": "kursi roda (Kaigo)",
+        "level": "N3"
       }
     ]
   },
@@ -27797,6 +28583,12 @@
         "reading": "しかる",
         "meaning": "memarahi",
         "level": "N4"
+      },
+      {
+        "word": "叱責",
+        "reading": "しっせき",
+        "meaning": "teguran keras",
+        "level": "N3"
       }
     ]
   },
@@ -27825,6 +28617,12 @@
         "reading": "あいさつ",
         "meaning": "salam, sapaan",
         "level": "N4"
+      },
+      {
+        "word": "挨拶状",
+        "reading": "あいさつじょう",
+        "meaning": "surat salam resmi",
+        "level": "N3"
       }
     ]
   },
@@ -27850,6 +28648,12 @@
         "word": "嘘をつく",
         "reading": "うそをつく",
         "meaning": "berbohong",
+        "level": "N3"
+      },
+      {
+        "word": "嘘つき",
+        "reading": "うそつき",
+        "meaning": "pembohong",
         "level": "N3"
       }
     ]
@@ -27877,6 +28681,12 @@
         "word": "濡れる",
         "reading": "ぬれる",
         "meaning": "menjadi basah",
+        "level": "N3"
+      },
+      {
+        "word": "ずぶ濡れ",
+        "reading": "ずぶぬれ",
+        "meaning": "basah kuyup",
         "level": "N3"
       }
     ]
@@ -27938,6 +28748,12 @@
         "reading": "あいさつ",
         "meaning": "salam, sapaan",
         "level": "N4"
+      },
+      {
+        "word": "朝礼の挨拶",
+        "reading": "ちょうれいのあいさつ",
+        "meaning": "salam apel pagi",
+        "level": "N3"
       }
     ]
   },

@@ -7,8 +7,8 @@
   "description": "Referensi halaman A–Z, Special Topics, dan Appendixes yang diverifikasi langsung dari A Dictionary of Intermediate Japanese Grammar (Makino & Tsutsui, 1995).",
   "syllabusChecklist": [
     { "id": "dijg-st1", "title": "Special Topic 1 · Discourse Grammar: Cohesion & Tense/Formality Switching (p. [30]–[35])", "mappedToId": "reading-strategy" },
-    { "id": "dijg-st2", "title": "Special Topic 2 · Newspaper Grammar (p. [41])" },
-    { "id": "dijg-st3", "title": "Special Topic 3 · Conversational Strategies (p. [46])" },
+    { "id": "dijg-st2", "title": "Special Topic 2 · Newspaper Grammar (p. [41])", "mappedToId": "reading-strategy" },
+    { "id": "dijg-st3", "title": "Special Topic 3 · Conversational Strategies (p. [46])", "mappedToId": "shokuba-hourensou" },
     { "id": "dijg-st4", "title": "Special Topic 4 · Toward Better Reading Comprehension: Analyzing Sentences Accurately (p. [55])", "mappedToId": "reading-strategy" },
     { "id": "dijg-e-bahodo", "title": "~ba ~hodo (p. 6)", "mappedToId": "degree-hodo-kurai" },
     { "id": "dijg-e-beki", "title": "bekida (p. 11)", "mappedToId": "beki-da" },
@@ -38,14 +38,14 @@
     { "id": "dijg-e-wakeda", "title": "wake da (p. 570) · wake de wa nai (p. 574)", "mappedToId": "wake-da" },
     { "id": "dijg-e-wakeganai", "title": "wake ga nai / hazu ga nai (p. 578)", "mappedToId": "wake-ga-nai" },
     { "id": "dijg-e-wakeniwaikanai", "title": "wake ni wa ikanai (p. 581)", "mappedToId": "wake-ni-wa-ikanai" },
-    { "id": "dijg-a1", "title": "Appendix 1 · Katakana Word Transcription Rules (p. 615)" },
+    { "id": "dijg-a1", "title": "Appendix 1 · Katakana Word Transcription Rules (p. 615)", "mappedToId": "core-tables" },
     { "id": "dijg-a2", "title": "Appendix 2 · Compound Verbs (p. 626)", "mappedToId": "n3-suffixes-compounds" },
     { "id": "dijg-a3", "title": "Appendix 3 · Compound Particles (p. 648)", "mappedToId": "role-markers-n3" },
     { "id": "dijg-a4", "title": "Appendix 4 · Conjunctions (p. 666)", "mappedToId": "reading-strategy" },
     { "id": "dijg-a5", "title": "Appendix 5 · Affixes: Prefixes and Suffixes (p. 679)", "mappedToId": "n3-suffixes-compounds" },
-    { "id": "dijg-a6", "title": "Appendix 6 · More Counters (p. 685)" },
+    { "id": "dijg-a6", "title": "Appendix 6 · More Counters (p. 685)", "mappedToId": "core-tables" },
     { "id": "dijg-a7", "title": "Appendix 7 · Cooccurrence (p. 698)", "mappedToId": "paired-adverbs-n3" },
-    { "id": "dijg-a8", "title": "Appendix 8 · Functional Expressions and Grammatical Patterns (p. 706)" }
+    { "id": "dijg-a8", "title": "Appendix 8 · Functional Expressions and Grammatical Patterns (p. 706)", "mappedToId": "n3-scope-particles" }
   ],
   "patches": [
     {

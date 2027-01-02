@@ -26,7 +26,7 @@ export const VOCAB_LEXICON_N3: VocabCluster[] = [
     title: 'Leksikon Kata Benda Tunggal N3 (Kerja & Dokumen)',
     description: 'Kata benda N3 frekuensi tinggi pada pengumuman perusahaan, surat resmi, berita, dan soal Dokkai N3.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: toN3Items([
       ['ln3-001', '書類[しょるい|N3]', 'しょるい', 'dokumen / berkas resmi', 'noun', '必要[ひつよう|N4]な 書類[しょるい|N3]を 揃[そろ|N3]えます。', 'Menyiapkan lengkap seluruh berkas yang diperlukan.'],
@@ -76,7 +76,7 @@ export const VOCAB_LEXICON_N3: VocabCluster[] = [
     title: 'Leksikon Kata Kerja Tunggal N3 (Operasional & Wacana)',
     description: 'Kata kerja N3 yang paling sering keluar dalam instruksi kerja menengah, pengumuman resmi, dan ujian JLPT N3.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: toN3Items([
       ['ln3-041', '破[やぶ|N3]る / 違反[いはん|N3]する', 'やぶる / いはんする', 'melanggar janji・merobek (を) / melanggar aturan resmi (に)', 'v-godan / v-suru', '交通[こうつう|N4]ルールに 違反[いはん|N3]しないように 気[き|N5]をつけます。', 'Berhati-hati agar tidak melanggar peraturan lalu lintas.'],
@@ -126,7 +126,7 @@ export const VOCAB_LEXICON_N3: VocabCluster[] = [
     title: 'Leksikon Kata Sifat & Adverbia Tunggal N3',
     description: 'Kata sifat kualitas dan kata keterangan frekuensi tinggi yang menentukan ketepatan membaca soal N3 & SOP kerja.',
     levelScope: 'N3',
-    domain: 'sectors',
+    domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
     items: toN3Items([
       ['ln3-081', '正確[せいかく|N3](な)', 'せいかく', 'akurat / tepat tanpa meleset', 'na-adj', '時間[じかん|N5]と 数[かず|N4]を 正確[せいかく|N3]に 記録[きろく|N3]します。', 'Mencatat waktu dan jumlah secara akurat.'],
