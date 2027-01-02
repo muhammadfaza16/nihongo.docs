@@ -63,7 +63,7 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
               {
                 label: '連絡 (Kabar Telat)',
                 jp: 'お疲[つか|N4]れ様[さま|N4]です。電車[でんしゃ|N5]が 事故[じこ|N4]で 遅[おく|N4]れているため、出社[しゅっしゃ|N3]が 15分[ふん|N5]ほど 遅[おく|N4]れます。',
-                note: 'Mengabari fakta jadwal tanpa opini — kirim SEBELUM jam masuk kerja lewat!',
+                note: 'Mengabari fakta jadwal tanpa opini, kirim SEBELUM jam masuk kerja lewat!',
               },
               {
                 label: '相談 (Konsultasi)',
@@ -201,7 +201,7 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
               ['控除[こうじょ|N3] / 手取[てど|N3]り', 'こうじょ / てどり', 'Potongan wajib / Gaji bersih yang diterima di bank'],
               ['在留[ざいりゅう|N3]カード / 住民票[じゅうみんひょう|N3]', 'ざいりゅうカード / じゅうみんひょう', 'Kartu izin tinggal (wajib selalu dibawa!) / Surat domisili dari 市役所[しやくしょ|N4]・区役所[くやくしょ|N4]'],
               ['燃[も|N4]えるゴミ / 資源[しげん|N3]ゴミ / 粗大[そだい|N3]ゴミ', 'もえる / しげん / そだいゴミ', 'Sampah dapat dibakar / Daur ulang (botol-kaleng dicuci!) / Sampah ukuran besar (wajib stiker berbayar)'],
-              ['賞味期限[しょうみきげん|N3] vs 消費期限[しょうひきげん|N3]', 'しょうみ vs しょうひきげん', 'Batas nikmat rasa (makanan kering) vs Batas aman konsumsi (bento/susu — lewat tanggal dilarang dimakan!)'],
+              ['賞味期限[しょうみきげん|N3] vs 消費期限[しょうひきげん|N3]', 'しょうみ vs しょうひきげん', 'Batas nikmat rasa (makanan kering) vs Batas aman konsumsi (bento/susu, lewat tanggal dilarang dimakan!)'],
               ['食前[しょくぜん|N3] / 食後[しょくご|N3] / 食間[しょっかん|N3]', 'しょくぜん / しょくご / しょっかん', 'Minum obat sebelum makan / sesudah makan / di sela jam makan (2 jam setelah makan, BUKAN sambil makan!)'],
             ],
           },
@@ -259,7 +259,7 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
               {
                 label: '1. Pembuka',
                 jp: 'はじめまして。インドネシアの ジャカルタから 参[まい|N4]りました、[Nama] と 申[もう|N4]します。現在[げんざい|N3] 24歳[さい|N5]です。',
-                note: 'Pakai 〜と申します (謙譲語) — langsung memberi kesan jauh lebih sopan daripada 〜です.',
+                note: 'Pakai 〜と申します (謙譲語), langsung memberi kesan jauh lebih sopan daripada 〜です.',
               },
               {
                 label: '2. Pengalaman / Skill',
@@ -311,7 +311,7 @@ export const WORKPLACE_GUIDES: GuideEntry[] = [
               [
                 '6. 日本[にほん|N5]で何年間[なんねんかん|N5]働[はたら|N4]きたいですか。(Rencana durasi)',
                 '特定技能[とくていぎのう|N3]の 5年間[ごねんかん|N5]、しっかり 働[はたら|N4]きたいと 思[おも|N4]っています。チャンスが あれば もっと 長[なが|N5]く 続[つづ|N4]けたいです。',
-                'Perusahaan mengeluarkan biaya rekrutmen besar — tunjukkan komitmen jangka panjang (3–5+ tahun).',
+                'Perusahaan mengeluarkan biaya rekrutmen besar, tunjukkan komitmen jangka panjang (3–5+ tahun).',
               ],
               [
                 '7. 立[た|N5]ち仕事[しごと|N5]や残業[ざんぎょう|N3]がありますが、大丈夫[だいじょうぶ|N5]ですか。',

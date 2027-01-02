@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GrammarView,
   GuideView,
@@ -10,14 +10,15 @@ import {
   VocabView,
   type RecentPage,
 } from './components/DocsViews';
-import { KanaView } from './components/KanaView';
 import { PeekDrawer, type PeekTarget } from './components/PeekDrawer';
-import { ReadingView } from './components/ReadingView';
-import { SearchModal } from './components/SearchModal';
 import { Sidebar } from './components/Sidebar';
-import { SourceInspector } from './components/SourceInspector';
 import type { PagerLink } from './components/StudyTools';
 import { Topbar } from './components/Topbar';
+
+const KanaView = lazy(() => import('./components/KanaView').then((m) => ({ default: m.KanaView })));
+const ReadingView = lazy(() => import('./components/ReadingView').then((m) => ({ default: m.ReadingView })));
+const SearchModal = lazy(() => import('./components/SearchModal').then((m) => ({ default: m.SearchModal })));
+const SourceInspector = lazy(() => import('./components/SourceInspector').then((m) => ({ default: m.SourceInspector })));
 import { buildDocsData } from './content';
 import { loadBundledOverlays, loadSandboxOverlays, saveSandboxOverlays } from './content/overlayLoader';
 import type {
@@ -664,7 +665,7 @@ export default function App() {
               </button>
             </div>
           )}
-          {mainNode}
+          <Suspense fallback={null}>{mainNode}</Suspense>
         </main>
 
         {hasRightRail && (
@@ -679,12 +680,14 @@ export default function App() {
       </div>
 
       {searchOpen && (
-        <SearchModal
-          isOpen
-          onClose={() => setSearchOpen(false)}
-          index={data.searchIndex}
-          onNavigate={navigate}
-        />
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen
+            onClose={() => setSearchOpen(false)}
+            index={data.searchIndex}
+            onNavigate={navigate}
+          />
+        </Suspense>
       )}
 
       <PeekDrawer

@@ -13,7 +13,7 @@ export const WORKPLACE_READING_PASSAGES: ReadingPassage[] = [
     level: 'N5',
     genre: 'workplace-doc',
     topic: 'Dokumen Tempat Tinggal (JFT-Basic)',
-    summary: 'Pengumuman papan apartemen tentang jadwal, jam batas, dan cara memilah sampah — tipe soal paling sering muncul di JFT-Basic.',
+    summary: 'Pengumuman papan apartemen tentang jadwal, jam batas, dan cara memilah sampah, tipe soal paling sering muncul di JFT-Basic.',
     readingFocus: [
       'Perhatikan batas waktu 朝8時までに (paling lambat jam 8 pagi) vs larangan 前の日の夜 (malam sebelumnya).',
       'Cermati syarat sebelum membuang botol/kaleng (中を水で洗ってから).',
@@ -376,7 +376,7 @@ export const WORKPLACE_READING_PASSAGES: ReadingPassage[] = [
     level: 'N4',
     genre: 'kaiwa',
     topic: 'Dialog Hou-Ren-Sou Lapangan',
-    summary: 'Percakapan nyata antara pekerja (Rina) dan supervisor (Shunin Satou) saat mesin pengemas mengeluarkan bunyi aneh — lengkap dengan konfirmasi ulang (復唱).',
+    summary: 'Percakapan nyata antara pekerja (Rina) dan supervisor (Shunin Satou) saat mesin pengemas mengeluarkan bunyi aneh, lengkap dengan konfirmasi ulang (復唱).',
     readingFocus: [
       'Amati cara membuka laporan mendesak: ちょっといいですか → sebutkan fakta inti.',
       'Perhatikan kalimat terakhir Rina yang mengulang poin instruksi (復唱) sebelum bergerak.',

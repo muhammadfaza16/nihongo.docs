@@ -575,8 +575,8 @@ export const GRAMMAR_EXTRA_EXAMPLES: Record<string, ExampleSentence[]> = {
     {
       id: 'teiru-ex-3',
       jp: '住民票[じゅうみんひょう|N3]は もう 出[だ|N5]しましたか。— いいえ、まだ 出[だ|N5]していません。',
-      romaji: 'Juuminhyou wa mou dashimashita ka. — Iie, mada dashite imasen.',
-      idTranslation: 'Apakah surat domisilinya sudah diserahkan? — Belum, saya belum menyerahkannya.',
+      romaji: 'Juuminhyou wa mou dashimashita ka., Iie, mada dashite imasen.',
+      idTranslation: 'Apakah surat domisilinya sudah diserahkan?, Belum, saya belum menyerahkannya.',
       register: 'polite',
       source: 'original-docs',
     },

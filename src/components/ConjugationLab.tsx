@@ -256,7 +256,7 @@ export function ConjugationLab({ showRomaji = false }: { showRomaji?: boolean })
             </div>
           ) : (
             <p className="prose-p" style={{ marginBottom: 0, fontSize: 13 }}>
-              Belum ditemukan pola akhiran untuk &ldquo;<span className="jp">{deconjInput}</span>&rdquo; — mungkin sudah berupa bentuk kamus dasar atau kata benda.
+              Belum ditemukan pola akhiran untuk &ldquo;<span className="jp">{deconjInput}</span>&rdquo;, mungkin sudah berupa bentuk kamus dasar atau kata benda.
             </p>
           )}
         </>

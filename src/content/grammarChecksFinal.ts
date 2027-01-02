@@ -146,7 +146,7 @@ export const GRAMMAR_CHECKS_FINAL: Record<string, ContrastCheck[]> = {
     },
     {
       promptJp: '「納豆[なっとう]を 食[た]べた ことが ありますか。— いいえ、（　）。」',
-      promptId: '"Pernahkah makan natto?" — "Belum pernah sekali pun."',
+      promptId: '"Pernahkah makan natto?", "Belum pernah sekali pun."',
       options: ['一度[いちど]も ありません', 'まだ 食[た]べませんでした', '一度[いちど]も いません', 'よく あります'],
       answerIndex: 0,
       why: 'Menyangkal pengalaman memakai ありません (atau 一度もありません).',

@@ -181,7 +181,7 @@ export function KanaView({
 
         {recallMode && (
           <div className="kana-recall-hint">
-            Mode Uji arti aktif — klik huruf untuk melihat bunyinya.
+            Mode Uji arti aktif, klik huruf untuk melihat bunyinya.
             {peeked.size > 0 && (
               <button
                 type="button"
@@ -291,7 +291,7 @@ export function KanaView({
       <section id="confusables" className="section-block">
         <h2 className="section-heading">5. Pasangan Huruf yang Sering Tertukar</h2>
         <p className="prose-p">
-          Fokus pada arah tarikan dan ada-tidaknya simpul — jangan dihafal lewat bentuk globalnya.
+          Fokus pada arah tarikan dan ada-tidaknya simpul, jangan dihafal lewat bentuk globalnya.
         </p>
         <div className="compare-grid">
           {CONFUSABLE_GROUPS.map((group, idx) => (
@@ -327,7 +327,7 @@ export function KanaView({
       <section id="extended-katakana" className="section-block">
         <h2 className="section-heading">6. Katakana Serapan Asing (外来語専用音)</h2>
         <p className="prose-p">
-          Kombinasi vokal kecil (<code>ァ・ィ・ゥ・ェ・ォ</code>) dipakai untuk menuliskan bunyi asing seperti <code>fa / ti / di / che / wi / v</code> — sangat penting untuk menulis nama Indonesia dan membaca istilah kerja lapangan. Klik setiap kombinasi untuk mendengar pelafalannya.
+          Kombinasi vokal kecil (<code>ァ・ィ・ゥ・ェ・ォ</code>) dipakai untuk menuliskan bunyi asing seperti <code>fa / ti / di / che / wi / v</code>, sangat penting untuk menulis nama Indonesia dan membaca istilah kerja lapangan. Klik setiap kombinasi untuk mendengar pelafalannya.
         </p>
         <div className="table-wrap">
           <table className="docs-table">

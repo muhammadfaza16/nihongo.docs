@@ -73,7 +73,7 @@ export const SPOKEN_CONTRACTIONS: SpokenContraction[] = [
     formal: '〜ないといけない / 〜なければならない',
     level: 'N4',
     category: 'contraction',
-    nuance: 'Bentuk lisan paling natural untuk "harus segera..." — dipakai di kantor maupun teman.',
+    nuance: 'Bentuk lisan paling natural untuk "harus segera...", dipakai di kantor maupun teman.',
     exampleJp: '5時[ごじ|N5]までに 報告書[ほうこくしょ|N3]を 出[だ|N5]さないと。',
     exampleFormalJp: '5時[ごじ|N5]までに 報告書[ほうこくしょ|N3]を 提出[ていしゅつ|N3]しなければなりません。',
     exampleId: 'Harus mengumpulkan laporan paling lambat jam 5 nih.',
@@ -304,7 +304,7 @@ export const SPOKEN_CONTRACTIONS: SpokenContraction[] = [
     exampleJp: 'なるほど、だから 順番[じゅんばん|N4]が 大事[だいじ|N4]なんですね。',
     exampleFormalJp: 'おっしゃる 通[とお]りです。それで 順番[じゅんばん|N4]が 重要[じゅうよう|N3]なのですね。',
     exampleId: 'Oh begitu ya, makanya urutannya penting.',
-    registerNote: 'Hindari memakai なるほど ke atasan tinggi (terkesan menilai dari atas) — pakai 勉強になります atau おっしゃる通りです.',
+    registerNote: 'Hindari memakai なるほど ke atasan tinggi (terkesan menilai dari atas), pakai 勉強になります atau おっしゃる通りです.',
     sourceSlot: 'dijg',
   },
   {
@@ -343,7 +343,7 @@ export const SPOKEN_CONTRACTIONS: SpokenContraction[] = [
     exampleJp: 'すみません、シフトの 件[けん|N3]で 少[すこ|N5]し 相談[そうだん|N3]したいんですが…。',
     exampleFormalJp: '恐[おそ|N3]れ入[い|N5]りますが、シフトの 件[けん|N3]で ご相談[そうだん|N3]させていただけますでしょうか。',
     exampleId: 'Permisi, saya ingin berkonsultasi sedikit soal jadwal shift...',
-    registerNote: 'Kunci emas komunikasi sopan di Jepang — jauh lebih halus daripada langsung memerintah.',
+    registerNote: 'Kunci emas komunikasi sopan di Jepang, jauh lebih halus daripada langsung memerintah.',
     sourceSlot: 'dijg',
   },
   {
@@ -360,7 +360,7 @@ export const SPOKEN_CONTRACTIONS: SpokenContraction[] = [
     sourceSlot: 'dijg',
   },
 
-  // ==================== REGIONAL WORKPLACE DIALECTS — KANSAI / TOKAI (5) ====================
+  // ==================== REGIONAL WORKPLACE DIALECTS, KANSAI / TOKAI (5) ====================
   {
     id: 'dialect-hen',
     spoken: '〜へん / 〜ひん (Kansai)',
@@ -397,7 +397,7 @@ export const SPOKEN_CONTRACTIONS: SpokenContraction[] = [
     exampleJp: '部品[ぶひん|N3]の 箱[はこ|N5]、もう 届[とど|N4]いとるよ。',
     exampleFormalJp: '部品[ぶひん|N3]の 箱[はこ|N5]は、もう 届[とど|N4]いていますよ。',
     exampleId: 'Kotak suku cadangnya sudah sampai lho.',
-    registerNote: 'Bukan bentuk kasar/marah — ini sekadar dialek lokal dari 〜ている.',
+    registerNote: 'Bukan bentuk kasar/marah, ini sekadar dialek lokal dari 〜ている.',
     sourceSlot: 'original-docs',
   },
   {

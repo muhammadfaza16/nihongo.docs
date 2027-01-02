@@ -1,4 +1,5 @@
 import { Eye, EyeOff, Maximize2, Menu, Minimize2, Moon, Search, Sun } from 'lucide-react';
+import { memo } from 'react';
 import { FURIGANA_MODE_META } from '../content/rubyParser';
 import type { FuriganaMode } from '../content/schema';
 
@@ -20,7 +21,7 @@ interface TopbarProps {
 
 const MODES: FuriganaMode[] = ['all', 'above-n5', 'above-n4', 'hover', 'off'];
 
-export function Topbar({
+export const Topbar = memo(function Topbar({
   furiganaMode,
   onFuriganaChange,
   showRomaji,
@@ -110,7 +111,7 @@ export function Topbar({
             className={`topbar-link topbar-icon-btn${focusMode ? ' is-active' : ''}`}
             onClick={onToggleFocus}
             aria-label="Mode fokus"
-            title={focusMode ? 'Keluar mode fokus (F)' : 'Mode fokus — sembunyikan sidebar (F)'}
+            title={focusMode ? 'Keluar mode fokus (F)' : 'Mode fokus, sembunyikan sidebar (F)'}
           >
             {focusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </button>
@@ -183,4 +184,4 @@ export function Topbar({
       </div>
     </header>
   );
-}
+});

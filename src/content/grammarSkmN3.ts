@@ -80,7 +80,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Klausa belakang sering berisi saran, bujukan, kritik ringan, atau dugaan wajar (〜べきだ, 〜ほうがいい, 〜はずだ, 〜てください).',
     ],
     illegalTraps: [
-      { wrong: '昨日[きのう]熱[ねつ]が出[で]たのだから、会社[かいしゃ]を休[やす]みました。', right: '昨日[きのう]熱[ねつ]が出[で]たので、会社[かいしゃ]を休[やす]みました。', why: 'Jangan pakai 〜のだから untuk melaporkan fakta alasan pribadi yang belum diketahui pendengar — pakai 〜ので.' },
+      { wrong: '昨日[きのう]熱[ねつ]が出[で]たのだから、会社[かいしゃ]を休[やす]みました。', right: '昨日[きのう]熱[ねつ]が出[で]たので、会社[かいしゃ]を休[やす]みました。', why: 'Jangan pakai 〜のだから untuk melaporkan fakta alasan pribadi yang belum diketahui pendengar, pakai 〜ので.' },
       { wrong: 'もう学生[がくせい]だのだから、自分[じぶん]で考[かんが]えなさい。', right: 'もう学生[がくせい]なのだから、自分[じぶん]で考[かんが]えなさい。', why: 'Noun dan な-Adj wajib pakai な sebelum のだから (bukan *だのだから).' },
     ],
     miniDiff: [
@@ -131,7 +131,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Varian percakapan singkatnya sering melebur menjadi 〜ちゃ / 〜じゃ (そんなこと言っちゃだめだよ).',
     ],
     illegalTraps: [
-      { wrong: '毎日[まいにち]練習[れんしゅう]しては、上手[じょうず]になりますよ。', right: '毎日[まいにち]練習[れんしゅう]すれば、上手[じょうず]になりますよ。', why: '〜ては tidak dipakai untuk syarat yang menghasilkan akibat positif — pakai 〜ば atau 〜たら.' },
+      { wrong: '毎日[まいにち]練習[れんしゅう]しては、上手[じょうず]になりますよ。', right: '毎日[まいにち]練習[れんしゅう]すれば、上手[じょうず]になりますよ。', why: '〜ては tidak dipakai untuk syarat yang menghasilkan akibat positif, pakai 〜ば atau 〜たら.' },
     ],
     miniDiff: [
       { pattern: '〜ては / 〜では', diff: 'Syarat yang ujungnya negatif/bermasalah ("kalau begini terus, susah...")' },
@@ -177,11 +177,11 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       { type: 'Topik / Definisi', rule: 'N3 って どれくらい難[むずか]しいの？ (= N3というのは)' },
     ],
     coreLogic: [
-      'Sangat dominan di percakapan sehari-hari, drama, dan chat — wajib dipahami meski jarang ditulis di dokumen resmi.',
+      'Sangat dominan di percakapan sehari-hari, drama, dan chat, wajib dipahami meski jarang ditulis di dokumen resmi.',
       'Di akhir kalimat, [plain] + って berarti "katanya..." (sumber kabar dari orang lain).',
     ],
     illegalTraps: [
-      { wrong: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]だって。(email bisnis formal)', right: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]とのことです。', why: '〜って terlalu kasual untuk email/rapat formal — ganti dengan 〜とのことです atau 〜ということです.' },
+      { wrong: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]だって。(email bisnis formal)', right: '社長[しゃちょう]、明日[あした]の会議[かいぎ]は中止[ちゅうし]とのことです。', why: '〜って terlalu kasual untuk email/rapat formal, ganti dengan 〜とのことです atau 〜ということです.' },
     ],
     miniDiff: [
       { pattern: '〜って', diff: 'Versi kasual lisan untuk kutipan, kabar, dan topik' },
@@ -289,7 +289,7 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       'Ringkas dan impersonal: tidak memakai です/ます di ujung poin aturan.',
     ],
     illegalTraps: [
-      { wrong: 'すみません、ここに名前[なまえ]を書[か]くこと。(meminta ke rekan/orang asing secara lisan)', right: 'すみません、こちらにお名前[なまえ]を書[か]いていただけますか。', why: '〜こと bersifat instruksi satu arah dari pembuat aturan — terdengar sangat memerintah jika dipakai ke rekan/tamu.' },
+      { wrong: 'すみません、ここに名前[なまえ]を書[か]くこと。(meminta ke rekan/orang asing secara lisan)', right: 'すみません、こちらにお名前[なまえ]を書[か]いていただけますか。', why: '〜こと bersifat instruksi satu arah dari pembuat aturan, terdengar sangat memerintah jika dipakai ke rekan/tamu.' },
     ],
     miniDiff: [
       { pattern: 'V-る / V-ない + こと', diff: 'Aturan & instruksi tertulis resmi (papan pengumuman, SOP)' },
@@ -398,12 +398,12 @@ export const GRAMMAR_SKM_N3_ENTRIES: GrammarEntry[] = [
       { type: 'Contoh kategori', rule: '英語[えいご]や中国語[ちゅうごくご] といった 外国語[がいこくご]' },
     ],
     coreLogic: [
-      '〜という menautkan isi klausa ke kata benda abstrak (話, ニュース, 理由, 意見, 経験) — jangan pakai の untuk menyambung kalimat utuh ke noun!',
+      '〜という menautkan isi klausa ke kata benda abstrak (話, ニュース, 理由, 意見, 経験), jangan pakai の untuk menyambung kalimat utuh ke noun!',
       '〜といった lebih formal dan rapi dibanding 〜などの untuk merangkum 2–3 contoh ke dalam satu kategori payung.',
     ],
     illegalTraps: [
-      { wrong: '彼[かれ]が辞[や]めるのニュースを聞[き]いた。', right: '彼[かれ]が辞[や]めるというニュースを聞[き]いた。', why: 'Klausa isi berita/opini tidak disambung dengan *の ke noun abstrak — gunakan という.' },
-      { wrong: '便利[べんり]なというアプリを使[つか]っている。', right: '便利[べんり]なアプリを使[つか]っている。', why: 'Untuk sifat biasa langsung ke noun, tidak perlu という — langsung な-Adj な + N.' },
+      { wrong: '彼[かれ]が辞[や]めるのニュースを聞[き]いた。', right: '彼[かれ]が辞[や]めるというニュースを聞[き]いた。', why: 'Klausa isi berita/opini tidak disambung dengan *の ke noun abstrak, gunakan という.' },
+      { wrong: '便利[べんり]なというアプリを使[つか]っている。', right: '便利[べんり]なアプリを使[つか]っている。', why: 'Untuk sifat biasa langsung ke noun, tidak perlu という, langsung な-Adj な + N.' },
     ],
     miniDiff: [
       { pattern: '〜という N', diff: 'Mendefinisikan nama atau isi pesan/kabar ("yang disebut / bahwa...")' },

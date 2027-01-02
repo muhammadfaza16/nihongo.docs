@@ -8,11 +8,11 @@ import { RubyText } from './RubyText';
 const REGISTER_META: Record<Register, { label: string; hint: string }> = {
   plain: {
     label: 'Gaya biasa (〜る/〜だ)',
-    hint: 'Bentuk kamus/netral — dipakai di tulisan, esai, catatan, dan anak kalimat.',
+    hint: 'Bentuk kamus/netral, dipakai di tulisan, esai, catatan, dan anak kalimat.',
   },
   polite: {
     label: 'Gaya sopan (〜です/〜ます)',
-    hint: 'Bentuk sopan standar — aman untuk rekan kerja, senior, dan percakapan harian.',
+    hint: 'Bentuk sopan standar, aman untuk rekan kerja, senior, dan percakapan harian.',
   },
   casual: {
     label: 'Gaya akrab / lisan',

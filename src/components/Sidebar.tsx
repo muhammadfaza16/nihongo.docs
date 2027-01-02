@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { GRAMMAR_CATEGORIES, type MergedDocsData } from '../content';
 import type { ActiveRoute, JLPTLevel } from '../content/schema';
 
@@ -29,7 +29,7 @@ function compactSidebarPattern(pattern: string): string {
     .replace('Kausatif (〜せる / 〜させる)', 'Kausatif 〜せる・させる');
 }
 
-export function Sidebar({
+export const Sidebar = memo(function Sidebar({
   data,
   route,
   onNavigate,
@@ -423,4 +423,4 @@ export function Sidebar({
       </aside>
     </>
   );
-}
+});

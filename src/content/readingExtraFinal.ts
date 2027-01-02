@@ -435,7 +435,7 @@ export const EXTRA_READING_PASSAGES: ReadingPassage[] = [
     topic: 'Jouhou Kensaku (Jadwal Klinik)',
     summary: 'Format soal khas CBT JFT-Basic & JLPT N4: membaca jadwal jam buka klinik, hari tutup (休診日), dan barang wajib dibawa untuk menjawab skenario spesifik.',
     readingFocus: [
-      'Bedakan 午前 (pagi), 午後 (sore), 休診 (tutup klinik), dan 受付終了 (batas akhir pendaftaran loket — biasanya 15–30 menit sebelum tutup!).',
+      'Bedakan 午前 (pagi), 午後 (sore), 休診 (tutup klinik), dan 受付終了 (batas akhir pendaftaran loket, biasanya 15–30 menit sebelum tutup!).',
       'Cek syarat khusus pasien pertama kali (初診) vs pasien kontrol (再診).',
     ],
     sourceBindings: [{ slotId: 'original-docs', status: 'active' }],
@@ -712,7 +712,7 @@ export const EXTRA_READING_PASSAGES: ReadingPassage[] = [
         jp: 'しかし、実際[じっさい|N3]に 海外[かいがい|N3]の 職場[しょくば|N3]で 働[はたら|N4]いてみると、それだけでは 解決[かいけつ|N3]できない 場面[ばめん|N3]が 多[おお|N5]いことに 気[き|N5]づく。たとえば 工場[こうじょう|N4]や 介護[かいご|N3]の 現場[げんば|N3]では、「危[あぶ|N4]ない、止[と|N5]めて！」といった 緊急[きんきゅう|N3]の 指示[しじ|N3]を 1秒[いちびょう|N4]で 理解[りかい|N3]しなければならない。画面[がめん|N3]を 見[み|N5]て 翻訳[ほんやく|N4]を 待[ま|N5]っている 余裕[よゆう|N3]など ないのだ。また、機械[きかい|N3]翻訳[ほんやく|N4]は 言葉[ことば|N5]の 裏[うら|N3]に ある 遠慮[えんりょ|N3]や 微妙[びみょう|N3]な 感情[かんじょう|N3]までは 正確[せいかく|N3]に 訳[やく|N3]しきれないことも 多[おお|N5]い。',
         chunkedJp: 'しかし、実際[じっさい|N3]に 海外[かいがい|N3]の 職場[しょくば|N3]で 働[はたら|N4]いてみると、／ [それだけでは 解決[かいけつ|N3]できない] 場面[ばめん|N3]が 多[おお|N5]いことに 気[き|N5]づく。／ 緊急[きんきゅう|N3]の 指示[しじ|N3]を 1秒[いちびょう|N4]で 理解[りかい|N3]しなければならない。／ また、機械[きかい|N3]翻訳[ほんやく|N4]は 言葉[ことば|N5]の 裏[うら|N3]に ある 遠慮[えんりょ|N3]や 微妙[びみょう|N3]な 感情[かんじょう|N3]までは 正確[せいかく|N3]に 訳[やく|N3]しきれないことも 多[おお|N5]い。',
         romaji: 'Shikashi, jissai ni kaigai no shokuba de hataraite miru to, sore dake de wa kaiketsu dekinai bamen ga ooi koto ni kidzuku. Tatoeba koujou ya kaigo no genba de wa, "Abunai, tomete!" to itta kinkyu no shiji o ichibyou de rikai shinakereba naranai. Gamen o mite honyaku o matte iru yoyuu nado nai no da. Mata, kikai honyaku wa kotoba no ura ni aru enryo ya bimyou na kanjou made wa seikaku ni yakushikirenai koto mo ooi.',
-        idTranslation: 'Akan tetapi, begitu benar-benar mencoba bekerja di tempat kerja luar negeri, kita sadar banyak situasi yang tidak bisa diselesaikan hanya dengan hal itu. Misalnya di pabrik atau fasilitas Kaigo, instruksi darurat seperti "Bahaya, hentikan!" harus dipahami dalam 1 detik — tidak ada kelonggaran waktu menunggu terjemahan di layar. Selain itu, terjemahan mesin sering tidak sanggup menerjemahkan tuntas rasa sungkan dan nuansa emosi halus di balik kata-kata.',
+        idTranslation: 'Akan tetapi, begitu benar-benar mencoba bekerja di tempat kerja luar negeri, kita sadar banyak situasi yang tidak bisa diselesaikan hanya dengan hal itu. Misalnya di pabrik atau fasilitas Kaigo, instruksi darurat seperti "Bahaya, hentikan!" harus dipahami dalam 1 detik, tidak ada kelonggaran waktu menunggu terjemahan di layar. Selain itu, terjemahan mesin sering tidak sanggup menerjemahkan tuntas rasa sungkan dan nuansa emosi halus di balik kata-kata.',
         vocabGloss: [
           { word: '余裕', reading: 'よゆう', meaning: 'kelonggaran waktu / ruang' },
           { word: '遠慮', reading: 'えんりょ', meaning: 'rasa sungkan / menahan diri' },

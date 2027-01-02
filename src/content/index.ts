@@ -322,7 +322,7 @@ export function buildDocsData(overlays: OverlayPack[]): MergedDocsData {
       id: `kanji:${k.char}`,
       section: 'kanji',
       route: { section: 'kanji', char: k.char },
-      title: `${k.char} — ${k.meaningId}`,
+      title: `${k.char}, ${k.meaningId}`,
       jp: k.char,
       reading: [...k.onyomi, ...k.kunyomi].join(' '),
       subtitle: `Komponen: ${k.components.join(' · ')} · ${k.compounds.map((c) => c.word).join(', ')}`,
@@ -338,7 +338,7 @@ export function buildDocsData(overlays: OverlayPack[]): MergedDocsData {
         id: `vocab:${item.id}`,
         section: 'vocab',
         route: { section: 'vocab', clusterId: c.id },
-        title: `${stripRuby(item.wordJp)} — ${item.meaningId}`,
+        title: `${stripRuby(item.wordJp)}, ${item.meaningId}`,
         jp: stripRuby(item.wordJp),
         reading: item.reading,
         subtitle: c.title,
@@ -358,6 +358,12 @@ export function buildDocsData(overlays: OverlayPack[]): MergedDocsData {
     badge: 'System',
     keywords: ['sources', 'overlay', 'dbjg', 'dijg', 'skm', 'klc', 'tango', 'jmdict', 'kanjidic', 'tatoeba'],
   });
+
+  for (const doc of searchIndex) {
+    doc.haystack = [doc.title, doc.jp ?? '', doc.reading ?? '', doc.subtitle, doc.level ?? '', ...doc.keywords]
+      .join(' ')
+      .toLowerCase();
+  }
 
   return {
     guides,

@@ -87,8 +87,8 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       {
         id: 'vmt-ex-3',
         jp: '明日[あした] 病院[びょういん]へ 行[い]きますか。— はい、行[い]きます。',
-        romaji: 'Ashita byouin e ikimasu ka. — Hai, ikimasu.',
-        idTranslation: 'Apakah besok kamu pergi ke rumah sakit? — Ya, pergi.',
+        romaji: 'Ashita byouin e ikimasu ka., Hai, ikimasu.',
+        idTranslation: 'Apakah besok kamu pergi ke rumah sakit?, Ya, pergi.',
         register: 'polite',
         source: 'original-docs',
       },
@@ -139,7 +139,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       { type: '〜けど / 〜が', rule: 'Bisa menempel ke Plain (行[い]くけど) maupun Sopan (行[い]きますが)' },
     ],
     coreLogic: [
-      '普通形 (gaya biasa) bukan hanya untuk teman akrab — ini adalah fondasi WAJIB di dalam semua anak kalimat N4–N3 (〜と思う, 〜前に, 〜から, klausa relatif).',
+      '普通形 (gaya biasa) bukan hanya untuk teman akrab, ini adalah fondasi WAJIB di dalam semua anak kalimat N4–N3 (〜と思う, 〜前に, 〜から, klausa relatif).',
       'Dalam pertanyaan kasual kepada teman, partikel か dibuang dan diganti intonasi naik (↗). Untuk Kata Benda/な-Adj, だ juga dibuang (明日、暇？ bukan *暇だ？).',
       '〜が (formal/tulisan) dan 〜けど / 〜けれど (lisan) punya dua fungsi: (1) kontras "tetapi", dan (2) pembuka kalimat sopan tanpa makna bertentangan (すみません、ちょっと聞きたいんですが…).',
     ],
@@ -196,8 +196,8 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       {
         id: 'pfk-ex-3',
         jp: '今日[きょう]の 昼[ひる]ごはん、もう 食[た]べた？— うん、さっき 食[た]べたよ。',
-        romaji: 'Kyou no hirugohan, mou tabeta? — Un, sakki tabeta yo.',
-        idTranslation: 'Makan siang hari ini sudah makan? — Ya, barusan sudah makan.',
+        romaji: 'Kyou no hirugohan, mou tabeta?, Un, sakki tabeta yo.',
+        idTranslation: 'Makan siang hari ini sudah makan?, Ya, barusan sudah makan.',
         register: 'casual',
         source: 'original-docs',
       },
@@ -248,7 +248,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       { type: 'Sumber institusi', rule: 'Dari perusahaan/sekolah/bank WAJIB pakai から (会社[かいしゃ]から もらう)' },
     ],
     coreLogic: [
-      'Bahasa Jepang melarang penggunaan あげる jika penerimanya adalah "saya" atau keluarga dekat — arah masuk ke diri sendiri WAJIB memakai くれる.',
+      'Bahasa Jepang melarang penggunaan あげる jika penerimanya adalah "saya" atau keluarga dekat, arah masuk ke diri sendiri WAJIB memakai くれる.',
       'Jika subjeknya adalah PEMBERI ("Senior memberi saya..."), gunakan くれる; jika subjeknya adalah PENERIMA ("Saya menerima dari senior..."), gunakan もらう.',
       'Dengan もらう, sumber berupa orang boleh memakai に atau から, tetapi sumber berupa lembaga (会社, 銀行, 学校) hanya memakai から.',
     ],
@@ -359,7 +359,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     ],
     coreLogic: [
       'Dalam bahasa Indonesia penjelas ada di belakang ("orang YANG memakai helm"), tetapi dalam bahasa Jepang seluruh klausa penjelas diletakkan persis SEBELUM kata benda (ヘルメットをかぶっている人).',
-      'Klausa penjelas wajib memakai Bentuk Biasa (普通形) — tidak boleh memakai 〜ます / です di tengah-tengah frasa.',
+      'Klausa penjelas wajib memakai Bentuk Biasa (普通形), tidak boleh memakai 〜ます / です di tengah-tengah frasa.',
       'Partikel topik は tidak boleh muncul sebagai subjek di dalam anak kalimat penjelas; ubah menjadi が (atau の untuk klausa pendek).',
     ],
     illegalTraps: [
@@ -598,7 +598,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     nuances: [
       {
         title: 'Nuansa refleksi positif: 考えさせられる',
-        body: 'Saat dipakai pada berita/film/buku, 考えさせられる berarti "membuat kita merenung dalam" — bukan paksaan negatif.',
+        body: 'Saat dipakai pada berita/film/buku, 考えさせられる berarti "membuat kita merenung dalam", bukan paksaan negatif.',
         exampleJp: 'この 映画[えいが]を 見[み]て、環境問題[かんきょうもんだい]について 考[かんが]えさせられた。',
         exampleId: 'Setelah menonton film ini, saya dibuat banyak merenung soal masalah lingkungan.',
       },
@@ -890,7 +890,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     registerScope: 'written',
     summary: 'Enam partikel majemuk inti dokumen resmi, berita, dan bacaan Chuubun JLPT N3 yang melengkapi paket について/にとって/として.',
     signature: [
-      'N + に関して(は) / に関する N  (terkait / mengenai — formal dari について)',
+      'N + に関して(は) / に関する N  (terkait / mengenai, formal dari について)',
       'N + に比べて / だけでなく  (dibandingkan dengan / bukan hanya... tapi juga)',
       'N + をはじめ(として) / を中心に  (dimulai dari contoh utama / berpusat pada)',
       'N + を通じて・を通して / にわたって  (melalui perantara / sepanjang rentang)',
@@ -1013,7 +1013,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     formationTable: [
       { type: '〜向け (niat pembuat)', rule: '外国人[がいこくじん]向[む]けの 教材[きょうざい] (buku yang dirancang khusus untuk orang asing)' },
       { type: '〜向き (kecocokan alami)', rule: '一人暮[ひとりぐ]らし向[む]きの 部屋[へや] (kamar yang pas untuk tinggal sendiri)' },
-      { type: 'Bentuk negatif', rule: '初心者[しょしんしゃ]向[む]きではない (kurang cocok bagi pemula — pakai 向き!)' },
+      { type: 'Bentuk negatif', rule: '初心者[しょしんしゃ]向[む]きではない (kurang cocok bagi pemula, pakai 向き!)' },
     ],
     coreLogic: [
       '〜向け mengandung KEHENDAK pembuat/penyelenggara: produk, kursus, atau menu yang sejak awal dirancang menyasar audiens tertentu (子供向けアニメ, 新人向け研修).',
@@ -1102,7 +1102,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     signature: [
       'V/い-Adj Plain · な-Adjな · Nの + わりに(は)  ("untuk ukuran X, ternyata melampaui dugaan")',
       'N / V-Plain + にしては  ("untuk ukuran standar/status X, ternyata tak terduga")',
-      'V/い-Adj Plain · な-Adjな · Nの + くせに  ("padahal dia X, kok malah..." — kritik/kesal)',
+      'V/い-Adj Plain · な-Adjな · Nの + くせに  ("padahal dia X, kok malah...", kritik/kesal)',
     ],
     formationTable: [
       { type: '〜わりに(は)', rule: '値段[ねだん]の わりに 安[やす]っぽい / 年[とし]の わりに 若[わか]い' },
@@ -1133,7 +1133,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     nuances: [
       {
         title: 'Hati-hati memakai 〜くせに di tempat kerja',
-        body: 'Karena bernada mencela, 〜くせに dilarang dipakai kepada atasan atau di situasi formal — cukup pahami untuk listening, drama, dan ujian N3.',
+        body: 'Karena bernada mencela, 〜くせに dilarang dipakai kepada atasan atau di situasi formal, cukup pahami untuk listening, drama, dan ujian N3.',
       },
     ],
     compareWith: [
@@ -1517,8 +1517,8 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
     ],
     coreLogic: [
       'V-辞書形 + ことはない sering dipakai untuk menenangkan atau memberi tahu bahwa suatu tindakan berlebihan itu tidak diperlukan (急ぐことはない = tidak perlu buru-buru).',
-      'V-辞書形 + しかない menyiratkan pembicara sudah memeriksa semua opsi dan hanya tersisa 1 jalan keluar — ada nuansa pasrah sekaligus tekad maju.',
-      'Bedakan tajam V-辞書形 + ことはない ("tidak perlu") dengan V-た + ことはない ("belum pernah" — N5)!',
+      'V-辞書形 + しかない menyiratkan pembicara sudah memeriksa semua opsi dan hanya tersisa 1 jalan keluar, ada nuansa pasrah sekaligus tekad maju.',
+      'Bedakan tajam V-辞書形 + ことはない ("tidak perlu") dengan V-た + ことはない ("belum pernah", N5)!',
     ],
     illegalTraps: [
       {
@@ -1610,7 +1610,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       { type: '〜ずにはいられない', rule: '笑[わら]わずにはいられない (tak tahan ingin tertawa)' },
     ],
     coreLogic: [
-      '〜てたまらない dan 〜てしょうがない (atau 〜てしかたがない) menyatakan intensitas emosi/sensasi fisik yang luar biasa kuat — khusus subjek "saya" (orang pertama).',
+      '〜てたまらない dan 〜てしょうがない (atau 〜てしかたがない) menyatakan intensitas emosi/sensasi fisik yang luar biasa kuat, khusus subjek "saya" (orang pertama).',
       '〜ずにはいられない menyatakan dorongan psikologis atau refleks yang tidak bisa ditahan sehingga otomatis terjadi (泣かずにはいられない = tak kuasa menahan tangis).',
       'Perhatikan: untuk verba する, bentuknya せずにはいられない (bukan *しずにはいられない).',
     ],
@@ -1785,7 +1785,7 @@ export const GRAMMAR_V4_FINAL_ENTRIES: GrammarEntry[] = [
       },
       {
         promptJp: '「『ありがとう』—『いいえ、（　）ありがとうございます。』」',
-        promptId: '"Terima kasih" — "Tidak, justru sayalah yang berterima kasih."',
+        promptId: '"Terima kasih", "Tidak, justru sayalah yang berterima kasih."',
         options: ['こちらこそ', 'こちらなんて', 'こちらかけ', 'こちらふり'],
         answerIndex: 0,
         why: 'Ungkapan sopan membalas pujian/terima kasih memakai こちらこそ.',

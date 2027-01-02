@@ -409,7 +409,7 @@ export const GRAMMAR_EXTRA_ENTRIES: GrammarEntry[] = [
       '[V-ます stem] + たがる / たがっている (orang ketiga)',
     ],
     coreLogic: [
-      'Objek pada 〜たい boleh memakai を atau が (コーヒーを飲みたい / コーヒーが飲みたい — が sedikit lebih menekankan objeknya).',
+      'Objek pada 〜たい boleh memakai を atau が (コーヒーを飲みたい / コーヒーが飲みたい, が sedikit lebih menekankan objeknya).',
       'Bahasa Jepang membedakan perasaan internal yang hanya diketahui diri sendiri; untuk orang lain, gunakan 〜たがっている atau 〜たいようだ.',
     ],
     nuances: [
@@ -962,7 +962,7 @@ export const GRAMMAR_EXTRA_ENTRIES: GrammarEntry[] = [
       '[V/A plain / N・na-Adj (tanpa だ)] + だろう / でしょう',
     ],
     coreLogic: [
-      'Keduanya tidak memakai だ setelah Noun atau na-Adj (雨かもしれない, 静かでしょう — bukan *雨だかもしれない).',
+      'Keduanya tidak memakai だ setelah Noun atau na-Adj (雨かもしれない, 静かでしょう, bukan *雨だかもしれない).',
       'Saat diucapkan dengan intonasi naik, でしょう？ berfungsi meminta persetujuan ("kan?").',
     ],
     nuances: [],
@@ -992,7 +992,7 @@ export const GRAMMAR_EXTRA_ENTRIES: GrammarEntry[] = [
     level: 'N3',
     pareto: 'core',
     category: 'epistemic-quote',
-    summary: 'Empat pola dugaan paling sering tertukar di N4–N3 — dibedakan dari sumber informasi (mata langsung, inferensi, atau dengar dari orang lain).',
+    summary: 'Empat pola dugaan paling sering tertukar di N4–N3, dibedakan dari sumber informasi (mata langsung, inferensi, atau dengar dari orang lain).',
     signature: [
       '[V-ます stem / A-stem] + そうだ ("kelihatannya akan/seperti...")',
       '[S plain] + そうだ ("katanya / menurut berita...")',

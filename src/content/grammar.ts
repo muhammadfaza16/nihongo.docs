@@ -253,7 +253,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     summary: 'Menghubungkan dua noun (modifikasi/kepemilikan) sekaligus mengubah kata kerja/sifat menjadi noun.',
     signature: ['[Noun A] + の + [Noun B]', '[Verb/Adj plain] + の (= kata benda / "hal")'],
     coreLogic: [
-      'Di `[A] の [B]`, B adalah inti dan A adalah label/atribut B (bukan selalu kepemilikan — bisa asal, jenis, topik, atau waktu).',
+      'Di `[A] の [B]`, B adalah inti dan A adalah label/atribut B (bukan selalu kepemilikan, bisa asal, jenis, topik, atau waktu).',
       'Saat mengikuti predikat (`読むのが好きだ`), の berfungsi seperti nominalizer ("membaca" sebagai objek).',
     ],
     nuances: [
@@ -489,7 +489,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     nuances: [
       {
         title: 'Grammar trap: Noun + な + ので',
-        body: 'Jangan menulis *雨ので — yang benar adalah 雨なので atau 雨ですので.',
+        body: 'Jangan menulis *雨ので, yang benar adalah 雨なので atau 雨ですので.',
       },
     ],
     examples: [
@@ -764,7 +764,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     level: 'N4',
     pareto: 'high-yield',
     category: 'logic-clauses',
-    summary: 'Menyatakan akibat yang pasti mengikuti pemicu — hukum alam, sistem mekanis, arah jalan, atau kebiasaan konsisten.',
+    summary: 'Menyatakan akibat yang pasti mengikuti pemicu, hukum alam, sistem mekanis, arah jalan, atau kebiasaan konsisten.',
     signature: ['[V-辞書形 / V-ない] + と'],
     coreLogic: [
       'Tidak bisa diikuti kalimat kemauan/perintah/ajakan di sisi kanan.',
@@ -909,7 +909,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     nuances: [
       {
         title: 'Tidak tepat untuk menebak tindakan sendiri di masa depan',
-        body: 'Aneh mengatakan *明日行くはずだ untuk niat pribadi — cukup pakai つもりだ / 予定だ.',
+        body: 'Aneh mengatakan *明日行くはずだ untuk niat pribadi, cukup pakai つもりだ / 予定だ.',
       },
     ],
     compareWith: [{ targetId: 'epistemic-n3', kind: 'pitfall', reason: 'Diff わけだ vs はずだ vs べきだ' }],
@@ -1104,7 +1104,7 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     level: 'N4',
     pareto: 'core',
     category: 'voice-keigo',
-    summary: 'Menggeser fokus kalimat ke pihak yang menerima dampak aksi — termasuk aksi yang merugikan secara tidak langsung.',
+    summary: 'Menggeser fokus kalimat ke pihak yang menerima dampak aksi, termasuk aksi yang merugikan secara tidak langsung.',
     signature: [
       'Ichidan: buang る + られる (食べる → 食べられる)',
       'Godan: geser -u ke -a + れる (書く → 書かれる)',
@@ -1145,14 +1145,14 @@ const CORE_GRAMMAR_BASE: GrammarEntry[] = [
     level: 'N4',
     pareto: 'high-yield',
     category: 'voice-keigo',
-    summary: 'Membuat atau membiarkan seseorang melakukan aksi — termasuk ekspresi izin super sopan 〜させてください.',
+    summary: 'Membuat atau membiarkan seseorang melakukan aksi, termasuk ekspresi izin super sopan 〜させてください.',
     signature: [
       'Ichidan: buang る + させる (食べる → 食べさせる)',
       'Godan: geser -u ke -a + せる (書く → 書かせる)',
       'Irregular: する → させる · 来る → 来[こ|N4]させる',
     ],
     coreLogic: [
-      'Maknanya ganda: "memaksa/menyuruh" atau "mengizinkan/membiarkan" — konteks menentukan.',
+      'Maknanya ganda: "memaksa/menyuruh" atau "mengizinkan/membiarkan", konteks menentukan.',
       'Untuk izin sopan: V-causative て + ください (確認させてください = izinkan saya mengecek).',
     ],
     nuances: [

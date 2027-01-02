@@ -16,7 +16,7 @@ export const GRAMMAR_V3_ENTRIES: GrammarEntry[] = [
     pareto: 'core',
     category: 'voice-keigo',
     registerScope: 'neutral',
-    summary: 'Menyatakan keinginan agar ORANG LAIN melakukan (atau tidak melakukan) suatu tindakan untuk kita — pasangan dari 〜たい yang hanya untuk aksi diri sendiri.',
+    summary: 'Menyatakan keinginan agar ORANG LAIN melakukan (atau tidak melakukan) suatu tindakan untuk kita, pasangan dari 〜たい yang hanya untuk aksi diri sendiri.',
     signature: [
       '[Pelaku] に + [V-て] + ほしい / もらいたい ("saya ingin dia melakukan...")',
       '[Pelaku] に + [V-ないで] + ほしい ("saya ingin dia TIDAK melakukan...")',
@@ -34,7 +34,7 @@ export const GRAMMAR_V3_ENTRIES: GrammarEntry[] = [
       {
         wrong: '彼[かれ]に明日[あした]来[き]たいです。',
         right: '彼[かれ]に明日[あした]来[き]てほしいです。',
-        why: '〜たい tidak bisa dipakai untuk menginginkan orang lain beraksi — pakai 〜てほしい / 〜てもらいたい.',
+        why: '〜たい tidak bisa dipakai untuk menginginkan orang lain beraksi, pakai 〜てほしい / 〜てもらいたい.',
       },
       {
         wrong: '社長[しゃちょう]にこの資料[しりょう]を読[よ]んでほしいです。',
@@ -184,7 +184,7 @@ export const GRAMMAR_V3_ENTRIES: GrammarEntry[] = [
       {
         wrong: '部長[ぶちょう]、少[すこ]し休[やす]んだらどうですか。',
         right: '部長[ぶちょう]、少[すこ]しお休[やす]みになってはいかがでしょうか。',
-        why: '〜たらどうですか ke atasan terdengar menggurui — ganti dengan 〜てはいかがでしょうか.',
+        why: '〜たらどうですか ke atasan terdengar menggurui, ganti dengan 〜てはいかがでしょうか.',
       },
     ],
     miniDiff: [
@@ -238,7 +238,7 @@ export const GRAMMAR_V3_ENTRIES: GrammarEntry[] = [
     registerScope: 'neutral',
     summary: 'Perluasan fungsi partikel dasar N5 yang sering mengecoh di soal & bacaan N3 (SKM N3 整理 A): も untuk jumlah besar, ぐらい untuk hal sepele, dan まで untuk kasus ekstrem ("bahkan sampai...").',
     signature: [
-      '[Jumlah] + も ("sebanyak / sampai..." — terasa besar/banyak)',
+      '[Jumlah] + も ("sebanyak / sampai...", terasa besar/banyak)',
       '[N / V-dict] + ぐらい / くらい ("hal sekecil... saja / setidaknya...")',
       '[N / N + partikel] + まで ("bahkan sampai... pun ikut...")',
     ],
@@ -330,7 +330,7 @@ export const GRAMMAR_V3_ENTRIES: GrammarEntry[] = [
       {
         wrong: 'この街[まち]は美[うつく]しい花[はな]だらけです。',
         right: 'この街[まち]は美[うつく]しい花[はな]でいっぱいです。 / このレポートはミスだらけだ。',
-        why: '〜だらけ bernuansa negatif/mengganggu (kotoran, salah ketik, luka) — untuk hal positif pakai 〜でいっぱい.',
+        why: '〜だらけ bernuansa negatif/mengganggu (kotoran, salah ketik, luka), untuk hal positif pakai 〜でいっぱい.',
       },
     ],
     miniDiff: [

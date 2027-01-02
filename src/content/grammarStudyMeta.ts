@@ -280,7 +280,7 @@ export const GRAMMAR_QUICK_CHECKS: Record<string, ContrastCheck[]> = {
     },
     {
       promptJp: '「どうしたんですか。— ちょっと 頭[あたま]が 痛[いた]い（　）。」',
-      promptId: '"Ada apa?" — "Soalnya kepala saya agak sakit."',
+      promptId: '"Ada apa?", "Soalnya kepala saya agak sakit."',
       options: ['んです', 'なのです', 'だんです', 'のですか'],
       answerIndex: 0,
       why: 'い-Adjective (痛い) menempel langsung ke んです tanpa な atau だ.',
@@ -309,7 +309,7 @@ export const GRAMMAR_QUICK_CHECKS: Record<string, ContrastCheck[]> = {
       promptId: 'Dengarkan audio: Senior berbaik hati mengajari SAYA (subjek = Senior が).',
       options: ['くれました', 'あげました', 'もらいました', 'やりました'],
       answerIndex: 0,
-      why: 'Saat orang lain memberi kebaikan ke arah SAYA, dilarang memakai あげる — wajib くれる!',
+      why: 'Saat orang lain memberi kebaikan ke arah SAYA, dilarang memakai あげる, wajib くれる!',
     },
     {
       promptJp: '「私[わたし]は 先輩[せんぱい]に 履歴書[りれきしょ]を チェックして（　）。」',

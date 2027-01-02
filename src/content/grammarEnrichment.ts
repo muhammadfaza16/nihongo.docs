@@ -26,7 +26,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Anak kalimat', rule: '[N + が + V] + Noun (klausa relatif)' },
     ],
     illegalTraps: [
-      { wrong: '誰[だれ]は来[き]ましたか。', right: '誰[だれ]が来[き]ましたか。', why: 'Kata tanya subjek (誰, 何, どれ) tidak bisa memakai は — wajib pakai が.' },
+      { wrong: '誰[だれ]は来[き]ましたか。', right: '誰[だれ]が来[き]ましたか。', why: 'Kata tanya subjek (誰, 何, どれ) tidak bisa memakai は, wajib pakai が.' },
       { wrong: '私[わたし]は日本語[にほんご]を分[わ]かります。', right: '私[わたし]は日本語[にほんご]が分[わ]かります。', why: '分かる, できる, 好き, 欲しい menandai objeknya dengan が, bukan を.' },
     ],
     miniDiff: [
@@ -91,7 +91,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
     ],
     illegalTraps: [
       { wrong: '私[わたし]のの傘[かさ]です。', right: '私[わたし]の傘[かさ]です / 私[わたし]のです。', why: 'Jangan pernah menggandakan の menjadi *のの.' },
-      { wrong: '日本語[にほんご]を話[はな]すことは難[むずか]しい vs 彼[かれ]が来[く]るのを待[ま]っている', right: 'Aksi konkret/indra (見[み]る, 聞[き]く, 待[ま]つ, 手伝[てつだ]う) pakai の; definisi/aturan (ことだ, ことができる) pakai こと.', why: 'の dan こと tidak selalu bisa saling ganti — ingat pasangan verba indra (の) vs definisi (こと).' },
+      { wrong: '日本語[にほんご]を話[はな]すことは難[むずか]しい vs 彼[かれ]が来[く]るのを待[ま]っている', right: 'Aksi konkret/indra (見[み]る, 聞[き]く, 待[ま]つ, 手伝[てつだ]う) pakai の; definisi/aturan (ことだ, ことができる) pakai こと.', why: 'の dan こと tidak selalu bisa saling ganti, ingat pasangan verba indra (の) vs definisi (こと).' },
     ],
     miniDiff: [
       { pattern: 'V + の (nominalisasi)', diff: 'Aksi konkret yang langsung dirasakan (見る, 聞く, 待つ, 忘れる)' },
@@ -433,7 +433,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
   'request-invite': {
     formationTable: [
       { type: 'Permintaan sopan', rule: 'V-て + ください (halus lagi: ていただけますか)' },
-      { type: 'Ajakan sopan', rule: 'V-ませんか ("maukah kita...?" — memberi ruang menolak)' },
+      { type: 'Ajakan sopan', rule: 'V-ませんか ("maukah kita...?", memberi ruang menolak)' },
       { type: 'Ayo / Mari', rule: 'V-ましょう ("ayo!" / menawarkan: 持ちましょうか)' },
     ],
   },
@@ -472,7 +472,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Jadwal resmi', rule: 'V-辞書形 / N の + 予定[よてい]だ' },
     ],
     illegalTraps: [
-      { wrong: '明日[あした]の会議[かいぎ]は3時[じ]に始[はじ]まるつもりです。', right: '明日[あした]の会議[かいぎ]は3時[じ]に始[はじ]まる予定[よてい]です。', why: 'つもりだ hanya untuk niat/rencana subjek manusia — jadwal acara/mesin/rapat wajib memakai 予定だ.' },
+      { wrong: '明日[あした]の会議[かいぎ]は3時[じ]に始[はじ]まるつもりです。', right: '明日[あした]の会議[かいぎ]は3時[じ]に始[はじ]まる予定[よてい]です。', why: 'つもりだ hanya untuk niat/rencana subjek manusia, jadwal acara/mesin/rapat wajib memakai 予定だ.' },
     ],
   },
   'advice-imperative': {
@@ -526,8 +526,8 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
   },
   'kara-vs-node': {
     miniDiff: [
-      { pattern: '〜から', diff: 'Alasan subjektif pembicara — cocok dengan ajakan, perintah, opini' },
-      { pattern: '〜ので', diff: 'Alasan objektif & sopan — standar untuk izin/permintaan maaf' },
+      { pattern: '〜から', diff: 'Alasan subjektif pembicara, cocok dengan ajakan, perintah, opini' },
+      { pattern: '〜ので', diff: 'Alasan objektif & sopan, standar untuk izin/permintaan maaf' },
       { pattern: '〜のだから', targetId: 'nodakara', targetKind: 'grammar', diff: 'Alasan yang sudah jelas bagi kedua pihak ("kan sudah...")' },
       { pattern: '〜おかげで / せいで', targetId: 'okage-sei', targetKind: 'grammar', diff: 'Menekankan rasa syukur ("berkat") atau menyalahkan ("gara-gara")' },
     ],
@@ -561,7 +561,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
     formationTable: [
       { type: '〜ために (tujuan)', rule: 'V-辞書形 (kontrol penuh) / N の + ために' },
       { type: '〜ように (tujuan)', rule: 'V-potensial / V-ない / V-non-volitional + ように' },
-      { type: '〜ために (sebab)', rule: 'V-た / N の + ため(に) ("karena..." — formal)' },
+      { type: '〜ために (sebab)', rule: 'V-た / N の + ため(に) ("karena...", formal)' },
     ],
     illegalTraps: [
       { wrong: '日本語[にほんご]が話[はな]せるために毎日[まいにち]練習[れんしゅう]している。', right: '日本語[にほんご]が話[はな]せるように毎日[まいにち]練習[れんしゅう]している。', why: 'Kata kerja potensial (話せる), negatif (忘れない), atau di luar kendali langsung WAJIB pakai ように, bukan ために.' },
@@ -592,7 +592,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'な-Adj / Noun', rule: 'な-Adj / N + だったら' },
     ],
     illegalTraps: [
-      { wrong: '春[はる]になったら、いつも暖[あたた]かくなります。(hukum alam umum — lebih alami pakai と)', right: '春[はる]になると、暖[あたた]かくなります。 / 駅[えき]に着[つ]いたら電話[でんわ]して。', why: 'たら paling kuat untuk kasus spesifik satu kali, permintaan, dan "setelah X terjadi, ternyata Y".' },
+      { wrong: '春[はる]になったら、いつも暖[あたた]かくなります。(hukum alam umum, lebih alami pakai と)', right: '春[はる]になると、暖[あたた]かくなります。 / 駅[えき]に着[つ]いたら電話[でんわ]して。', why: 'たら paling kuat untuk kasus spesifik satu kali, permintaan, dan "setelah X terjadi, ternyata Y".' },
     ],
     miniDiff: [
       { pattern: '〜たら', diff: 'Paling serbaguna: spesifik 1 kali, permintaan, "setelah X selesai"' },
@@ -607,7 +607,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'な-Adj / Noun', rule: 'なら(ば) / であれば' },
     ],
     illegalTraps: [
-      { wrong: '時間[じかん]があれば、映画[えいが]を見[み]ましょう。(jika V1 adalah aksi dinamis volitional + ajakan: *日本[にほん]へ行[い]けばお土産[みやげ]を買[か]って)', right: '日本[にほん]へ行[い]ったら、お土産[みやげ]を買[か]ってね。', why: 'Jika klausa depan adalah verba aksi (bukan keadaan seperti ある/いる/安い) dan subjek sama, jangan ikuti dengan perintah/ajakan — pakai 〜たら.' },
+      { wrong: '時間[じかん]があれば、映画[えいが]を見[み]ましょう。(jika V1 adalah aksi dinamis volitional + ajakan: *日本[にほん]へ行[い]けばお土産[みやげ]を買[か]って)', right: '日本[にほん]へ行[い]ったら、お土産[みやげ]を買[か]ってね。', why: 'Jika klausa depan adalah verba aksi (bukan keadaan seperti ある/いる/安い) dan subjek sama, jangan ikuti dengan perintah/ajakan, pakai 〜たら.' },
     ],
     miniDiff: [
       { pattern: '〜ば', diff: 'Syarat logis/hipotetis umum, peribahasa, dan saran (〜ばいい)' },
@@ -621,7 +621,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Konteks topik', rule: 'V-る のなら (menanggapi rencana/ucapan lawan bicara)' },
     ],
     illegalTraps: [
-      { wrong: '東京[とうきょう]へ行[い]ったなら、新幹線[しんかんせん]が便利[べんり]ですよ。(jika belum berangkat)', right: '東京[とうきょう]へ行[い]くなら、新幹線[しんかんせん]が便利[べんり]ですよ。', why: 'なら menanggapi RENCANA yang belum dilakukan (V-る なら) — urutan eksekusi di klausa belakang sering terjadi SEBELUM klausa depan!' },
+      { wrong: '東京[とうきょう]へ行[い]ったなら、新幹線[しんかんせん]が便利[べんり]ですよ。(jika belum berangkat)', right: '東京[とうきょう]へ行[い]くなら、新幹線[しんかんせん]が便利[べんり]ですよ。', why: 'なら menanggapi RENCANA yang belum dilakukan (V-る なら), urutan eksekusi di klausa belakang sering terjadi SEBELUM klausa depan!' },
     ],
     miniDiff: [
       { pattern: '〜なら', diff: '"Kalau bicara soal X / kalau memang mau X..." (kontekstual)' },
@@ -782,7 +782,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'Rumor santai', rule: '[Kalimat plain] + とか ("dengar-dengar sih...")' },
     ],
     illegalTraps: [
-      { wrong: '天気予報[てんきよほう]によると、明日[あした]は晴[は]れるとか。(di laporan berita/email formal)', right: '天気予報[てんきよほう]によると、明日[あした]は晴[は]れるとのことです。', why: '〜とか bernuansa rumor/tidak yakin — untuk laporan atau email formal, gunakan 〜とのことです atau 〜ということです.' },
+      { wrong: '天気予報[てんきよほう]によると、明日[あした]は晴[は]れるとか。(di laporan berita/email formal)', right: '天気予報[てんきよほう]によると、明日[あした]は晴[は]れるとのことです。', why: '〜とか bernuansa rumor/tidak yakin, untuk laporan atau email formal, gunakan 〜とのことです atau 〜ということです.' },
     ],
     miniDiff: [
       { pattern: '〜ということだ / とのことだ', diff: 'Menyampaikan kabar formal atau merangkum makna ("artinya...")' },
@@ -792,7 +792,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
   },
   'wake-da': {
     illegalTraps: [
-      { wrong: '昨日[きのう]寝[ね]なかったから、眠[ねむ]いはずだ vs 眠[ねむ]いわけだ', right: '眠[ねむ]いわけだ ("pantas saja ngantuk!" — hasil sudah terlihat di depan mata).', why: '〜わけだ menjelaskan sebab dari FAKTA YANG SUDAH TERJADI; kalau belum dilihat/baru memprediksi, pakai 〜はずだ.' },
+      { wrong: '昨日[きのう]寝[ね]なかったから、眠[ねむ]いはずだ vs 眠[ねむ]いわけだ', right: '眠[ねむ]いわけだ ("pantas saja ngantuk!", hasil sudah terlihat di depan mata).', why: '〜わけだ menjelaskan sebab dari FAKTA YANG SUDAH TERJADI; kalau belum dilihat/baru memprediksi, pakai 〜はずだ.' },
     ],
   },
   'wake-ga-nai': {
@@ -806,7 +806,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
     miniDiff: [
       { pattern: '〜わけがない', diff: 'Penyangkalan sangat tegas & emosional ("mana mungkin!")' },
       { pattern: '〜はずがない', targetId: 'hazu-da', targetKind: 'grammar', diff: 'Penyangkalan logis objektif berdasarkan data/jadwal' },
-      { pattern: '〜わけではない', targetId: 'wake-da', targetKind: 'grammar', diff: 'Negasi parsial ("bukan berarti...") — sering tertukar di ujian!' },
+      { pattern: '〜わけではない', targetId: 'wake-da', targetKind: 'grammar', diff: 'Negasi parsial ("bukan berarti..."), sering tertukar di ujian!' },
     ],
   },
   'hazu-da': {
@@ -844,8 +844,8 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
       { type: 'もらう (menerima)', rule: 'Saya は + Pemberi に/から + N を もらう / V-てもらう' },
     ],
     illegalTraps: [
-      { wrong: '友達[ともだち]は私[わたし]に本[ほん]をあげました。', right: '友達[ともだち]は私[わたし]に本[ほん]をくれました。', why: 'Jika PENERIMA adalah saya/keluarga saya, DILARANG pakai あげる — wajib pakai くれる!' },
-      { wrong: '部長[ぶちょう]に手伝[てつだ]ってあげましょうか。(sangat tidak sopan ke atasan)', right: '部長[ぶちょう]、お手伝[てつだ]いしましょうか。', why: '〜てあげる ke atasan/orang lebih tua terkesan merendahkan ("saya berbaik hati bantu kamu") — pakai お〜しましょうか.' },
+      { wrong: '友達[ともだち]は私[わたし]に本[ほん]をあげました。', right: '友達[ともだち]は私[わたし]に本[ほん]をくれました。', why: 'Jika PENERIMA adalah saya/keluarga saya, DILARANG pakai あげる, wajib pakai くれる!' },
+      { wrong: '部長[ぶちょう]に手伝[てつだ]ってあげましょうか。(sangat tidak sopan ke atasan)', right: '部長[ぶちょう]、お手伝[てつだ]いしましょうか。', why: '〜てあげる ke atasan/orang lebih tua terkesan merendahkan ("saya berbaik hati bantu kamu"), pakai お〜しましょうか.' },
     ],
     miniDiff: [
       { pattern: '〜てあげる', diff: 'Saya/pihak luar melakukan kebaikan ke pihak lain' },
@@ -892,7 +892,7 @@ export const GRAMMAR_ENRICHMENT: Record<string, GrammarEnrichmentFields> = {
     ],
     illegalTraps: [
       { wrong: '部長[ぶちょう]は 田中[たなか]さんを 報告書[ほうこくしょ]を 書[か]かせた。', right: '部長[ぶちょう]は 田中[たなか]さんに 報告書[ほうこくしょ]を 書[か]かせた。', why: 'Dalam 1 klausa tidak boleh ada dua を ganda! Jika kata kerjanya transitif (membawa N を), pelaku yang disuruh WAJIB ditandai に.' },
-      { wrong: '部長[ぶちょう]を休[やす]ませてください。(terbalik!)', right: '部長[ぶちょう]、今日[きょう]は早退[そうたい]させていただけますか。', why: '〜させてください / 〜させていただけますか berarti "izinkan SAYA melakukan V" — pelaku V adalah pembicara sendiri.' },
+      { wrong: '部長[ぶちょう]を休[やす]ませてください。(terbalik!)', right: '部長[ぶちょう]、今日[きょう]は早退[そうたい]させていただけますか。', why: '〜させてください / 〜させていただけますか berarti "izinkan SAYA melakukan V", pelaku V adalah pembicara sendiri.' },
     ],
     miniDiff: [
       { pattern: '〜させる (paksa / izin)', diff: 'Menyuruh bawahan/anak, atau membiarkan/mengizinkan' },

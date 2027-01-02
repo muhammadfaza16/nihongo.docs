@@ -1,6 +1,6 @@
 {
   "packId": "dbjg-toc-verified-v2",
-  "name": "DBJG — Full A–Z Page Index & Appendixes",
+  "name": "DBJG, Full A–Z Page Index & Appendixes",
   "slotId": "dbjg",
   "version": "2.0.0",
   "license": "personal-study",
@@ -13,7 +13,7 @@
     { "id": "dbjg-c5", "title": "Passive (p. 33)", "mappedToId": "passive-voice" },
     { "id": "dbjg-c6", "title": "Politeness and Formality (p. 36)", "mappedToId": "keigo-core" },
     { "id": "dbjg-c7", "title": "Sentence-final Particles (p. 45)", "mappedToId": "plain-form-kedo" },
-    { "id": "dbjg-c8", "title": "Sound Symbolisms — giseigo/gitaigo (p. 50)", "mappedToId": "sensory-ga-suru" },
+    { "id": "dbjg-c8", "title": "Sound Symbolisms, giseigo/gitaigo (p. 50)", "mappedToId": "sensory-ga-suru" },
     { "id": "dbjg-c9", "title": "Viewpoint (p. 57)", "mappedToId": "giving-receiving" },
     { "id": "dbjg-a1", "title": "Appendix 1 · Basic Conjugations (p. 576)", "mappedToId": "conjugation-engine" },
     { "id": "dbjg-a2", "title": "Appendix 2 · Semantic Classification of Verbs & Adjectives (p. 582)", "mappedToId": "te-iru" },

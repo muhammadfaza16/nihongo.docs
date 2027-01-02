@@ -263,7 +263,7 @@ const CORE_GUIDES: GuideEntry[] = [
             rows: [
               ['100 / 300 / 600 / 800', '百[ひゃく|N5] · 三百[さんびゃく|N5] · 六百[ろっぴゃく|N5] · 八百[はっぴゃく|N5]', 'Perubahan bunyi wajib di 300, 600, 800'],
               ['1.000 / 3.000 / 8.000', '千[せん|N5] · 三千[さんぜん|N5] · 八千[はっせん|N5]', 'Perubahan bunyi wajib di 3.000 & 8.000'],
-              ['10.000', '一万[いちまん|N5]', 'BUKAN *十千 — selalu 1 + 万'],
+              ['10.000', '一万[いちまん|N5]', 'BUKAN *十千, selalu 1 + 万'],
               ['100.000', '十万[じゅうまん|N5]', '10 × 10.000 (sering ketukar dengan sejuta)'],
               ['1.000.000', '百万[ひゃくまん|N5]', '100 × 10.000 (1 juta = ひゃくまん)'],
             ],
@@ -451,7 +451,7 @@ const CORE_GUIDES: GuideEntry[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'Dalam bacaan dan soal rumpang N3, satu teks menjaga konsistensi gaya akhir kalimat — jangan mencampur gaya esai/artikel (だ・である) dengan gaya sopan (です・ます) di paragraf yang sama kecuali di dalam kutipan langsung.',
+            text: 'Dalam bacaan dan soal rumpang N3, satu teks menjaga konsistensi gaya akhir kalimat, jangan mencampur gaya esai/artikel (だ・である) dengan gaya sopan (です・ます) di paragraf yang sama kecuali di dalam kutipan langsung.',
           },
           {
             type: 'table',

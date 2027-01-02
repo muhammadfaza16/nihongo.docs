@@ -1,5 +1,5 @@
 /* ==========================================================================
-   nihongo.docs — Duolingo Tactile 3D Visual System (Light & Dark)
+   nihongo.docs, Duolingo Tactile 3D Visual System (Light & Dark)
    Preserves the 3-column docs/workbench IA with chunky 3D tactile craft,
    rounded geometry, friendly typography, and vibrant accessible accents.
    ========================================================================== */
@@ -755,7 +755,7 @@ ruby.docs-ruby rt {
   color: var(--duo-blue-text);
 }
 
-/* Example Cards — Tactile Rounded Blocks */
+/* Example Cards, Tactile Rounded Blocks */
 .example-block {
   border: 2px solid var(--border);
   border-bottom-width: 4px;
@@ -992,7 +992,7 @@ ruby.docs-ruby rt {
   background: var(--bg-subtle);
 }
 
-/* Cek Insting Cepat — Signature Duolingo Choice Tiles */
+/* Cek Insting Cepat, Signature Duolingo Choice Tiles */
 .check-list {
   border: 0;
   display: flex;
@@ -1109,7 +1109,7 @@ ruby.docs-ruby rt {
   padding: 12px 15px;
 }
 
-/* Kana & Kanji Tiles — Tactile 3D Blocks with Balanced Breathing Room */
+/* Kana & Kanji Tiles, Tactile 3D Blocks with Balanced Breathing Room */
 .kana-table {
   border: 0;
   border-radius: 0;
@@ -1317,7 +1317,7 @@ ruby.docs-ruby rt {
   font-weight: 800;
 }
 
-/* Bottom Doc Pager — Chunky 3D Prev & Bright Green Next! */
+/* Bottom Doc Pager, Chunky 3D Prev & Bright Green Next! */
 .doc-pager {
   border-top: 2px solid var(--border);
   padding-top: 22px;
@@ -2775,4 +2775,13 @@ ruby.docs-ruby rt {
   background: var(--duo-purple-soft);
   color: var(--duo-purple-text);
   border: 1.5px solid var(--duo-purple-border);
+}
+
+/* Native layout and paint virtualization for long lists */
+.kanji-tile,
+.docs-table-stack tbody tr,
+.example-block,
+.reading-sentence {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
 }

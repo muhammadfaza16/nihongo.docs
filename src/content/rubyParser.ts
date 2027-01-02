@@ -17,7 +17,14 @@ const CJK_INNER_SPACE_RE = /([\u3040-\u30ff\u4e00-\u9faf\u3400-\u4dbf々〆〇�
  * Strips artificial ASCII spaces between adjacent Japanese characters so text
  * flows naturally without awkward mid-clause line breaks (except explicit chunked examples containing `／`).
  */
+const parseCache = new Map<string, RubySegment[]>();
+const stripCache = new Map<string, string>();
+const MAX_CACHE = 4000;
+
 export function parseRuby(input: string): RubySegment[] {
+  const cached = parseCache.get(input);
+  if (cached) return cached;
+
   const normalized = input.includes('／') ? input : input.replace(CJK_INNER_SPACE_RE, '$1');
   const segments: RubySegment[] = [];
   let lastIndex = 0;
@@ -39,13 +46,20 @@ export function parseRuby(input: string): RubySegment[] {
     segments.push({ text: normalized.slice(lastIndex) });
   }
 
+  if (parseCache.size >= MAX_CACHE) parseCache.clear();
+  parseCache.set(input, segments);
   return segments;
 }
 
 /** Strips ruby annotations so plain text can be indexed, copied, or searched cleanly. */
 export function stripRuby(input: string): string {
+  const cached = stripCache.get(input);
+  if (cached !== undefined) return cached;
   const normalized = input.includes('／') ? input : input.replace(CJK_INNER_SPACE_RE, '$1');
-  return normalized.replace(RUBY_TOKEN_RE, '$1');
+  const res = normalized.replace(RUBY_TOKEN_RE, '$1');
+  if (stripCache.size >= MAX_CACHE) stripCache.clear();
+  stripCache.set(input, res);
+  return res;
 }
 
 /** Returns kana-only reading text by replacing annotated segments with their reading. */

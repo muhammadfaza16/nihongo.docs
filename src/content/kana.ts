@@ -390,7 +390,7 @@ export const PITCH_MORA_EXAMPLES = [
     beats: 'びょ・う・い・ん  vs  び・よ・う・い・ん',
     sayA: 'びょういん',
     sayB: 'びよういん',
-    meaning: 'Rumah sakit (病院) vs Salon kecantikan (美容院) — huruf ょ kecil menyatu jadi 1 ketukan!',
+    meaning: 'Rumah sakit (病院) vs Salon kecantikan (美容院), huruf ょ kecil menyatu jadi 1 ketukan!',
   },
   {
     pair: 'はし (H-L) vs はし (L-H)',
@@ -411,34 +411,34 @@ export const PITCH_MORA_EXAMPLES = [
     beats: 'き・っ・て  vs  き・て',
     sayA: 'きって',
     sayB: 'きて',
-    meaning: 'Prangko (切手) vs Datanglah (来て) — っ kecil tetap dihitung 1 ketukan diam penuh.',
+    meaning: 'Prangko (切手) vs Datanglah (来て), っ kecil tetap dihitung 1 ketukan diam penuh.',
   },
 ];
 
 export const KANA_CONFUSABLE_CHECKS = [
   {
-    promptJp: '「（　）フト」— Bacaan yang benar untuk "shift kerja" (shifuto) adalah...',
+    promptJp: '「（　）フト」: Bacaan yang benar untuk "shift kerja" (shifuto) adalah...',
     promptId: 'Bedakan シ (shi) vs ツ (tsu) vs ソ (so) vs ン (n).',
     options: ['シ (シフト)', 'ツ (ツフト)', 'ソ (ソフト)', 'ン (ンフト)'],
     answerIndex: 0,
     why: 'シ (shi) punya 2 titik bertumpuk vertikal dan garis menyapu ke atas → シフト (shifuto).',
   },
   {
-    promptJp: '「パソコ（　）」— Huruf penutup yang benar untuk "pasokon" (PC) adalah...',
+    promptJp: '「パソコ（　）」: Huruf penutup yang benar untuk "pasokon" (PC) adalah...',
     promptId: 'Bedakan ン (n) vs ソ (so) di akhir kata.',
     options: ['ン (パソコン)', 'ソ (パソコソ)', 'シ (パソコシ)', 'ツ (パソコツ)'],
     answerIndex: 0,
     why: 'ン (n) titiknya lebih mendatar dan garis panjangnya menyapu dari kiri bawah ke kanan atas.',
   },
   {
-    promptJp: '「チェ（　）ク」— Cara menuliskan bunyi jeda konsonan pada "chekku" (cek) adalah...',
+    promptJp: '「チェ（　）ク」: Cara menuliskan bunyi jeda konsonan pada "chekku" (cek) adalah...',
     promptId: 'Pilih sokuon Katakana yang tepat (ツ kecil vs besar).',
     options: ['ッ (チェック)', 'ツ (チェツク)', 'シ (チェシク)', 'ー (チェーク)'],
     answerIndex: 0,
     why: 'Jeda konsonan ganda (kk) di Katakana ditulis dengan ッ berukuran kecil: チェック.',
   },
   {
-    promptJp: '「わ・れ・ね」— Huruf Hiragana yang dibaca "ne" (memiliki simpul bulat di kanan bawah) adalah...',
+    promptJp: '「わ・れ・ね」: Huruf Hiragana yang dibaca "ne" (memiliki simpul bulat di kanan bawah) adalah...',
     promptId: 'Fokus pada ujung kanan bawah huruf.',
     options: ['ね', 'れ', 'わ', 'ぬ'],
     answerIndex: 0,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { parseRuby, shouldShowFurigana } from '../content/rubyParser';
 import type { FuriganaMode } from '../content/schema';
 
@@ -8,7 +8,7 @@ interface RubyTextProps {
   className?: string;
 }
 
-export function RubyText({ text, mode, className }: RubyTextProps) {
+export const RubyText = memo(function RubyText({ text, mode, className }: RubyTextProps) {
   const segments = parseRuby(text);
   const [revealedIdx, setRevealedIdx] = useState<number | null>(null);
 
@@ -45,4 +45,4 @@ export function RubyText({ text, mode, className }: RubyTextProps) {
       })}
     </span>
   );
-}
+});

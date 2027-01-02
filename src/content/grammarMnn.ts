@@ -205,7 +205,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
     level: 'N5',
     pareto: 'core',
     category: 'aspect-time',
-    summary: 'Menyatakan titik waktu terjadinya aksi — dengan perbedaan penting antara bentuk kamus (sebelum/saat akan) dan bentuk た (sesudah selesai) di depan とき.',
+    summary: 'Menyatakan titik waktu terjadinya aksi, dengan perbedaan penting antara bentuk kamus (sebelum/saat akan) dan bentuk た (sesudah selesai) di depan とき.',
     signature: [
       '[V-辞書形 / V-ない] + とき (sebelum aksi di anak kalimat selesai)',
       '[V-た] + とき (setelah aksi di anak kalimat selesai)',
@@ -420,7 +420,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
     ],
     coreLogic: [
       'Di depan ほうがいい, pakai bentuk lampau た untuk saran positif (早く寝たほうがいい), bukan bentuk kamus.',
-      '命令形 dan 禁止形 terdengar sangat kasar dalam percakapan biasa — paling sering dijumpai di rambu lalu lintas (止まれ, 入るな), olahraga, dan fiksi.',
+      '命令形 dan 禁止形 terdengar sangat kasar dalam percakapan biasa, paling sering dijumpai di rambu lalu lintas (止まれ, 入るな), olahraga, dan fiksi.',
     ],
     miniDiff: [
       { pattern: '〜たほうがいい', diff: 'Saran praktis ("sebaiknya...")' },
@@ -458,7 +458,7 @@ export const GRAMMAR_MNN_ENTRIES: GrammarEntry[] = [
     summary: 'Kondisional formal/tertulis ("apabila terjadi kasus X...") yang mendominasi manual kerja, formulir, pengumuman, dan aturan kantor.',
     signature: ['[V-辞書形 / V-た / V-ない / い-Adj / な-Adj な / N の] + 場合(は)'],
     coreLogic: [
-      'Lebih formal dan objektif daripada 〜たら — membingkai sebuah skenario pengecualian atau prosedur tetap.',
+      'Lebih formal dan objektif daripada 〜たら, membingkai sebuah skenario pengecualian atau prosedur tetap.',
       'Sering dijumpai di pengumuman kereta, panduan keselamatan, dan email bisnis.',
     ],
     nuances: [],

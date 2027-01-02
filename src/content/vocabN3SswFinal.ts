@@ -130,7 +130,7 @@ export const VOCAB_N3_SSW_FINAL: VocabCluster[] = [
   {
     id: 'n3-exam-synonyms',
     title: 'Pasangan Sinonim Ujian N3 (言い換え · Moji-Goi)',
-    description: '16 kata formal N3 beserta padanan sederhananya — target langsung soal Seksi 4 (言い換え類義) JLPT N3!',
+    description: '16 kata formal N3 beserta padanan sederhananya, target langsung soal Seksi 4 (言い換え類義) JLPT N3!',
     levelScope: 'N3',
     domain: 'n3-lexicon',
     sourceBindings: [{ slotId: 'jmdict-open', status: 'active' }],
@@ -159,7 +159,7 @@ export const VOCAB_N3_SSW_FINAL: VocabCluster[] = [
   {
     id: 'n3-kanji-affixes',
     title: 'Prefiks & Sufiks Kanji Produktif N3 (無・不・未・再・的・化・性)',
-    description: '16 kata kunci pembentuk kosakata N3 — pahami 7 imbuhan ini untuk menebak ratusan kata baru secara otomatis (DIJG App. 5).',
+    description: '16 kata kunci pembentuk kosakata N3, pahami 7 imbuhan ini untuk menebak ratusan kata baru secara otomatis (DIJG App. 5).',
     levelScope: 'N3',
     domain: 'n3-lexicon',
     sourceBindings: [

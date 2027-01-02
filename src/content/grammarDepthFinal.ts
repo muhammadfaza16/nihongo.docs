@@ -248,7 +248,7 @@ export function ensureGrammarDepth(entry: GrammarEntry): GrammarEntry {
           ? `Pola ${entry.pattern} lazim muncul di memo, pengumuman resmi, atau teks bacaan Dokkai. Hindari pemakaian berlebihan dalam obrolan santai.`
           : entry.registerScope === 'spoken'
             ? `Pola ${entry.pattern} sangat natural di percakapan lisan/Choukai, namun ganti dengan padanan formal saat menulis laporan atau wawancara Mensetsu.`
-            : `Perhatikan posisi ${entry.pattern} terhadap subjek dan kala kalimat di soal pilihan ganda CBT — satu perbedaan bentuk sambungan dapat mengubah makna seluruh kalimat.`,
+            : `Perhatikan posisi ${entry.pattern} terhadap subjek dan kala kalimat di soal pilihan ganda CBT, satu perbedaan bentuk sambungan dapat mengubah makna seluruh kalimat.`,
     });
   }
 

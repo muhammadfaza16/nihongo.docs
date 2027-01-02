@@ -343,7 +343,7 @@ export const GRAMMAR_FOUNDATION_MNN: GrammarEntry[] = [
       {
         wrong: '駅[えき]まで 歩[ある]いて 10分[ぷん]を かかります。',
         right: '駅[えき]まで 歩[ある]いて 10分[ぷん] かかります。',
-        why: 'かかる adalah kata kerja intransitif (自動詞) — waktu/biaya langsung mendahului かかる (atau dengan が), tidak pernah memakai *を.',
+        why: 'かかる adalah kata kerja intransitif (自動詞), waktu/biaya langsung mendahului かかる (atau dengan が), tidak pernah memakai *を.',
       },
     ],
     miniDiff: [
@@ -423,7 +423,7 @@ export const GRAMMAR_FOUNDATION_MNN: GrammarEntry[] = [
       { type: 'Noun-する', rule: '見学[けんがく](する) → 見学[けんがく] に 来[く]る (datang meninjau)' },
     ],
     coreLogic: [
-      'Gunakan batang V-ます (buang ます) tepat sebelum に! Jangan memakai bentuk kamus (*買うに行く salah — kecuali ditambah ために di level N3).',
+      'Gunakan batang V-ます (buang ます) tepat sebelum に! Jangan memakai bentuk kamus (*買うに行く salah, kecuali ditambah ために di level N3).',
       'Keunggulan partikel へ dibanding に adalah へ dapat langsung digabung dengan の untuk memodifikasi kata benda: 日本への飛行機 (pesawat menuju Jepang), 家族への手紙 (surat untuk keluarga).',
     ],
     illegalTraps: [
@@ -495,7 +495,7 @@ export const GRAMMAR_FOUNDATION_MNN: GrammarEntry[] = [
     level: 'N4',
     pareto: 'core',
     category: 'logic-clauses',
-    summary: 'Selain merangkai aksi berurutan, bentuk 〜て / 〜なくて / 〜で dipakai luas untuk menyatakan penyebab munculnya perasaan (lega, kaget, maaf) atau keadaan tidak mampu — dengan aturan batas klausa belakang yang sangat ketat.',
+    summary: 'Selain merangkai aksi berurutan, bentuk 〜て / 〜なくて / 〜で dipakai luas untuk menyatakan penyebab munculnya perasaan (lega, kaget, maaf) atau keadaan tidak mampu, dengan aturan batas klausa belakang yang sangat ketat.',
     signature: [
       'Urutan aksi: [V1-て]、[V2-て]、[V3] (kala seluruh kalimat mengikuti V3 di paling akhir)',
       'Sebab emosi/keadaan: [V-て / V-なくて / い-Adj くて / N・な-Adj で] + [安心[あんしん]した・すみません・困[こま]る・できない]',
@@ -507,13 +507,13 @@ export const GRAMMAR_FOUNDATION_MNN: GrammarEntry[] = [
     ],
     coreLogic: [
       'Klausa belakang pada 〜て (sebab) HANYA boleh berupa reaksi tak terkontrol: emosi (嬉しい, 安心した, びっくりした, 心配だ), permintaan maaf (すみません), atau keadaan/ketidakmampuan (困る, 行けない, 分からない).',
-      'ATURAN EMAS UJIAN: Jika klausa belakang berupa perintah, larangan, ajakan, atau niat sadar (〜てください, 〜ましょう, 〜たい), DILARANG memakai 〜て sebagai sebab — wajib ganti dengan 〜から atau 〜ので!',
+      'ATURAN EMAS UJIAN: Jika klausa belakang berupa perintah, larangan, ajakan, atau niat sadar (〜てください, 〜ましょう, 〜たい), DILARANG memakai 〜て sebagai sebab, wajib ganti dengan 〜から atau 〜ので!',
     ],
     illegalTraps: [
       {
         wrong: 'この機械[きかい]は 危[あぶ]なくて、触[さわ]らないでください。',
         right: 'この機械[きかい]は 危[あぶ]ないから、触[さわ]らないでください。',
-        why: '〜て sebab TIDAK BOLEH diikuti kalimat perintah/permintaan (〜ないでください) — wajib pakai 〜から / 〜ので.',
+        why: '〜て sebab TIDAK BOLEH diikuti kalimat perintah/permintaan (〜ないでください), wajib pakai 〜から / 〜ので.',
       },
       {
         wrong: '説明書[せつめいしょ]を 読[よ]まないで、意味[いみ]が 分[わ]かりませんでした。(jika maksudnya "karena tidak ada/baca")',
@@ -834,7 +834,7 @@ export const GRAMMAR_FOUNDATION_MNN: GrammarEntry[] = [
     level: 'N4',
     pareto: 'high-yield',
     category: 'epistemic-quote',
-    summary: 'Menyatakan kesan panca indra yang tertangkap secara spontan (terdengar suara, tercium bau, terasa rasa) serta gejala tubuh atau firasat — sangat krusial untuk melapor anomali mesin/dapur dan keluhan medis.',
+    summary: 'Menyatakan kesan panca indra yang tertangkap secara spontan (terdengar suara, tercium bau, terasa rasa) serta gejala tubuh atau firasat, sangat krusial untuk melapor anomali mesin/dapur dan keluhan medis.',
     signature: [
       'Pendengaran: [Penjelas] 音[おと]が する (bunyi benda/mesin) · 声[こえ]が する (suara manusia/hewan)',
       'Penciuman & Rasa: [Penjelas] においが する (tercium bau) · 味[あじ]が する (terasa rasa)',

@@ -27,7 +27,7 @@ const CORE_PITFALLS: PitfallEntry[] = [
           'Pernyataan umum atau fakta abadi.',
         ],
         avoidWhen: [
-          'Tepat setelah kata tanya (誰が, 何が — bukan *誰は).',
+          'Tepat setelah kata tanya (誰が, 何が, bukan *誰は).',
           'Di dalam klausa relatif pendek jika bukan kontras.',
         ],
         quickExampleJp: '猫[ねこ|N5]は 静[しず|N4]かだ。',
@@ -266,7 +266,7 @@ const CORE_PITFALLS: PitfallEntry[] = [
         promptId: '"Kalau sudah sampai di stasiun, tolong langsung telepon."',
         options: ['着[つ]くと', '着[つ]いたら', '着[つ]くなら', '着[つ]けば'],
         answerIndex: 1,
-        why: '〜と DILARANG diikuti kalimat perintah (〜てください) atau ajakan — pakai 〜たら.',
+        why: '〜と DILARANG diikuti kalimat perintah (〜てください) atau ajakan, pakai 〜たら.',
       },
       {
         promptJp: '「北海道[ほっかいどう]へ（　）、厚[あつ]いコートを 持[も]っていったほうがいいよ。」',
@@ -493,7 +493,7 @@ const CORE_PITFALLS: PitfallEntry[] = [
     id: 'hearsay-appearance',
     title: '〜そうだ vs 〜ようだ vs 〜みたいだ vs 〜らしい',
     shortTitle: 'そうだ / ようだ / らしい',
-    subtitle: 'Empat pola dugaan & kabar — bedakan dari sumber informasinya (mata, inferensi, atau kata orang).',
+    subtitle: 'Empat pola dugaan & kabar, bedakan dari sumber informasinya (mata, inferensi, atau kata orang).',
     level: 'N3',
     pareto: 'core',
     summary: 'Sumber informasi menentukan pola mana yang tepat.',

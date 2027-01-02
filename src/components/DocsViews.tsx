@@ -12,7 +12,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { KANJI_COMPONENTS, type MergedDocsData } from '../content';
 import { stripRuby, toReadingText } from '../content/rubyParser';
 import type {
@@ -133,7 +133,7 @@ export function OverviewView({
           </div>
           <h1 className="doc-title duo-hero-title">Jalur Mandiri Lulus Tes & Kerja Jepang</h1>
           <p className="duo-hero-desc">
-            Peta belajar terstruktur dari nol sampai <strong>JFT-Basic A2 / JLPT N4–N3</strong> & kesiapan <strong>Mensetsu</strong> tanpa LPK — cukup fokus satu tahap aktif tanpa kewalahan.
+            Peta belajar terstruktur dari nol sampai <strong>JFT-Basic A2 / JLPT N4–N3</strong> & kesiapan <strong>Mensetsu</strong> tanpa LPK, cukup fokus satu tahap aktif tanpa kewalahan.
           </p>
           <div className="duo-hero-actions">
             {latest ? (
@@ -409,7 +409,7 @@ export function GuideView({
         <div className="callout tone-overlay">
           {entry.overlayNotes.map((n, i) => (
             <div key={i} className="callout-body">
-              <strong>{n.ref ? `${n.ref} — ` : ''}{n.packName}:</strong> {n.note}
+              <strong>{n.ref ? `${n.ref}, ` : ''}{n.packName}:</strong> {n.note}
             </div>
           ))}
         </div>
@@ -1136,48 +1136,65 @@ export function KanjiGraphView({
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
   const [comp, setComp] = useState('ALL');
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [visibleLimit, setVisibleLimit] = useState(72);
   const [selectedChar, setSelectedChar] = useState(initialChar ?? data.kanji[0]?.char ?? '日');
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
-  const counts = useMemo(
-    () => ({
-      ALL: data.kanji.length,
-      N5: data.kanji.filter((k) => k.level === 'N5').length,
-      N4: data.kanji.filter((k) => k.level === 'N4').length,
-      N3: data.kanji.filter((k) => k.level === 'N3').length,
-    }),
+  const counts = useMemo(() => {
+    let n5 = 0;
+    let n4 = 0;
+    let n3 = 0;
+    for (const k of data.kanji) {
+      if (k.level === 'N5') n5++;
+      else if (k.level === 'N4') n4++;
+      else n3++;
+    }
+    return { ALL: data.kanji.length, N5: n5, N4: n4, N3: n3 };
+  }, [data.kanji]);
+
+  const indexedKanji = useMemo(
+    () =>
+      data.kanji.map((k) => ({
+        k,
+        compSet: new Set(k.components),
+        hay: [
+          k.char,
+          k.meaningId,
+          ...k.onyomi,
+          ...k.kunyomi,
+          ...k.components,
+          ...k.compounds.map((c) => `${c.word} ${c.reading} ${c.meaning}`),
+        ]
+          .join(' ')
+          .toLowerCase(),
+      })),
     [data.kanji]
   );
 
   const visible = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     const kanaQ = q ? romajiToHiragana(q) : '';
     const kataQ = kanaQ
       ? kanaQ.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
       : '';
-    return data.kanji.filter((k) => {
-      const okLvl = level === 'ALL' || k.level === level;
-      const okComp = comp === 'ALL' || k.components.includes(comp);
-      if (!okLvl || !okComp) return false;
-      if (!q) return true;
-      const hay = [
-        k.char,
-        k.meaningId,
-        ...k.onyomi,
-        ...k.kunyomi,
-        ...k.components,
-        ...k.compounds.map((c) => `${c.word} ${c.reading} ${c.meaning}`),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return (
-        hay.includes(q) ||
-        (kanaQ.length >= 1 && hay.includes(kanaQ)) ||
-        (kataQ.length >= 1 && hay.includes(kataQ.toLowerCase()))
-      );
-    });
-  }, [data.kanji, level, comp, search]);
+    const kataLower = kataQ.toLowerCase();
+    const out: typeof data.kanji = [];
+    for (const entry of indexedKanji) {
+      const { k, compSet, hay } = entry;
+      if (level !== 'ALL' && k.level !== level) continue;
+      if (comp !== 'ALL' && !compSet.has(comp)) continue;
+      if (q) {
+        const ok =
+          hay.includes(q) ||
+          (kanaQ.length >= 1 && hay.includes(kanaQ)) ||
+          (kataLower.length >= 1 && hay.includes(kataLower));
+        if (!ok) continue;
+      }
+      out.push(k);
+    }
+    return out;
+  }, [indexedKanji, level, comp, deferredSearch]);
 
   const activeIdx = visible.findIndex((k) => k.char === selectedChar);
   const active =
@@ -1282,7 +1299,7 @@ export function KanjiGraphView({
                 </button>
               ))
             ) : (
-              <span className="meta-val">—</span>
+              <span className="meta-val">-</span>
             )}
           </div>
         </div>
@@ -1304,7 +1321,7 @@ export function KanjiGraphView({
                 </button>
               ))
             ) : (
-              <span className="meta-val">—</span>
+              <span className="meta-val">-</span>
             )}
           </div>
         </div>
@@ -1404,7 +1421,7 @@ export function KanjiGraphView({
       <header className="doc-header">
         <h1 className="doc-title">Kanji JLPT N5–N3 ({data.kanji.length} Huruf)</h1>
         <p className="doc-subtitle">
-          Database kanji N5 ({counts.N5}), N4 ({counts.N4}), dan N3 ({counts.N3}) berbasis <strong>KANJIDIC2 & CJKVI IDS</strong> — diurutkan per level & frekuensi pemakaian. Cari lewat kanji, bacaan (kana/romaji), atau filter komponen radikal.
+          Database kanji N5 ({counts.N5}), N4 ({counts.N4}), dan N3 ({counts.N3}) berbasis <strong>KANJIDIC2 & CJKVI IDS</strong>, diurutkan per level & frekuensi pemakaian. Cari lewat kanji, bacaan (kana/romaji), atau filter komponen radikal.
         </p>
       </header>
 
@@ -1571,7 +1588,24 @@ export function VocabView({
   );
   const [level, setLevel] = useState<'ALL' | JLPTLevel>('ALL');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [visibleLimit, setVisibleLimit] = useState(25);
+
+  const indexedVocab = useMemo(() => {
+    const map = new Map<string, Array<{ item: (typeof data.vocabClusters)[0]['items'][0]; hay: string }>>();
+    for (const cl of data.vocabClusters) {
+      map.set(
+        cl.id,
+        cl.items.map((item) => ({
+          item,
+          hay: [stripRuby(item.wordJp), item.reading, item.meaningId, item.pos, cl.title]
+            .join(' ')
+            .toLowerCase(),
+        }))
+      );
+    }
+    return map;
+  }, [data.vocabClusters]);
 
   const clustersInDomain = useMemo(
     () =>
@@ -1588,7 +1622,7 @@ export function VocabView({
       : clustersInDomain.find((c) => c.id === selectedId) ?? clustersInDomain[0] ?? null;
 
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     const kanaQ = q ? romajiToHiragana(q) : '';
     const sourceClusters = q || selectedId === 'ALL_IN_DOMAIN'
       ? clustersInDomain
@@ -1598,25 +1632,15 @@ export function VocabView({
 
     const list = [];
     for (const cl of sourceClusters) {
-      for (const item of cl.items) {
+      const entries = indexedVocab.get(cl.id) ?? [];
+      for (const { item, hay } of entries) {
         if (level !== 'ALL' && item.level !== level) continue;
-        if (q) {
-          const hay = [
-            stripRuby(item.wordJp),
-            item.reading,
-            item.meaningId,
-            item.pos,
-            cl.title,
-          ]
-            .join(' ')
-            .toLowerCase();
-          if (!hay.includes(q) && (!kanaQ || !hay.includes(kanaQ))) continue;
-        }
+        if (q && !hay.includes(q) && (!kanaQ || !hay.includes(kanaQ))) continue;
         list.push({ item, clusterTitle: cl.title });
       }
     }
     return list;
-  }, [clustersInDomain, activeCluster, selectedId, level, query]);
+  }, [clustersInDomain, activeCluster, selectedId, level, deferredQuery, indexedVocab]);
 
   const totalVocabCount = useMemo(
     () => data.vocabClusters.reduce((acc, c) => acc + c.items.length, 0),
@@ -1636,7 +1660,7 @@ export function VocabView({
       <header className="doc-header">
         <h1 className="doc-title">Kosakata Pareto Ujian & Kerja ({totalVocabCount} Entri)</h1>
         <p className="doc-subtitle">
-          Terkurasi penuh setara <strong>Minna no Nihongo 1–2, JFT-Basic A2, SSW, hingga JLPT N3</strong> — dipisahkan rapi ke dalam 4 domain terfokus lengkap dengan kolokasi partikel dan audio.
+          Terkurasi penuh setara <strong>Minna no Nihongo 1–2, JFT-Basic A2, SSW, hingga JLPT N3</strong>, dipisahkan rapi ke dalam 4 domain terfokus lengkap dengan kolokasi partikel dan audio.
         </p>
       </header>
 
@@ -1840,7 +1864,7 @@ export function VocabView({
 }
 
 /* ==================== RIGHT RAIL ==================== */
-export function RightRail({
+export const RightRail = memo(function RightRail({
   tocItems,
   level,
   pareto,
@@ -1905,4 +1929,4 @@ export function RightRail({
       )}
     </aside>
   );
-}
+});

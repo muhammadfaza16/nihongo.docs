@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { ActiveRoute, SearchDocument } from '../content/schema';
 import { romajiToHiragana } from '../lib/romajiToKana';
 
@@ -22,8 +22,10 @@ export function SearchModal({ isOpen, onClose, index, onNavigate }: SearchModalP
     }
   }, [isOpen]);
 
+  const deferredQuery = useDeferredValue(query);
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) {
       return index.filter((item) => item.section === 'grammar' || item.section === 'pitfalls').slice(0, 12);
     }
@@ -33,9 +35,11 @@ export function SearchModal({ isOpen, onClose, index, onNavigate }: SearchModalP
     const scored: Array<{ doc: SearchDocument; score: number }> = [];
 
     for (const doc of index) {
-      const hay = [doc.title, doc.jp ?? '', doc.reading ?? '', doc.subtitle, doc.level ?? '', ...doc.keywords]
-        .join(' ')
-        .toLowerCase();
+      const hay =
+        doc.haystack ??
+        [doc.title, doc.jp ?? '', doc.reading ?? '', doc.subtitle, doc.level ?? '', ...doc.keywords]
+          .join(' ')
+          .toLowerCase();
       const matchesAll = tokens.every(
         (t, i) => hay.includes(t) || (kanaTokens[i].length >= 2 && hay.includes(kanaTokens[i]))
       );
@@ -54,7 +58,7 @@ export function SearchModal({ isOpen, onClose, index, onNavigate }: SearchModalP
       .sort((a, b) => b.score - a.score)
       .slice(0, 20)
       .map((s) => s.doc);
-  }, [index, query]);
+  }, [index, deferredQuery]);
 
   if (!isOpen) return null;
 

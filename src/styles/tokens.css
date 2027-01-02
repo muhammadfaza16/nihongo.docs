@@ -383,7 +383,7 @@ ruby.docs-ruby.ruby-hover.is-revealed rt {
   letter-spacing: 0.02em;
 }
 
-/* Furigana switcher — seamless segmented track (no double-box chrome) */
+/* Furigana switcher, seamless segmented track (no double-box chrome) */
 .furigana-bar {
   display: inline-flex;
   align-items: center;
@@ -819,7 +819,7 @@ ruby.docs-ruby.ruby-hover.is-revealed rt {
   overflow-wrap: anywhere;
 }
 
-/* Syntax / Formation box — indigo technical anchor */
+/* Syntax / Formation box, indigo technical anchor */
 .signature-box {
   background: var(--bg-code);
   border: 1px solid var(--indigo-border);

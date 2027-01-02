@@ -46,9 +46,9 @@ export interface GlossToken {
 
 export interface ExampleSentence {
   id: string;
-  /** Inline ruby syntax: 漢字[かんじ|N5] — optional |level controls progressive furigana hiding. */
+  /** Inline ruby syntax: 漢字[かんじ|N5], optional |level controls progressive furigana hiding. */
   jp: string;
-  /** Optional romaji — hidden by default across the entire UI unless user explicitly toggles Romaji ON. */
+  /** Optional romaji, hidden by default across the entire UI unless user explicitly toggles Romaji ON. */
   romaji?: string;
   idTranslation: string;
   register: Register;
@@ -386,4 +386,6 @@ export interface SearchDocument {
   level?: string;
   keywords: string[];
   badge?: string;
+  /** Precomputed lowercased search string for O(1) per-keystroke filtering. */
+  haystack?: string;
 }

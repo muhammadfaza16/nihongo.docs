@@ -84,7 +84,7 @@ export function MasteryToggle({
       <span className="mastery-hint">
         {mastered
           ? 'Tersimpan di progres tahap belajarmu (klik lagi untuk batal).'
-          : 'Penanda tenang pribadi — tanpa timer atau streak.'}
+          : 'Penanda tenang pribadi, tanpa timer atau streak.'}
       </span>
     </div>
   );
@@ -331,7 +331,7 @@ export function ContrastCheckSection({
             </div>
             {answered && (
               <div className={`check-feedback${isCorrect ? ' is-right' : ' is-wrong'}`}>
-                <strong>{isCorrect ? '✓ Tepat — ' : '✗ Kurang tepat — '}</strong>
+                <strong>{isCorrect ? '✓ Tepat, ' : '✗ Kurang tepat, '}</strong>
                 <RubyText text={item.why} mode={furiganaMode} />
               </div>
             )}
